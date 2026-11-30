@@ -1,0 +1,52 @@
+[
+ {
+  "id": "s1",
+  "text": "Ask a team to rate their own skills, and almost everyone is above average.",
+  "caption": "Ask a team to rate their own skills, and almost everyone is above average."
+ },
+ {
+  "id": "s2",
+  "text": "Self reports are generous. So they make a poor measure.",
+  "caption": "Self-reports are generous. So they make a poor measure."
+ },
+ {
+  "id": "s3",
+  "text": "Quant Skill measures instead.",
+  "caption": "QuantSkill measures instead."
+ },
+ {
+  "id": "s4",
+  "text": "First, you predict your score in each area you choose, from zero to ten: R, Git, CDISC, clinical trials, P K P D, async work, and more.",
+  "caption": "First, you predict your score in each area you choose, from 0 to 10: R, Git, CDISC, clinical trials, PK/PD, async work and more."
+ },
+ {
+  "id": "s5",
+  "text": "Then adaptive questions, and multi-step scenarios, find your real level. Each answer updates the model, so the next question is pitched just right.",
+  "caption": "Then adaptive questions and multi-step scenarios find your real level. Each answer updates the model, so the next question is pitched just right."
+ },
+ {
+  "id": "s6",
+  "text": "Stake your confidence, and bluffing costs points.",
+  "caption": "Stake your confidence — bluffing costs points."
+ },
+ {
+  "id": "s7",
+  "text": "The reality check shows the gap between what you predicted, and what you showed. With a P D F report for every skill category.",
+  "caption": "The reality check shows the gap between what you predicted and what you showed — with a PDF report for every skill category."
+ },
+ {
+  "id": "s8",
+  "text": "Leads get an interview mode, and a team dashboard to spot gaps across the group.",
+  "caption": "Leads get an interview mode and a team dashboard to spot gaps across the group."
+ },
+ {
+  "id": "s9",
+  "text": "Run it as a single HTML file, a Quarto page, or a Shiny app that saves progress on the server.",
+  "caption": "Run it as a single HTML file, a Quarto page, or a Shiny app that saves progress on the server."
+ },
+ {
+  "id": "s10",
+  "text": "Quant Skill. Skills, measured.",
+  "caption": "QuantSkill. Skills, measured."
+ }
+]

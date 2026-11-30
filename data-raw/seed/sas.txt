@@ -1,0 +1,720 @@
+%category sas
+%source QuantSkill v2.2 seed
+%prefix SAS
+
+@topic DATA Step Fundamentals
+
+=== E- single
+Q: How does SAS store a date such as 15 March 2024 in a numeric date variable?
+* As the number of days since 1 January 1960
+- As the number of seconds since 1 January 1970
+- As the character string "2024-03-15" with a date format
+- As the number of days since 1 January 1900
+E: SAS dates count days from 1 January 1960 (day 0), and datetimes count seconds from midnight on that day. A format such as `date9.` or `e8601da.` only changes how the value is displayed.
+
+=== E single
+Q: What does this DATA step produce?
+```sas
+data adults;
+  set dm;
+  if age >= 18;
+run;
+```
+* Only the records of `dm` where AGE is 18 or more
+- All records of `dm`, with a flag for AGE of 18 or more
+- All records, with AGE set to missing when it is under 18
+- An error, because IF needs a THEN clause in a DATA step
+E: A subsetting IF without THEN stops processing of the current record when the condition is false, so that record is not written to the output data set.
+
+=== E single
+Q: In a DATA step, what is the automatic variable `_N_`?
+* A counter of the DATA step iterations, starting at 1
+- The number of observations in the input data set
+- The number of variables in the program data vector
+- The observation number of the last record read by BY group
+E: `_N_` counts how many times the DATA step has looped. It is often used to run code only once, for example `if _n_ = 1 then ...`.
+
+=== E+ single
+Q: A numeric variable AGE is missing for some subjects. Which group do those subjects fall into?
+```sas
+if age < 18 then agegr1 = "<18";
+else agegr1 = ">=18";
+```
+* "<18", because missing sorts lower than any number
+- ">=18", because comparisons with a missing value are always false
+- Neither: SAS leaves AGEGR1 blank whenever AGE itself is missing
+- The step stops with an error about an invalid comparison
+E: In SAS, a missing numeric value sorts and compares as lower than any number. Handle missing values first, for example `if missing(age) then ...; else if age < 18 then ...`.
+
+=== M- single
+Q: What is the value of GRP for a subject with X = 2?
+```sas
+data test;
+  set raw;
+  if x = 1 then grp = "Low";
+  else grp = "High";
+run;
+```
+* "Hig"
+- "High"
+- "Low"
+- A missing value
+E: The length of a character variable is set the first time the compiler sees it. Here that is `"Low"`, so GRP gets length 3 and "High" is truncated. Declare it first with `length grp $4;`.
+
+=== M single
+Q: Variables created by assignment statements are normally reset to missing at the start of each DATA step iteration. Which statement keeps their value from the previous iteration?
+* RETAIN
+- KEEP
+- LENGTH
+- OUTPUT
+- ARRAY
+E: RETAIN stops the reset. The sum statement (`total + amount;`) retains its variable automatically and treats missing values as 0.
+
+=== M single
+Q: What do `first.usubjid` and `last.usubjid` require in order to work?
+* A BY statement on USUBJID, with the data sorted by USUBJID
+- A RETAIN statement that lists USUBJID before the SET statement in the step
+- A WHERE clause that selects one record for each USUBJID
+- A PROC SORT with the NODUPKEY option earlier in the program
+E: The BY statement creates the FIRST. and LAST. variables for each BY variable. Without sorted or grouped input, SAS stops with "BY variables are not properly sorted".
+
+=== M single
+Q: A `WHERE` statement and a subsetting `IF` both filter records. What is a key difference?
+* WHERE filters records as they are read, so it cannot test variables computed in the step itself
+- IF filters before records enter the PDV, so it runs faster than WHERE on large data sets
+- WHERE works only in PROC steps, while IF works only in DATA steps
+- There is no real difference, and they can always be swapped
+E: WHERE selects records as they are read, and it can use indexes. Subsetting IF runs after the record is in the PDV, so it can test variables that the step computes.
+
+=== M+ single
+Q: A DATA step merges ADSL with ADAE and must keep safety subjects only. SAFFL exists only on ADSL. Where should the filter go?
+```sas
+data adae2;
+  merge adsl(in=a) adae(in=b);
+  by usubjid;
+  /* filter on SAFFL here */
+run;
+```
+* A subsetting IF after the MERGE statement, such as `if b and saffl = "Y";`
+- A WHERE statement, such as `where saffl = "Y";`, inside the DATA step
+- A `where=(saffl = "Y")` data set option on the ADAE input
+- A KEEP statement that keeps only the records where SAFFL is "Y"
+E: A WHERE statement applies to every input data set before the merge, and SAFFL is not on ADAE. The subsetting IF runs on the merged record, and `b` keeps only records that come from ADAE.
+
+=== A- single
+Q: Why does this code give wrong "previous value" results?
+```sas
+data x;
+  set lb;
+  by usubjid;
+  if not first.usubjid then prev = lag(aval);
+run;
+```
+* LAG only updates its queue when it runs, so the skipped rows never enter the queue
+- LAG cannot be used together with BY-group processing in the same DATA step
+- LAG returns the next value rather than the previous one when a BY statement is present in the step
+- The IF condition is evaluated after LAG, so the first record keeps its own value
+E: LAG returns the value from the last time LAG was executed, not from the previous record. Call it unconditionally, for example `prev = lag(aval); if first.usubjid then prev = .;`.
+
+=== A single
+Q: What does this DOW loop do?
+```sas
+data last_dose;
+  do until (last.usubjid);
+    set ex;
+    by usubjid;
+  end;
+run;
+```
+* It writes one record per subject: the last EX record read for each subject
+- It writes every EX record, because the loop has no OUTPUT statement
+- It writes the first record of each subject, because the loop stops at once
+- It loops forever, because LAST.USUBJID is reset at every iteration
+E: The whole BY group is read inside the explicit loop, and the implicit OUTPUT happens once at the bottom of the step, after the last record of the group.
+
+@topic Merging & Combining Data
+
+=== E single
+Q: What does the `in=` option in this MERGE let you do?
+```sas
+data both;
+  merge adsl(in=a) adae(in=b);
+  by usubjid;
+  if a and b;
+run;
+```
+* Keep only the subjects that appear in both of the data sets
+- Rename the data sets to A and B for the rest of the step
+- Keep only the variables that appear in both data sets
+- Sort both data sets by USUBJID before they are merged
+E: IN= creates a temporary flag that is 1 when the current BY group has a record in that data set. `if a and b` works like an inner join.
+
+=== E+ single
+Q: What happens when you MERGE two data sets without a BY statement?
+* Records are combined by position: the first with the first, and so on
+- SAS stops with an error, because the MERGE statement always needs a BY statement
+- SAS matches the records on all the variables that the two data sets have in common
+- Only the records of the first data set are kept, unchanged
+E: A one-to-one positional merge runs silently and is almost always a bug in clinical data work. Always merge with BY on the key variables.
+
+=== M single
+Q: The log shows this note after a merge. What does it mean?
+```log
+NOTE: MERGE statement has more than one data set with repeats of BY values.
+```
+* Both data sets have duplicate keys, and MERGE does not do a many-to-many join
+- One of the data sets is not sorted by the BY variables, so some of its records were dropped
+- A variable exists in both data sets, so one value overwrote the other
+- The BY variables have different lengths in the two data sets
+E: The DATA step MERGE does not make a Cartesian product for many-to-many keys. It pairs the records in order, so the result is usually wrong. Check the keys, or use PROC SQL if you really need all combinations.
+
+=== M single
+Q: Both data sets contain a variable VISIT that is not a BY variable. What does VISIT hold after `merge a b; by usubjid;`?
+* For matched records, the value from B, the last data set read
+- For matched records, the value from A, the data set listed first in MERGE
+- Both values, stored in the new variables VISIT1 and VISIT2
+- A missing value, because the two values are in conflict
+E: Shared non-BY variables are overwritten by the data set that is read last. Rename or drop them to avoid silent overwrites.
+
+=== M single
+Q: What does this warning warn you about?
+```log
+WARNING: Multiple lengths were specified for the BY variable USUBJID by input data sets. This might cause unexpected results.
+```
+* USUBJID has a different length in each data set, so values may be truncated
+- USUBJID contains mixed upper- and lower-case values, which will never match each other
+- Some of the USUBJID values are missing in one of the data sets in the merge
+- The data sets were sorted by different variables before they were merged
+E: Set a common length before the merge, for example with a LENGTH statement before MERGE, so that the keys compare correctly.
+
+=== A- single
+Q: Which approach produces every combination of records for a many-to-many key, such as all AE records with all CM records of the same subject?
+* A PROC SQL join on USUBJID
+- A DATA step MERGE with BY USUBJID
+- A SET statement with BY USUBJID (interleaving)
+- An UPDATE statement with BY USUBJID
+E: SQL joins make a Cartesian product within each key, while the MERGE statement pairs records in order.
+
+@topic PROC SQL
+
+=== E single
+Q: In PROC SQL, which clause filters groups after summary functions have been calculated?
+* HAVING
+- WHERE
+- ORDER BY
+- DISTINCT
+E: WHERE filters rows before grouping, and HAVING filters the groups after `GROUP BY` and the summary functions.
+
+=== M single
+Q: What does this code create?
+```sas
+proc sql noprint;
+  select distinct quote(strip(usubjid)) into :subjlist separated by ","
+  from adsl where saffl = "Y";
+quit;
+```
+* A macro variable that lists the quoted safety subject IDs, separated by commas
+- A data set called SUBJLIST with one row and one column for each safety subject
+- A format that maps each safety subject ID to a quoted text label
+- A macro variable that holds the number of distinct safety subjects
+E: `INTO :mvar SEPARATED BY` writes the query result into a macro variable. The automatic variable `&sqlobs` holds the number of rows selected.
+
+=== M single
+Q: You compute `calc_age` in a SELECT clause and want to filter on it in the WHERE clause of the same query. Which keyword do you need?
+* CALCULATED
+- HAVING
+- RETAIN
+- COMPUTED AS
+E: In PROC SQL, `where calculated calc_age > 65` refers to a column computed in the same SELECT clause.
+
+=== M+ single
+Q: What does this log note tell you?
+```log
+NOTE: The query requires remerging summary statistics back with the original data.
+```
+* A summary statistic was selected together with row-level columns, so it is repeated on every row
+- The query ran out of memory, so the summary statistics were recalculated a second time
+- The query combined two tables with different sort orders and had to re-sort both of them
+- The query contains a join condition that matched no rows in one of the two tables
+E: Sometimes remerging is intended, for example to add a subject-level mean to every row. Often it shows that a GROUP BY is missing.
+
+@topic Macro Language
+
+=== E single
+Q: Which statement creates a macro variable named STUDY with the value ABC-101?
+* `%let study = ABC-101;`
+- `let study = "ABC-101";`
+- `%macro study = ABC-101;`
+- `call symput(study, ABC-101);`
+E: %LET assigns text to a macro variable. You refer to it later with `&study`.
+
+=== E+ single
+Q: Why does this title not resolve the macro variable?
+```sas
+%let trt = Placebo;
+title 'Summary for &trt';
+```
+* Macro references do not resolve inside single quotes; use double quotes
+- The macro variable needs a period at the end of it: `&trt.`
+- TITLE statements cannot contain any macro variable references
+- The %LET statement must be placed inside a %MACRO definition
+E: Single quotes hide the text from the macro processor, while double quotes let `&trt` resolve.
+
+=== M- single
+Q: Which system options help you debug a macro by writing the generated code and the macro variable resolution to the log?
+* MPRINT, MLOGIC and SYMBOLGEN
+- NOTES, SOURCE and SOURCE2
+- FULLSTIMER, MSGLEVEL and STIMER
+- ERRORS, OBS and FIRSTOBS
+E: MPRINT shows the generated SAS code, MLOGIC shows the macro's logic (%IF, %DO, parameters) and SYMBOLGEN shows how each `&var` resolves.
+
+=== M single
+Q: What does `%put &=nobs;` write to the log when NOBS is 254?
+* `NOBS=254`
+- `&=nobs`
+- `254`
+- `NOBS 254 (global)`
+E: The `&=` form writes the variable name together with its value. It is a quick and readable way to trace macro variables.
+
+=== M single
+Q: Why does `%if &dose > 10 %then ...;` behave unexpectedly when DOSE is 2.5?
+* %IF uses %EVAL, which only does integer arithmetic; use %SYSEVALF for decimals
+- Macro variables cannot be compared with numeric constants in a %IF statement
+- %IF statements can only be used in open code, outside a macro definition
+- The comparison needs quotes around both sides: `%if "&dose" > "10"`
+E: %EVAL treats "2.5" as text, so the comparison is a character comparison. Use `%sysevalf(&dose > 10)` for non-integer values.
+
+=== M+ single
+Q: Why is `&cutoff` not available in the same DATA step?
+```sas
+data _null_;
+  set params;
+  call symputx("cutoff", value);
+  if aval > &cutoff then flag = "Y";
+run;
+```
+* `&cutoff` is resolved when the step is compiled, before CALL SYMPUTX has run
+- CALL SYMPUTX creates only local macro variables, which the step cannot see
+- CALL SYMPUTX needs a %LET statement first to declare the variable
+- A _NULL_ DATA step cannot create any macro variables at all
+E: Macro references resolve at compile time. Macro variables created by CALL SYMPUTX can be used in later steps, or read in the same step with `symget()`.
+
+=== M+ single
+Q: LIB holds ADAM. What does `&lib.adsl` resolve to, and how should you write it?
+* `ADAMadsl`; write `&lib..adsl` to get `ADAM.adsl`
+- `ADAM.adsl`; the code is already correct as written
+- `&lib.adsl`; macro variables do not resolve before a period
+- `ADAM..adsl`; write `&lib.adsl` with one period only
+E: The first period ends the macro variable name and is removed. A second period is needed for the library reference.
+
+=== A- single
+Q: VAR1 to VAR3 hold variable names, and I holds 2. What does `&&var&i` resolve to?
+* The value of VAR2
+- The text `&var2`
+- The value of VAR followed by the number 2
+- An error, because double ampersands are not allowed
+E: `&&` resolves to `&` in the first pass, and `&i` resolves to 2. The second pass resolves `&var2`. This indirect reference is the classic way to loop over a list.
+
+=== A single
+Q: You pass a list such as `AESER, AESEV` as one macro parameter, and the comma breaks the call. What is the standard fix?
+* Mask the value with `%str(AESER, AESEV)` in the macro call
+- Wrap the value in single quotes so that the macro processor ignores it
+- Add OPTIONS MPRINT, which makes the macro accept commas
+- Replace every comma with `&comma` inside the macro definition
+E: Macro quoting functions (`%str`, `%nrstr`, `%bquote`) hide special characters such as commas and semicolons from the macro processor.
+
+=== A single
+Q: What does this log message usually point to?
+```log
+WARNING: Apparent symbolic reference TRTN not resolved.
+```
+* The macro variable does not exist where it is used, or is misspelled
+- The macro variable exists, but it holds a missing numeric value such as "."
+- The macro variable was created with CALL SYMPUT instead of with %LET
+- The value of the macro variable is longer than the 200-character limit
+E: Typical causes: a typo, a variable created as %LOCAL inside another macro, or one created by CALL SYMPUTX in the same step. `%put _user_;` lists what exists.
+
+@topic Procedures & Reporting
+
+=== E single
+Q: Which procedure compares a production data set with an independently programmed QC data set and reports the differences?
+* PROC COMPARE
+- PROC FREQ
+- PROC CONTENTS
+- PROC DATASETS
+E: PROC COMPARE with BASE=, COMPARE= and an ID statement is the standard double-programming check. Aim for "No unequal values were found".
+
+=== E+ single
+Q: What does `proc sort data=ae nodupkey; by usubjid aedecod; run;` do?
+* Keeps one record per USUBJID and AEDECOD combination
+- Removes only the records that are identical in every variable
+- Sorts the data but only flags the duplicate records
+- Stops with an error if any duplicates are found
+E: NODUPKEY deletes records with duplicate BY values, and DUPOUT= keeps a copy of what was removed. Use it deliberately: which duplicate survives depends on the input order.
+
+=== M- single
+Q: In PROC FREQ, how are missing values of the TABLES variable handled by default?
+* They are left out of the percentages and reported separately as "Frequency Missing"
+- They are counted as a separate level and included in all of the percentages
+- They are replaced with the most frequent level of the variable
+- The procedure stops with an error until the missing values are removed
+E: Add the MISSING option to treat missing as a level. Clinical tables often need a row for "Missing".
+
+=== M single
+Q: You need PROC MEANS statistics for each treatment arm, and the data are not sorted. What should you use?
+* A CLASS statement
+- A BY statement
+- A WHERE statement
+- An OUTPUT statement
+E: CLASS does not need sorted data, and its output can include overall and combined levels. BY needs sorted data and runs a separate analysis per group. Use NWAY to keep only the full combination in the output data set.
+
+=== M single
+Q: A procedure's output table (for example, parameter estimates) should become a data set for a report. What is the standard way?
+* `ods output ParameterEstimates=pe;` before the procedure runs
+- `proc printto` to write the output to a text file, then read it back
+- `ods rtf` to write the output to RTF, then import the RTF file
+- Copy the values from the listing into a DATALINES step
+E: ODS OUTPUT captures any output object by name. `ods trace on;` lists the object names that a procedure produces.
+
+=== M single
+Q: Lab data have one row per subject, parameter and visit. What do you need for one row per subject and parameter, with one column per visit?
+* PROC TRANSPOSE with BY USUBJID PARAMCD, ID AVISITN, VAR AVAL
+- PROC MEANS with CLASS USUBJID PARAMCD AVISITN, VAR AVAL and NWAY
+- PROC SORT with NODUPKEY and BY USUBJID PARAMCD AVISITN
+- PROC FREQ with TABLES USUBJID*PARAMCD*AVISITN / LIST
+E: PROC TRANSPOSE reshapes long data to wide data. The ID variable names the new columns, and PREFIX= makes valid names.
+
+=== M+ single
+Q: In PROC REPORT, what is a COMPUTE block used for?
+* Calculating values, adding lines or setting styles while the report is built
+- Computing all the summary statistics before the data reach the report
+- Running a macro once for each row that is written to the report output
+- Checking that the report's column widths fit on the page before printing
+E: COMPUTE blocks run at report time. They are used for derived columns, conditional styles (`call define`) and lines such as `compute after _page_`.
+
+=== A- single
+Q: How can you create a large lookup format directly from a data set of codes and decodes?
+* PROC FORMAT with `cntlin=` and a data set with the columns FMTNAME, START and LABEL
+- PROC TRANSPOSE with the ID statement, followed by PROC FORMAT with LIBRARY=
+- PROC DATASETS with the FORMAT statement and a list of every code and decode
+- A DATA step with one PUT statement for each code in the lookup data set
+E: CNTLIN builds formats from data, so specification-driven decodes stay in sync with the specification.
+
+@topic Dates, Formats & Informats
+
+=== E single
+Q: What is the difference between the INPUT and PUT functions?
+* INPUT reads text into a value using an informat; PUT writes a value as text using a format
+- INPUT writes a value as text with a format; PUT reads text into a value using an informat
+- INPUT works only on numeric variables; PUT works only on character variables
+- INPUT reads raw files from disk; PUT writes raw files to disk
+E: For example, `input("2024-03-15", yymmdd10.)` gives a SAS date, and `put(rfstdt, e8601da.)` gives "2024-03-15".
+
+=== M- single
+Q: How do you convert the ISO 8601 character value AESTDTC = "2024-03-15T08:30:00" into a SAS datetime?
+* `input(aestdtc, e8601dt.)`
+- `put(aestdtc, e8601dt.)`
+- `input(aestdtc, datetime20.)`
+- `dhms(aestdtc, 0, 0, 0)`
+E: The E8601 informats read ISO 8601 text. Partial dates such as "2024-03" need imputation rules first.
+
+=== M single
+Q: What does `intck("month", "31JAN2024"d, "01FEB2024"d)` return?
+* 1
+- 0
+- 0.03
+- 31
+E: INTCK counts interval boundaries crossed, not complete months. Use the "C" (continuous) method, `intck("month", a, b, "c")`, to count complete months.
+
+=== M+ single
+Q: You need age in completed years at informed consent. Which expression is robust?
+* `floor(yrdif(brthdt, icdt, "AGE"))`
+- `round((icdt - brthdt) / 365.25, 1)`
+- `intck("year", brthdt, icdt, "d")`
+- `year(icdt) - year(brthdt) + 1`
+E: YRDIF with the "AGE" basis handles leap years and birthdays. Rounding days / 365.25 to whole years overstates the age in the months before a birthday, and the discrete INTCK method and year subtraction count calendar boundaries, not birthdays.
+
+=== A- single
+Q: In a DATA step, `if x = 0.3` is false even though X was calculated as `0.1 + 0.2`. What is the robust fix?
+* Compare rounded values, e.g. `if round(x, 1e-9) = 0.3`
+- Convert X to character with PUT and compare the strings
+- Use the `eq` operator instead of `=` for decimal values
+- Add `length x 8;` before the calculation so X is stored in full
+E: Binary floating point cannot store 0.1 exactly. Rounding to a sensible precision before you compare is standard practice, also for derived flags.
+
+@topic Log Review & Debugging
+
+=== E single
+Q: What does this log note most often mean?
+```log
+NOTE: Variable AESTDT is uninitialized.
+```
+* It is used but not on the input, often because of a typo or a missing KEEP
+- The variable exists, but every one of its values is missing in the input data set
+- The variable has not been given a format or a label anywhere in the DATA step yet
+- The variable has not been sorted, so it cannot be used in a BY statement or a merge
+E: An uninitialized variable is created with missing values, and the step runs on. Many shops treat this note as a failure in a clean-log check.
+
+=== E+ single
+Q: A SAS log has 12 ERROR messages. Where should you start?
+* At the first ERROR, since later ones are often consequences of it
+- At the last ERROR, since it shows the final state that the program reached
+- At the ERROR that appears most often in the log
+- At the NOTES, since ERRORs are often false alarms
+E: One failed step (for example, a data set not created) causes a cascade of errors later on. Fix the first cause and rerun.
+
+=== M- single
+Q: What does this note usually indicate?
+```log
+NOTE: Numeric values have been converted to character values at the places given by: (Line):(Column).
+```
+* Implicit type conversion: a numeric value was used where text was expected
+- A format was applied to a numeric variable that was stored as character
+- Some numeric values were too long and were truncated to fit a character variable
+- PROC COMPARE found numeric and character versions of the same variable
+E: Implicit conversions use a default format (BEST12.), which can add leading blanks or lose precision. Convert explicitly with PUT or INPUT.
+
+=== M single
+Q: Why do many clinical programming teams require a "clean log" (no ERROR, WARNING or certain NOTEs) before output is delivered?
+* Notes such as uninitialized variables or repeated BY values often reveal silent data errors
+- Regulators ask for the SAS logs of every program in the submission data package
+- SAS stops writing output data sets as soon as a log contains any WARNING
+- Clean logs make the programs run faster, because SAS writes fewer messages
+E: Many serious bugs produce only a NOTE or WARNING. Automated log scanners look for agreed patterns and flag them before QC.
+
+=== M+ single
+Q: A DATA step reads a raw lab file and the log shows this message. What is the most likely cause?
+```log
+NOTE: Invalid data for AVAL in line 1204 1-4.
+```
+* Columns 1–4 of raw line 1204 hold text that AVAL's informat cannot read, such as "<0.5"
+- AVAL has a format that is too narrow to display the values stored in the variable
+- Line 1204 of the raw file has more columns than the INPUT statement reads
+- AVAL was given a character constant in an assignment statement further down
+E: SAS sets AVAL to missing, sets `_ERROR_` to 1 and dumps the raw line to the log. Lab results such as "<0.5" or "NEG" need explicit rules before they become numeric.
+
+@topic Clinical SAS & SAS-to-R
+
+=== E single
+Q: Which file format does FDA expect for submitted SDTM and ADaM data sets?
+* SAS transport files (XPT), version 5
+- SAS data sets (.sas7bdat), from the latest SAS version
+- CSV files, one per domain, with a data dictionary
+- Excel workbooks, one sheet per domain
+E: XPT v5 is the long-standing requirement. It also explains limits such as 8-character variable names and 40-character labels.
+
+=== M- single
+Q: Which limits does SAS transport (XPT) version 5 impose?
+* Variable names of up to 8 characters, and variable labels of up to 40 characters
+- Variable names of up to 32 characters and labels of up to 256 characters each
+- At most 100 variables per data set and 100,000 records per file
+- Character values are stored in UTF-8 with no length limit
+E: Character values are also limited to 200 bytes, which is why long text is split into variables such as COVAL, COVAL1 and so on.
+
+=== M single
+Q: What is the closest R equivalent of SAS's `first.usubjid` flag on data sorted by USUBJID and ASTDT?
+* `arrange()`, then `mutate(first = row_number() == 1, .by = USUBJID)`
+- `distinct(USUBJID, .keep_all = TRUE)` on the data in its original row order
+- `filter(!duplicated(ASTDT))` on the data after `group_by(USUBJID)`
+- `summarise(first = min(USUBJID), .by = ASTDT)` on the sorted data
+E: The flag keeps all rows and marks the first row of each group, as in SAS. `distinct()` drops the other rows, and its result depends on row order.
+
+=== M+ single
+Q: You sort data by AVAL in SAS and in R (`dplyr::arrange(AVAL)`). Where do the missing values end up?
+* First in SAS and last in R
+- Last in both SAS and R, so the outputs match
+- First in both SAS and R, so the outputs match
+- Last in SAS (missing is the highest value) and first in R
+E: This difference is a classic cause of SAS-versus-R mismatches in "first" or "last" record selection. Decide explicitly how missing values are handled.
+
+=== A- single
+Q: A dataset-level QC shows that R and SAS derive different rounded values of x.5 (for example 2.5). What is the most likely reason?
+* R's `round()` rounds half to even (2.5 becomes 2); SAS ROUND rounds half away from zero
+- R stores numbers as 32-bit floats, while SAS stores all numbers as 64-bit doubles
+- SAS always truncates the decimals unless a format is applied to the variable first
+- R's `round()` removes trailing zeros, which changes the stored value itself
+E: Clinical outputs usually expect "round half away from zero". In R, use a helper such as `janitor::round_half_up()` or a custom function, and document the choice.
+
+=== A single
+Q: Which R tools read and write SAS data and transport files in a pharmaverse workflow?
+* `haven::read_sas()`, `haven::read_xpt()` and `xportr::xportr_write()`
+- `readr::read_csv()`, `readxl::read_excel()` and `writexl::write_xlsx()`
+- `foreign::read.dta()`, `foreign::read.spss()` and `foreign::write.foreign()`
+- `arrow::read_parquet()`, `duckdb::dbConnect()` and `arrow::write_feather()`
+E: haven reads sas7bdat and XPT files. xportr applies the specification (types, lengths, labels, formats) and writes compliant XPT v5 files.
+
+=== A order
+Q: Put these steps for validating a SAS-to-R migrated derivation in a sensible order.
+1. Agree the specification and the expected behaviour for edge cases
+2. Run the SAS and R programs on the same frozen input data
+3. Compare the outputs with a dataset comparison tool (PROC COMPARE or diffdf)
+4. Investigate each difference and classify it as a bug, a rounding rule or a known difference
+5. Document the results and get sign-off before switching to the R version
+E: Freeze inputs so that differences come from the code, compare systematically, and explain every difference instead of tuning until the numbers match.
+
+=== A+ single
+Q: You need to look up treatment start dates from ADSL for 50 million lab records without sorting the big data set. Which DATA step technique fits best?
+* A hash object loaded from ADSL, with `find()` on USUBJID
+- A MERGE statement with BY USUBJID on the unsorted lab data
+- A format built with PROC FORMAT for every single date value
+- A SET statement with the POINT= option for each lab record
+E: Hash objects keep the lookup table in memory and match in one pass without sorting. This is fast for a small table joined to a large one.
+
+=== A+ multi
+Q: A validated SAS macro library is being replaced by R functions. Which practices protect output integrity during the transition? Select all that apply.
+* Run both implementations in parallel on the same inputs and compare the outputs automatically
+* Write unit tests that capture the macro's documented edge cases before you port it
+* Keep the SAS version available and version-controlled until sign-off
+- Rewrite the specification so that it matches whatever the R version produces
+- Switch every study at once, so that the teams never use mixed tooling
+E: Parallel running, tests based on the specification and a controlled cutover keep results traceable. The specification, not the new code, is the reference.
+
+%category sas
+%prefix SASO
+
+@topic DATA Step Fundamentals
+
+=== E open
+Q: Explain what happens during the compile and execution phases of a DATA step.
+A: Compile phase: syntax check, the program data vector (PDV) is built, variable attributes (type, length) are fixed from their first appearance, and the descriptor portion of the output is created. Execution phase: the step loops once per input record. Variables read with SET, MERGE or INPUT are retained, while computed variables are reset to missing each iteration unless RETAIN applies. There is an implicit OUTPUT at the end of each iteration unless an explicit OUTPUT is used. A strong answer links this to real bugs: length truncation, uninitialized variables, LAG in conditions and macro variables that resolve at compile time.
+
+@topic Merging & Combining Data
+
+=== M open
+Q: You merge two data sets and the record count is not what you expected. How do you investigate?
+A: Check the log for repeats of BY values and for length or type warnings. Check key uniqueness in each input (PROC SORT NODUPKEY with DUPOUT=, or PROC SQL count by key). Use IN= flags to count matched and unmatched records from each side. Check key formatting (case, leading blanks, lengths, numeric vs character). Confirm the intended join type from the specification. Compare with a PROC SQL join as a cross-check, and document the rule.
+
+@topic Macro Language
+
+=== M open
+Q: When do you write a SAS macro, and how do you make it maintainable for a team?
+A: Write a macro when logic repeats with parameters (for example a table shell used in many outputs), not to hide simple code. Use keyword parameters with defaults, validate the parameters and stop with clear messages, use %LOCAL for internal variables, avoid hidden global side effects, document the header (purpose, parameters, outputs, examples, change history), write test calls for edge cases, keep it under version control, and use MPRINT or MLOGIC when debugging.
+
+=== A open
+Q: Explain macro variable scope and a bug it has caused (or could cause) in a macro library.
+A: Global versus local symbol tables; a %LET inside a macro creates a local variable only if one does not already exist in an enclosing scope, otherwise it overwrites the outer one. Nested macros can silently overwrite a caller's variable (for example a loop counter `i`). Without a scope argument, CALL SYMPUTX updates an existing variable wherever it is found, and otherwise creates it in the most local non-empty symbol table, which can be the global table. Prevention: declare %LOCAL variables, use unique names, use the scope argument of CALL SYMPUTX ("L" or "G"), and test nested calls.
+
+@topic Procedures & Reporting
+
+=== E open
+Q: How do you check a SAS program's output against an independent QC program?
+A: Independent programming from the same specification (not copying code), then PROC COMPARE with BASE=, COMPARE= and ID variables. Review both value differences and attribute differences (type, length, label, format). Use an appropriate CRITERION for numeric fuzz if agreed. Investigate every difference, fix the root cause in the right program, rerun until "No unequal values were found", and record the result in the QC log. Table outputs are compared in the same way through the data set behind the table.
+
+=== M open
+Q: Walk us through producing a demographics table in SAS, from ADSL to RTF.
+A: Filter the population (for example SAFFL or ITTFL = "Y"), derive the total column (duplicate records with TRT01AN = 99 or similar), compute continuous statistics with PROC MEANS or SUMMARY (CLASS, NWAY) and counts with PROC FREQ (with a SPARSE or template approach to keep zero rows), format the statistics as display text, transpose into the shell layout, add big N to the headers, and report with PROC REPORT and ODS RTF (titles, footnotes, page breaks). QC through an independent program and PROC COMPARE of the final data set.
+
+@topic Log Review & Debugging
+
+=== E open
+Q: Which log messages do you treat as problems even though the program "ran", and why?
+A: Uninitialized variables, repeats of BY values in MERGE, numeric/character conversion, invalid data or invalid arguments, multiple lengths for BY variables, character truncation, missing values generated by operations, division by zero, "W.D format was too small", apparent symbolic references not resolved, and remerging in PROC SQL. Each can hide a silent data error. A strong answer mentions automated log checks and a clean-log policy before QC.
+
+=== M open
+Q: A long SAS program fails halfway with a cascade of errors. Describe how you find and fix the root cause.
+A: Start from the first ERROR or suspicious WARNING, not the last. Identify the failing step and what it needed (data set, variable, macro variable). Check whether an earlier step silently produced zero records or was not created. Re-run from the failing step with OBS= limits or a small extract, turn on MPRINT, MLOGIC and SYMBOLGEN for macro code, add PUTLOG or %PUT checkpoints, then fix, rerun the whole program from a clean session and confirm a clean log.
+
+@topic Clinical SAS & SAS-to-R
+
+=== M open
+Q: What are the main differences you have to handle when moving a derivation from SAS to R?
+A: Missing values (SAS missing sorts lowest; R NA propagates and sorts last), rounding (SAS rounds half away from zero; R's round() rounds half to even), date origins (1960 vs 1970) and datetime handling, case sensitivity, implicit type conversion, lengths and truncation, formats versus factor labels, by-group processing versus grouped data, and PROC defaults (for example variance definitions, percentile algorithms). Validate with parallel runs and dataset comparison, and document each known difference.
+
+=== A open
+Q: How would you set up a SAS programming environment for a regulated study so that outputs are reproducible and auditable?
+A: Controlled folder structure with access control (raw, SDTM, ADaM, TLF, QC), version control of programs, standard autoexec and validated macro library with version pinning, batch runs with saved logs and automated log checks, run-order driver programs, metadata-driven specifications, independent QC with documented PROC COMPARE results, change control and traceability from output back to program, data and specification versions, and archiving of the final run.
+
+@topic DATA Step Fundamentals
+
+=== M open
+Q: A character variable is being truncated in your DATA step output. How do you find the cause and fix it properly?
+A: Check where the variable's length is first set during compilation: the first assignment, an input data set with a shorter length, a MERGE or SET order, or a function result (for example SUBSTR or a concatenation). PROC CONTENTS on inputs and output, and the log (for example "Multiple lengths" warnings) help. Fix with an explicit LENGTH (or ATTRIB) statement before the first reference, ideally driven by the specification, and re-run with a check that no values are truncated.
+
+=== A open
+Q: Explain how RETAIN, the sum statement and BY-group processing work together to derive a cumulative value per subject, and the mistakes you would look for in review.
+A: Sort by subject and time; use BY with FIRST. to reset (for example `if first.usubjid then cum = 0;`) and a sum statement (`cum + aval;`, which retains and treats missing as 0) or RETAIN with explicit logic. Look for: no reset at the start of a BY group, unsorted input, missing values propagating or being treated as 0 when the specification says otherwise, LAG or RETAIN used inside conditions, variables from SET that are retained automatically and overwritten, and output at the wrong point (explicit OUTPUT vs the implicit one).
+
+@topic Merging & Combining Data
+
+=== E open
+Q: What is the difference between SET and MERGE in a DATA step?
+A: SET reads observations one after the other (stacking data sets vertically, or interleaving with BY); MERGE combines observations side by side, matching them by the BY variables (or by position without BY). A strong answer mentions IN= flags, the need for sorted data with BY, shared variables being overwritten by the data set read last, and the many-to-many note.
+
+=== A open
+Q: When would you choose PROC SQL over a DATA step MERGE (or a hash object) to combine clinical data, and why?
+A: PROC SQL for many-to-many joins, joins on inequalities or ranges (for example date windows), joins of several tables without pre-sorting, and summary-then-join queries. DATA step MERGE for simple one-to-one or one-to-many joins by key with full control through IN= flags and BY-group logic. Hash objects for fast lookups of a small table into a large one without sorting. Discussion of performance, readability for reviewers, and handling of duplicates and missing keys.
+
+@topic Macro Language
+
+=== E open
+Q: What is the difference between a macro variable and a DATA step variable?
+A: A macro variable is text stored in a symbol table and substituted into the program before it is compiled (resolved with &name); a DATA step variable holds a value for each observation in the PDV while the step runs. Macro variables cannot see data values unless you create them from data (CALL SYMPUTX, PROC SQL INTO), and they resolve at compile time, which explains common timing bugs.
+
+@topic Procedures & Reporting
+
+=== A open
+Q: A table programmed with PROC REPORT must match a shell with indented rows, counts with percentages, zero rows for categories with no subjects and page breaks by parameter. How do you design the program?
+A: Build a complete display data set first: derive counts and denominators, create all categories from a template or a format with PRELOADFMT/COMPLETETYPES so that zero rows exist, format "n (%)" text, add order variables for rows and sections, and page variables. PROC REPORT then only displays: DEFINE with ORDER NOPRINT for sorting, COMPUTE blocks for indentation or styles, BREAK or page variables for page breaks, and ODS RTF styles. QC compares the display data set, not the RTF.
+
+@topic Log Review & Debugging
+
+=== A open
+Q: How would you build an automated log check for a study's batch run, and what would it report?
+A: Scan every log after the batch (a SAS or R script) for ERROR, WARNING and an agreed list of NOTE patterns (uninitialized, repeats of BY values, conversion, invalid data, truncation, missing values generated, apparent symbolic reference); allow documented exceptions; report per program the counts, first occurrence with line numbers and a pass or fail status; store the report with the run; fail the pipeline or block delivery on unexplained issues.
+
+@topic Clinical SAS & SAS-to-R
+
+=== E open
+Q: Why do submission data sets have to follow SAS transport version 5 limits, and what are the limits you check?
+A: Regulators such as FDA require XPT v5 files. Limits: variable names of up to 8 characters, labels of up to 40 characters, character values of up to 200 bytes, data set names of up to 8 characters, and ASCII-compatible text. Checks: lengths set from the specification (not left at 200), labels present, long text split according to the SDTM rules, and variable order as specified.
+
+%category sas
+%source QuantSkill v2.3 seed
+%prefix SAS
+
+@topic Log Review & Debugging
+
+=== M single
+G: ps:errors
+Q: A DATA step that sets two data sets stops with this error. What does it mean?
+```log
+ERROR: Variable TRTDUR has been defined as both character and numeric.
+```
+* TRTDUR is character in one input data set and numeric in the other one being combined
+- TRTDUR is used in a numeric calculation, but it has a character format attached to it
+- TRTDUR is created twice in the step, once by LENGTH and once by an assignment statement
+- TRTDUR is longer than 8 characters in one data set, which SAS cannot combine with SET
+E: A variable has one type in the PDV. Fix the type in the source (or convert it explicitly with INPUT or PUT under a new name) before combining the data sets.
+
+=== M- single
+G: ps:troubleshooting
+Q: A step runs without errors, but the log says `NOTE: The data set WORK.ADAE has 0 observations and 45 variables.` What is the most useful next check?
+* Check the values used in the subsetting condition, for example with PROC FREQ on the input
+- Rerun the step with a larger BUFSIZE, since the buffer was too small to write observations
+- Increase the MEMSIZE option, since SAS ran out of memory while writing the data set
+- Nothing, since zero observations is a valid result when there are no adverse events
+E: An empty result usually means the filter never matched, for example `if trtemfl = 'Y'` when the data hold "y", or a numeric flag compared with a character value. Look at the actual values before changing anything.
+
+=== A- single
+G: ps:errors
+Q: This step runs without an ERROR, but the log shows `NOTE: Variable AGE is uninitialized.` and three new data sets with 1 observation each. What happened?
+```sas
+data adsl2
+  set adsl;
+  agegr1 = ifc(age < 65, '<65', '>=65');
+run;
+```
+* Without the semicolon, `set` and `adsl` became output data sets, overwriting WORK.ADSL
+- The SET statement read only the first observation of ADSL, because of the missing semicolon
+- SAS added the missing semicolon itself, but it could not find AGE in the ADSL data set
+- The IFC function returned one row for each age group, which created three data sets
+E: `data adsl2 set adsl;` is one DATA statement that names three output data sets, and there is no SET statement, so the step runs once with no input. A clean-log check that treats "uninitialized" as a failure catches this at once.
+
+=== M+ single
+G: ps:ambiguity
+Q: A program header says "Input: ADSL from /prod/study01/adam", but its LIBNAME points to /dev/study01/adam, and past deliveries were made from both. What do you do before the final run?
+* Confirm the agreed source with the lead, then make the header and the LIBNAME agree
+- Follow the header, since the documentation describes the intended behaviour of the code
+- Follow the LIBNAME, since the code is what actually ran for the previous deliveries
+- Run it against both paths, and deliver whichever output looks more complete
+E: Neither the comment nor the code is automatically right. Confirm in writing, fix the mismatch and record the decision, so that the delivery is traceable to the intended data.

@@ -1,0 +1,9 @@
+# python3 -m pip install -r dev/video/requirements.txt && python3 -m playwright install chromium
+numpy
+scipy
+pillow
+playwright>=1.45
+fonttools
+brotli
+pypdfium2      # only needed if poppler's pdftoppm is not installed
+# ttspico      # optional Linux voice (SVOX Pico); macOS uses the built-in `say`

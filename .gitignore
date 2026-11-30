@@ -1,0 +1,28 @@
+# R / RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+*.tar.gz
+!examples/simulated-cohort/archive/*.tar.gz
+# runtime data written by the app (point QUANTSKILL_RESULTS elsewhere in production)
+/results/
+# development artefacts
+dev/tests/node_modules/
+dev/tests/_shots/
+dev/tests/_*
+dev/simulate/_*
+# OS / editors
+.DS_Store
+__MACOSX/
+*.tmp-*
+__pycache__/
+# literature used to draft questions (copyrighted, not redistributed)
+dev/literature/*.pdf
+# the captioned copy of the launch film is rebuilt by dev/video/make.py (not committed: size)
+media/*_captions.mp4
+# files dropped into the project folder (screenshots, downloads)
+/Screenshot*.png
+/QuantSkill-*.zip
+/video-fix.zip
+.Rproj.user

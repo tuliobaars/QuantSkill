@@ -1,0 +1,1099 @@
+# Multi-step scenarios (v2.3): one or two per skill area. Each unfolds over several locked decisions
+# and is scored as the mean of its steps. G: lines tag the problem-solving facet.
+
+%source QuantSkill v2.3 seed
+
+%category git
+%prefix GIT-SC
+@topic Problem-Solving Scenarios
+
+=== M+ scenario
+G: ps:recovery
+Q: You finished the work on `feature/adae-flags` and open a pull request into `devel`. GitHub says: **"This branch is 3 commits ahead of, 14 commits behind devel."** The branch is yours alone, and the team prefers a linear history for personal branches.
+E: Look before you integrate, integrate in the way the team agreed, resolve generated files with their tool rather than by hand, and overwrite only your own branch, safely.
+--- step
+Q: What do you do first?
+* Run `git fetch`, then `git log --oneline HEAD..origin/devel` to see what changed
+- Force-push your branch so that the pull request shows only your three commits
+- Delete your branch, create a new one from `devel` and copy your files over by hand
+- Ask the reviewer to merge the pull request as it is and fix any problems afterwards
+E: Knowing what changed (a package update? a renamed variable?) tells you what to re-check after integrating.
+--- step
+Q: Nothing in the 14 commits touches your files except `renv.lock`. How do you bring your branch up to date?
+[1] Rebase your branch onto `origin/devel`, then rerun the tests
+[0.75] Merge `origin/devel` into your branch, then rerun the tests
+[0.25] Merge your branch into `devel` locally and push `devel` directly
+[0] Reset your branch to `origin/devel` with `--hard` and redo the work
+E: Both rebase and merge are valid; rebase matches the team's preference for personal branches. Pushing straight to `devel` bypasses review, and a hard reset throws your work away.
+--- step
+Q: The rebase stops with a conflict in `renv.lock`: `devel` updated several packages, and you added `{gtsummary}`. How do you resolve it?
+```text
+CONFLICT (content): Merge conflict in renv.lock
+```
+[1] Take `devel`'s `renv.lock`, reinstall your package, `renv::snapshot()`, continue the rebase
+[0.5] Edit the JSON by hand, keeping both sides of each conflict hunk wherever the two versions differ
+[0.25] Keep your own version of `renv.lock`, since your branch contains the newer work and the new package
+[0] Delete `renv.lock` and let each person install whatever versions they have
+E: The lockfile is generated. Regenerating it from the agreed base plus your deliberate addition is safer than hand-editing JSON, and keeping your version silently reverts the team's package updates.
+--- step
+Q: The rebase is done and the tests pass. `git push` is rejected because the branch was pushed before the rebase. What now?
+* `git push --force-with-lease`, since the branch is yours and the rebase rewrote its commits
+- `git pull` and then `git push`, so that the old and the new commits are combined on the server
+- `git push --force`, since the branch is yours alone and nobody else can be affected by it
+- Push the result to a new branch and leave the old pull request open as well
+E: `--force-with-lease` refuses if someone else pushed in the meantime. Pulling would merge the old commits back in and duplicate them.
+
+=== A- scenario
+G: ps:recovery
+Q: You made three commits on your local `devel` branch before noticing they should have gone on a feature branch. Nothing has been pushed yet.
+E: Create a pointer to your work first, then move `devel` back, and check the result before you continue.
+--- step
+Q: What is the safest first command?
+* `git branch feature/listing-fix`, which keeps a branch pointing at your three commits
+- `git reset --hard HEAD~3`, which removes the three commits from `devel` before anything else
+- `git push origin devel`, so that the commits are safe on the server
+- `git stash`, which moves the three commits out of the way until you need them again
+E: Naming the commits first means nothing can be lost, whatever you do to `devel` next. `git stash` stores uncommitted changes, not commits.
+--- step
+Q: Now put `devel` back where the remote has it.
+* `git reset --hard origin/devel` on `devel`, once `git status` shows a clean tree
+- `git revert HEAD~3..HEAD`, which adds three new commits that undo the work on `devel`
+- `git branch -D devel`, which deletes the branch so that it can be recreated from scratch
+- `git rebase -i origin/devel` and mark all three commits as "fixup"
+E: The commits are not published, so moving the branch pointer is fine. Reverting would leave noise in `devel`'s history.
+--- step
+Q: How do you confirm that nothing was lost?
+* `git log --oneline --graph --all`: the commits are on the new branch, `devel` matches `origin/devel`
+- Rerun the whole study pipeline on `devel` and compare outputs, since they prove whether the commits are gone
+- Check the GitHub website, which shows every local branch and commit
+- No check is needed, since Git never loses commits while a terminal is open
+E: A quick graph view answers the question directly. If something did go wrong, `git reflog` would still show where the commits were.
+
+%category r
+%prefix R-SC
+@topic Problem-Solving Scenarios
+
+=== M+ scenario
+G: ps:errors
+Q: After the server's packages were updated to dplyr 1.1, your ADLB derivation prints this warning on every run. The output still appears.
+```r
+Warning message:
+In left_join(adlb, anrind_ranges, by = c("PARAMCD", "SEX")) :
+  Detected an unexpected many-to-many relationship between `x` and `y`.
+  i Row 3 of `x` matches multiple rows in `y`.
+  i Row 12 of `y` matches multiple rows in `x`.
+```
+E: New warnings are information. Read them literally, check the data they point to, and make the intended relationship explicit so that surprises become errors.
+--- step
+Q: What does the warning tell you?
+* Both tables have duplicated keys, so the join can multiply rows
+- The join columns have different types in the two tables, so some rows fail to match
+- dplyr 1.1 no longer supports joins on more than one column, so the result is incomplete
+- Some keys in `x` have no match in `y`, so their values are set to missing
+E: dplyr 1.1 started warning about many-to-many joins, which used to pass silently. Row 12 of the reference table matching several rows is expected; row 3 of ADLB matching several rows of the reference is the real problem.
+--- step
+Q: What is the most useful next step?
+* Count the keys in `anrind_ranges` to see why a PARAMCD and SEX repeats
+- Wrap the join in `suppressWarnings()`, since the output looks correct
+- Switch to `merge()` from base R, which does not give this warning
+- Pin dplyr to the previous version in `renv.lock`, so the warning goes away
+E: `count(anrind_ranges, PARAMCD, SEX) |> filter(n > 1)` shows the duplicates. Hiding the warning or downgrading leaves a possible row-multiplication bug in place.
+--- step
+Q: The reference table has age-specific ranges, so one PARAMCD and SEX can have several rows. What is the right fix?
+* Add the age band to the join keys (or filter by age), then declare `relationship = "many-to-one"`
+- Keep the first matching range for each PARAMCD and SEX with `distinct()`, then join again
+- Declare `relationship = "many-to-many"`, since the duplicated keys are expected in the reference table
+- Average the lower and upper limits over the age bands for each PARAMCD and SEX, then join
+E: The key was incomplete. With the full key and an explicit `relationship`, dplyr will error if duplicates ever sneak in again, turning a silent bug into a loud one.
+
+=== A- scenario
+G: ps:ambiguity
+Q: The ADLB specification says: **"Baseline is the last non-missing value before the first dose."** Eight subjects have a lab sample on the day of the first dose, with no collection time recorded. The statistician who wrote the spec is on leave for two weeks, and the dry run is in three days.
+E: Ambiguity is normal. Make it visible, choose a defensible rule, make it easy to change, and leave a written trail.
+--- step
+Q: What do you do first?
+[1] Post a written question in the spec tracker with the count, examples and two candidate rules
+[0.5] Ask the study lead for a call this afternoon to decide the rule together, then start programming
+[0.25] Pick the rule that seems most sensible to you and say nothing until someone asks
+[0] Exclude the eight subjects from the baseline derivation until the statistician returns
+E: A written question with concrete cases and options can be answered by anyone with authority, now or later. Excluding subjects changes the analysis population without approval.
+--- step
+Q: No answer arrives before the dry run. How do you proceed?
+[1] Apply the SAP or team convention as a documented, parameterised assumption
+[0.5] Run the dry run twice, once with each rule, and send both sets of outputs to the study team
+[0.25] Leave the baseline missing for the eight subjects until an answer comes
+[0] Hold the dry run for the whole study until the statistician is back
+E: A clearly documented assumption (for example "same-day samples without time are treated as pre-dose, per convention X") keeps the work moving and is cheap to change.
+--- step
+Q: How do you make the assumption visible to reviewers?
+* Record it in the spec and ADRG notes, and add a check that lists the affected subjects
+- Mention it in the chat channel, where everyone on the study team will see it before the dry run
+- Add a comment in the code only, since reviewers read the programs anyway
+- Nothing more is needed once the outputs have been produced and delivered
+E: Assumptions belong where reviewers look: the specification, the reviewer's guide and a listing of the cases it affects.
+
+%category sas
+%prefix SAS-SC
+@topic Problem-Solving Scenarios
+
+=== M+ scenario
+G: ps:errors
+Q: Your ADAE program runs to the end and the output looks plausible. The log contains these two notes:
+```log
+NOTE: MERGE statement has more than one data set with repeats of BY values.
+NOTE: Variable TRTSDT is uninitialized.
+```
+E: "The program ran" is not the same as "the program is right". Notes like these often mean silently wrong data.
+--- step
+Q: Which note do you investigate first, and why?
+[1] Both matter, but start with TRTSDT: every date derived from it is missing
+[0.75] Start with the MERGE note: duplicated keys can multiply or mismatch AE records
+[0.25] Neither: notes are informational, and only ERRORs need action before delivery
+[0] Delete both notes with `options nonotes;` so the log is clean for QC
+E: Both can be serious. A missing treatment start date breaks TRTEMFL and study days for every record, so it is usually the widest impact. Hiding notes hides bugs.
+--- step
+Q: TRTSDT exists in ADSL. Why would it be uninitialized in this step?
+* It is not on the data sets read in this step (dropped by a KEEP list, or not merged in)
+- ADSL stores TRTSDT as a character variable, which SAS reports as uninitialized in a DATA step
+- TRTSDT has a format attached, and formatted variables cannot be read by MERGE
+- The DATA step has too many variables, so SAS skipped the last ones in the PDV
+E: "Uninitialized" means the variable name is used but has no source in the step. Check the KEEP= lists and which data sets the MERGE really reads.
+--- step
+Q: After fixing the merge, how do you confirm the fix before sending the program to QC?
+* Rerun in a clean session, check the log, and compare record counts and key flags with the last run
+- Send it to QC straight away, since QC will find any remaining differences
+- Check only that the final data set has the same number of variables as before
+- Rerun only the fixed DATA step, using the data sets left in WORK from the last run, and check its log
+E: A clean rerun from scratch avoids stale WORK data sets. Comparing counts and flags shows what changed, and why.
+
+=== A- scenario
+G: ps:ambiguity
+Q: You call the team's standard macro `%tlf_freq` exactly as its header documentation describes. The call fails:
+```log
+ERROR: The keyword parameter POP was not defined with the macro.
+```
+E: When documentation and code disagree, the code is what runs. Fix your immediate problem, then fix the documentation so the next person doesn't hit the same wall.
+--- step
+Q: What does the error tell you?
+* The macro in use has no parameter called POP, so the documentation and the macro disagree
+- The POP parameter exists, but its value must be quoted because it contains a dataset name
+- The macro library is not compiled, so none of its parameters can be used yet
+- POP is a reserved word in SAS, so it cannot be used as a macro parameter name
+E: Keyword parameters must be declared in the `%macro` statement. The version you are calling declares something else.
+--- step
+Q: How do you find out what the macro really expects?
+* Read the `%macro` statement of the version actually called (check the autocall path)
+- Try other parameter names one by one until the call stops failing, then note the working one
+- Ask the macro's original author for a call to walk through all of the parameters together
+- Copy the macro into your own program and rename the parameter to POP
+E: The source is the ground truth. The `%macro tlf_freq(popvar=, ...)` line shows the current name in seconds.
+--- step
+Q: The parameter was renamed to POPVAR two releases ago, and the header was never updated. What do you do?
+[1] Use POPVAR, and open a change request to fix the header, linked to the version history
+[0.5] Use POPVAR now and tell your closest colleagues about the change
+[0.25] Use POPVAR now and add a note in your own program that the documentation is wrong
+[0] Rename the parameter back to POP in the shared library so that the documentation is right again
+E: Fixing the shared documentation helps everyone. Changing the shared macro's interface unilaterally would break every program that already uses POPVAR.
+
+%category shiny
+%prefix SHY-SC
+@topic Problem-Solving Scenarios
+
+=== M+ scenario
+G: ps:errors
+Q: Your Shiny app works on your laptop. After deploying it to Posit Connect, users only see: **"An error has occurred. Check your logs or contact the app author for clarification."**
+E: Generic messages hide the real error on purpose. Go to the logs, read the first real error, and fix the cause in the deployment rather than on the server by hand.
+--- step
+Q: Where do you look first?
+* The content's logs on Connect, which show the R error behind the generic message
+- The browser's developer console, which shows the full R stack trace from the server
+- The app's code on your laptop, since the error must be reproducible there
+- The Connect server's system logs, which an administrator has to send you
+E: Connect keeps per-content logs that publishers can read. The browser only receives the sanitised message.
+--- step
+Q: The log shows this. What is the cause?
+```text
+Warning in file(file, "rt") :
+  cannot open file 'C:/Users/jdoe/projects/study01/data/adsl.csv': No such file or directory
+Error in file(file, "rt") : cannot open the connection
+```
+* The app reads a file by an absolute path on your laptop, which the server does not have
+- The CSV file is too large for Connect, so the connection was refused
+- The server cannot read CSV files, so the data must be converted to parquet or RDS first
+- Another user had the file open, so the server could not get a lock on it
+E: The path in the message gives it away: a Windows home folder cannot exist on a Linux server.
+--- step
+Q: What is the right fix?
+* Use a project-relative path to a deployed file, or a shared location the server can read
+- Ask the administrator to create `C:/Users/jdoe/...` on the server and copy the data file there
+- Wrap the read in `try()`, so that the app starts even when the file is missing
+- Hard-code the server's path in the app, and change it back each time before working locally
+E: Relative paths (for example with `here`) or a configured data location (environment variable, pin, database) work in both places.
+
+=== A- scenario
+G: ps:troubleshooting
+Q: Users report that your Shiny app takes 6–8 seconds to react whenever they change any filter, even small ones.
+E: Measure before changing code, fix the biggest cost first, then smooth the interaction.
+--- step
+Q: What do you do first?
+* Profile a typical interaction (profvis, or reactlog for the reactive graph) to see where time goes
+- Rewrite the server code with data.table, which is faster than dplyr in every case and on every server
+- Ask the administrator for a server with more CPU cores
+- Add `bindCache()` to every reactive and output in the app
+E: Guessing wastes effort. A profile usually shows one dominant cost.
+--- step
+Q: The profile shows that a reactive re-reads a 2 GB file on every filter change. What is the fix?
+* Read the data once, outside the server function (or cache it), and filter in memory
+- Split the file into smaller files and read all of them on every filter change
+- Move the file read into `observe()`, so that it runs in the background while the user works
+- Use `isolate()` around the file read, so that it never depends on the inputs
+E: Data that does not depend on inputs should be loaded once per process (or shared through a cache), not once per interaction.
+--- step
+Q: One filter is a text box, and the app recomputes on every keystroke. What improves the experience?
+* `debounce()` the text input's reactive, so it fires only when typing pauses
+- `throttle()` the output, so that it renders every keystroke but more slowly
+- Replace the text box with a `renderUI()` that re-creates it after each keystroke
+- Add `Sys.sleep(1)` in the reactive, so that the user has time to finish typing
+E: Debouncing waits for a pause. It removes intermediate computations that nobody looks at.
+
+%category software
+%prefix SWE-SC
+@topic Problem-Solving Scenarios
+
+=== M+ scenario
+G: ps:troubleshooting
+Q: A test passes on your laptop but fails in CI on every run since yesterday.
+E: Read the CI log as the primary evidence, look for environment differences, and make the environment explicit in code rather than relying on machine defaults.
+--- step
+Q: What do you do first?
+* Read the CI log from the first failure; compare its versions and settings with yours
+- Rerun the CI job a few times, since CI failures are usually random
+- Disable the failing test for now, since it passes locally and the code is therefore correct
+- Ask the person who set up CI for a call to look at the runner together
+E: The first failure and the environment section of the log (R version, OS, package versions, locale, time zone) are the key evidence.
+--- step
+Q: The log shows this failure. What is the likely cause?
+```text
+-- Failure: study day is computed from the datetime -------------------------
+`derive_ady(...)` (`actual`) not equal to 12 (`expected`).
+  `actual`: 11
+```
+And the runner reports: `TZ: UTC`. Your laptop runs on Europe/Berlin time.
+* The code converts datetimes in the machine's default time zone, so dates shift near midnight
+- The test data were changed yesterday, so the expected value is now 11 instead of 12
+- The CI machine runs an older R version that computes dates and differences differently
+- Floating point rounding differs between operating systems, so one day is lost in the difference
+E: A datetime near midnight is a different date in another time zone. Reading "TZ: UTC" next to an off-by-one-day result is the clue.
+--- step
+Q: What is the robust fix?
+* Make the time zone explicit in code and test, e.g. `tz = "UTC"` as the spec requires
+- Set the CI runner's time zone to Europe/Berlin, so that it matches your laptop and the tests pass
+- Change the expected value to 11, since CI is the reference environment
+- Round the datetime to the nearest day before deriving the study day
+E: Code that depends on a machine default will break again somewhere else. The specification decides which time zone applies; the code should say it explicitly.
+
+=== A- scenario
+G: ps:recovery
+Q: After merging `devel` into your branch, `renv::restore()` on the shared server fails:
+```text
+Error: package 'pkgtables' version 3.0.0 requires R >= 4.4.0, but R 4.3.2 is in use
+```
+E: Read the constraint in the message, work within the validated environment, and resolve the version with the team rather than around it.
+--- step
+Q: What does the error mean?
+* The lockfile now asks for a package version that cannot be installed on this R version
+- The package is not available from the repository, so the name in the lockfile must be misspelled
+- renv cannot restore on shared servers and must be run on a laptop instead
+- The package was installed, but it needs a restart of R before it can be loaded
+E: Someone updated the package on a newer R. The lockfile records the version; the server's R cannot satisfy its requirement.
+--- step
+Q: The server's R version is part of the validated environment and cannot change this month. What do you do?
+[1] Pin a compatible version (`renv::install("pkgtables@2.5.1")`), snapshot, explain in the PR
+[0.5] Ask IT to upgrade R on the shared server today, so that the lockfile can be restored
+[0.25] Install the package outside renv in your personal library, so that it loads for you at least
+[0] Remove `renv.lock` from the project, so that restore no longer fails on anyone's machine
+E: Working within the validated environment, and documenting the pin, keeps the project reproducible. Personal libraries and deleted lockfiles make it irreproducible.
+--- step
+Q: How do you prevent this next time?
+* Run CI on the validated server's R version, so such lockfile changes fail before merging
+- Forbid everyone from updating any package until the next validation cycle
+- Keep a separate lockfile for each developer, so that their package updates never conflict
+- Restore packages only once a year, during the annual validation
+E: Testing on the target environment catches incompatible updates at review time, when they are cheap to fix.
+
+=== M scenario
+G: ps:ambiguity
+Q: You join a project and follow the README: **"Run `make all` to rebuild every output."** In the terminal you get:
+```text
+make: *** No rule to make target 'all'.  Stop.
+```
+E: When documentation is outdated, look for the executable truth (CI config, scripts, history), confirm it, and then fix the documentation for the next person.
+--- step
+Q: What does the message tell you?
+* There is no Makefile with an `all` target here, so the README is probably out of date
+- Make is not installed on this machine, so the command cannot run at all
+- The `all` target exists but failed, and its log is in the `outputs/` folder of the project
+- You must run `make` as an administrator to build every output
+E: Make found no rule for `all`. The repository now has a Snakefile and no Makefile, which points to a changed workflow.
+--- step
+Q: Where do you find out how the project is really built today?
+[1] The CI workflow and recent commit history, which show the commands that actually run
+[0.5] A post in the team channel asking how to build the project, with the commands you already tried
+[0.25] The original author, by direct message, even though they have left the team
+[0] Trial and error with different commands until something produces outputs
+E: CI configuration is documentation that is executed, so it cannot silently go stale. Asking in the channel is fine too, and better with evidence of what you checked.
+--- step
+Q: You confirm that the project now runs with `snakemake --cores 4`. What do you do about the README?
+* Open a pull request that updates the README and mentions the change in its description
+- Nothing, since everyone else on the team already knows the new command
+- Add a comment in the Snakefile, since that is where developers look
+- Send an email to the team, so that they can update their own notes
+E: Fixing the document at the source is a small, reviewable change that saves the next person the same detour.
+
+%category tools
+%prefix TLS-SC
+@topic Problem-Solving Scenarios
+
+=== M+ scenario
+G: ps:errors
+Q: You try to publish a Shiny app to Posit Connect from Workbench, and the deployment stops before uploading:
+```text
+Error: Unable to determine the source location for some packages.
+Packages should be installed from a package repository like CRAN or a version control system.
+Check that options('repos') refers to a package repository containing the needed package versions.
+```
+E: Deployment errors usually name the missing information. Make every package installable from a known repository, then redeploy from a clean state.
+--- step
+Q: What does the message mean?
+* A package was installed from a local file or folder, so Connect cannot know where to get it
+- The app uses too many packages, and Connect limits each deployment to a fixed number of them
+- Connect cannot install packages at all, so the app must bundle its own library
+- The network to CRAN is down, so Connect cannot check package versions at the moment
+E: Connect rebuilds the library on the server from the recorded sources. A package installed from a tarball on your disk has no source it can use.
+--- step
+Q: The culprit is `{studyutils}`, an internal package you installed from a `.tar.gz` on your home drive. What is the durable fix?
+* Publish the package to the internal Package Manager (or Git) and reinstall it from there
+- Copy the `.tar.gz` into the app folder, so that it is uploaded together with the app's code
+- Remove `{studyutils}` from the deployment and copy its functions into `app.R`
+- Ask the Connect administrator to install the package system-wide by hand
+E: Installing from a repository records the source, so every deployment (and every colleague) gets the same package.
+--- step
+Q: After reinstalling, what do you do before deploying again?
+* Update the lockfile or manifest with the new source, commit, and redeploy from a clean session
+- Deploy immediately; Connect will detect that the package source has changed
+- Restart Workbench, which clears the old package information from the project
+- Deploy with the option that skips package checks, since the package itself is now fine and tested
+E: The recorded source must reach the deployment metadata, otherwise the next deploy will fail the same way.
+
+=== A- scenario
+G: ps:ambiguity
+Q: You must deliver outputs for a submission from the validated environment. The validation documentation lists **R 4.2.3 and admiral 0.10**, but Workbench starts new sessions with **R 4.3.2**, and the project's `renv.lock` pins **admiral 0.12**.
+E: In a regulated context, ambiguity about the environment is a quality issue. Establish the facts, escalate in writing, and don't resolve it by quietly picking one.
+--- step
+Q: What do you do first?
+* Check which validated environment the project is registered against, and document the mismatch
+- Use R 4.3.2 and admiral 0.12, since those are newer and the lockfile is the more recent document
+- Install R 4.2.3 and admiral 0.10 in your personal library and run the outputs there
+- Carry on as usual, since the validation document is probably just out of date
+E: Facts first: which environment the study is registered to use, and where the versions differ.
+--- step
+Q: The study is registered against the documented environment, but the lockfile was updated by a colleague last month. Whom do you involve, and how?
+[1] The platform or validation owner and the study lead, in a written ticket with versions and impact
+[0.5] The colleague who updated the lockfile, by direct message, to ask them why they did it and to revert it
+[0.25] The whole programming department, by email, so that everyone is warned
+[0] Nobody; you revert the lockfile yourself and rerun the outputs
+E: Environment decisions in a GxP setting need the owners and a record. A ticket captures the decision and its rationale for audits.
+
+%category cdisc
+%prefix CDI-SC
+@topic Problem-Solving Scenarios
+
+=== M+ scenario
+G: ps:errors
+Q: The conformance report on your SDTM AE domain lists 43 records with the same finding: **"AEDECOD is missing, but AETERM is populated."**
+E: Map the message to its source, fix the data where it originates, and never make up values to pass a check.
+--- step
+Q: What does this finding most likely point to?
+* The 43 terms are not yet coded to MedDRA, so the coded term is empty
+- AEDECOD was dropped from the AE domain by a KEEP statement in your mapping program
+- The conformance tool uses a newer MedDRA version that does not contain these terms
+- The AE domain contains duplicate records, so the check counts the same event twice
+E: A record-level pattern (verbatim present, decode missing) usually means uncoded terms, for example new AEs since the last coding cycle.
+--- step
+Q: What do you do?
+[1] Confirm with data management that the terms are uncoded and when coding is due; rerun after it
+[0.5] Code the 43 terms yourself by choosing the closest MedDRA preferred terms, and tell data management
+[0.25] Copy AETERM into AEDECOD, so that the variable is no longer missing
+[0] Remove the 43 records from the AE domain until they have been coded
+E: Coding is a data management process with its own conventions and review. Programmers should not code terms or drop records to make a check pass.
+--- step
+Q: The deliverable is due before the next coding cycle. How do you handle the remaining findings?
+* Deliver with the findings explained (uncoded terms, due at the next cycle) and the records listed
+- Deliver with the findings unexplained, since reviewers know coding is ongoing
+- Postpone the delivery until the conformance findings are zero, whatever the agreed timeline says
+- Suppress the check in the conformance tool's configuration for this study
+E: An explained, time-bound issue is acceptable for an interim delivery. Suppressing or ignoring it hides it from the people who need to know.
+
+=== A- scenario
+G: ps:ambiguity
+Q: The ADAE specification says: **"TRTEMFL = 'Y' if the AE started on or after the first dose date."** An AE has AESTDTC = "2024-03" (day unknown), and the subject's first dose was on 2024-03-15.
+E: When a rule meets data it did not anticipate, surface the gap, apply a conservative and documented rule, and get the decision recorded in the specification.
+--- step
+Q: What is the issue?
+* The rule cannot be applied directly: with the day unknown, the AE may start before or after dosing
+- The AE is clearly not treatment-emergent, since the month started before the first dose
+- The AE is clearly treatment-emergent, since the AE and the first dose happened in the same month and year
+- Partial dates are not allowed in SDTM, so the record must be rejected by the mapping
+E: A partial date in the same month as the first dose is genuinely ambiguous. This is what date imputation rules are for.
+--- step
+Q: The SAP has a general imputation rule for AE start dates but it does not mention this case explicitly. What is the best approach?
+[1] Impute conservatively under the SAP rule, set ASTDTF, and raise the case for confirmation
+[0.5] Impute the 15th (mid-month) and continue, since it is a common convention
+[0.25] Leave ASTDT missing and set TRTEMFL to missing for this record
+[0] Set TRTEMFL = "N", since a partial date cannot prove that the AE is treatment-emergent for this subject
+E: Conservative imputation avoids under-counting adverse events on treatment, and the imputation flag plus a written question make the decision reviewable.
+
+%category clinical
+%prefix CTR-SC
+@topic Problem-Solving Scenarios
+
+=== A- scenario
+G: ps:ambiguity
+Q: While programming ADSL, you notice that the protocol defines the primary analysis population as "all randomised participants (ITT)", while the SAP describes the full analysis set as "all randomised participants who received at least one dose".
+E: Inconsistent source documents are a finding, not a choice for the programmer. Raise it with the owner before the data are unblinded and make sure the outcome is documented.
+--- step
+Q: What is the problem?
+* The two documents describe different populations, which can change the primary analysis
+- There is no problem: both sentences describe the ITT population, just in different words
+- The SAP is wrong by definition, since the protocol always takes precedence
+- The protocol is wrong by definition, since the SAP is the more recent document
+E: Excluding randomised participants who never took a dose is a modified ITT set. Whether that is acceptable is a statistical and regulatory decision.
+--- step
+Q: What do you do?
+[1] Raise it in writing with the trial statistician before lock, giving the number randomised but not dosed
+[0.5] Program both flags in ADSL, and let the statistician choose when the outputs are reviewed
+[0.25] Follow the SAP, since programmers work from the SAP, and mention the difference at the next team meeting
+[0] Follow the protocol, since it is approved by ethics committees, without telling anyone
+E: Quantifying the impact (for example "4 randomised participants were never dosed") helps the statistician decide quickly. The decision must be made before unblinding.
+--- step
+Q: The statistician confirms that the protocol definition applies and that the SAP will be amended. What else should happen?
+* The ADSL spec and define.xml are updated, and the SAP amendment is final before unblinding
+- Nothing, since the programmer now knows which definition to use
+- The protocol is amended to match the SAP, so that both documents agree before the analysis starts
+- The change is noted in the CSR only, after the results are known
+E: The decision must be traceable in the documents that reviewers use, and made before the results are known.
+
+=== A scenario
+G: ps:troubleshooting
+Q: In a blinded Phase II trial, you produce a dry-run listing of PK concentrations for the blinded data review meeting. Several participants show measurable drug concentrations at every visit, and you know that one third of the participants are on placebo.
+E: Some data can unblind by themselves. Stop the spread, route the issue through the unblinded channel, and let the right people look.
+--- step
+Q: What is the immediate risk?
+* The listing could reveal individual treatment assignments to blinded team members
+- The PK laboratory has mixed up the units of the concentration results
+- Placebo participants are not allowed to have PK samples taken at all
+- The listing breaks the data standards, since PC data cannot be listed
+E: Measurable concentrations identify participants on active drug. PK data are a classic source of accidental unblinding.
+--- step
+Q: What do you do?
+[1] Do not circulate it; inform the study lead and the unblinded statistician by the agreed route
+[0.5] Remove the concentration column from the listing and circulate the rest of it as planned tomorrow
+[0.25] Circulate the listing, but ask attendees not to look at the concentration column
+[0] Circulate the listing, since dry-run data do not count as unblinded results
+E: The trial's blinding plan decides who may see PK data before lock. Removing a column may still leave other unblinding clues, so the owners should decide.
+--- step
+Q: The unblinded statistician finds that some placebo participants really do have measurable concentrations. What is the most likely explanation to check?
+* Sample or kit mix-ups at the site or lab, which need queries and may be deviations
+- Placebo contains a small amount of active drug in every trial, by design, to maintain the blind
+- The assay always reports measurable values, even for blank samples
+- Placebo participants take the active drug at home, so it is expected
+E: Unexpected concentrations in placebo participants point to dispensing, labelling or sample handling errors, which must be investigated without unblinding the team.
+
+%category phases
+%prefix PHS-SC
+@topic Problem-Solving Scenarios
+
+=== A- scenario
+G: ps:troubleshooting
+Q: You prepare the dose-escalation table for a 3+3 first-in-human study. The DLT observation window is 28 days. At dose level 3, the draft table shows **2 of 6 participants with a DLT**, but one of the two events is a grade 3 event on **day 33**.
+E: Dose-escalation decisions follow pre-specified definitions. Check the data against the definitions and give the committee a clear, documented basis.
+--- step
+Q: What do you check first?
+* Whether the day-33 event meets the protocol's DLT definition and window
+- Whether the participant's dose was higher than planned on day 33
+- Whether the event was reported by the site within 24 hours
+- Whether the event appears in the MedDRA dictionary as a dose-limiting toxicity term
+E: An event outside the DLT window is usually not a DLT, although it still matters for safety.
+--- step
+Q: By the protocol, the day-33 event is not a DLT. How many DLTs does dose level 3 have, and what does the 3+3 rule suggest?
+* 1 of 6, so escalation to dose level 4 can be considered
+- 2 of 6, so dose level 3 exceeds the MTD
+- 1 of 6, so three more participants must be treated at dose level 3
+- 0 of 6, since one DLT in six does not count
+E: At most 1 of 6 allows escalation. The late event is still reported and considered by the safety review committee.
+--- step
+Q: How do you present this to the dose-escalation committee?
+* Show DLTs per the definition, and list the late grade 3 event separately with its timing
+- Show only the DLT count, since events outside the window are not relevant to the escalation decision
+- Count the late event as a DLT, so that the committee is as cautious as possible
+- Remove the late event from all outputs until the study is complete
+E: Committees decide with all safety data. Separating "DLT by definition" from "other important events" avoids silent re-definition in either direction.
+
+=== M+ scenario
+G: ps:errors
+Q: In a Phase I PK concentration listing, three participants have measurable concentrations in their **pre-dose** sample on Day 1, before their first ever dose.
+E: Impossible values are signals of data or process problems. Investigate and query them rather than fixing them silently, and follow the pre-specified handling rules.
+--- step
+Q: What are the most plausible explanations?
+* Sample timing or labelling errors, contamination, or a dose given before the sample
+- Normal biological background levels, since every drug occurs naturally in blood
+- Carry-over from the participant's previous dose in this study
+- A rounding error in the listing program, which turned zeros into small positive values
+E: On Day 1 of a first-in-human study there is no earlier dose, so carry-over is impossible. Timing, labelling and contamination are the usual suspects.
+--- step
+Q: What do you do with these values?
+[1] Keep them, flag them, and raise data queries with the site and the bioanalytical lab
+[0.5] Exclude them from the NCA quietly, since they are clearly wrong
+[0.25] Set them to zero, since pre-dose values should be below the lower limit of quantification
+[0] Delete the three records from the PC domain before the next delivery
+E: Source data are corrected only through the proper query process. Analysis exclusions follow the SAP rules and are listed.
+
+%category pkpd
+%prefix PKP-SC
+@topic Problem-Solving Scenarios
+
+=== A- scenario
+G: ps:errors
+Q: The NCA output for one participant reports a terminal half-life of **240 hours** for a drug with an expected half-life of about 12 hours. The output also shows **adjusted R² = 0.62**, with lambda z estimated from 3 points that include the Tmax sample.
+E: An implausible parameter is a prompt to check how it was estimated. Apply the pre-specified rules; never pick points to get the answer you expect.
+--- step
+Q: What is the most likely problem?
+* The terminal phase was poorly defined (the fit included Cmax), so lambda z is unreliable
+- The participant is a slow metaboliser, so 240 hours is the true half-life
+- The concentrations were entered in the wrong units, which changes the half-life by a factor
+- The NCA software cannot handle half-lives longer than 24 hours
+E: Points at or before Tmax are not in the elimination phase, and a low adjusted R² says the line fits poorly.
+--- step
+Q: What do you do?
+[1] Apply the SAP's lambda z rules (points after Cmax, minimum number, R² threshold); flag if unmet
+[0.5] Remove points one by one until the half-life looks close to 12 hours
+[0.25] Report the value as calculated, since the software chose the points and it is validated software
+[0] Replace the half-life with the population average of 12 hours
+E: Point selection must follow pre-specified criteria. If no valid terminal phase exists, lambda z based parameters (half-life, AUCinf) are not reported for this profile.
+
+=== M scenario
+G: ps:ambiguity
+Q: A clinical pharmacologist sends you a one-line request: **"Please add mean concentrations by dose to the Phase I tables."** There is no further detail, and the SAP's PK section is still a draft.
+E: Short requests often hide decisions with real consequences. Ask about the choices that change the numbers, offer defaults, and record the answer.
+--- step
+Q: Which open questions matter most before you program the table?
+* Arithmetic or geometric means, how BLQ values are handled, and nominal or actual times
+- The font, the page orientation and the colour of the table header
+- Whether the table should be in RTF or PDF, and the file naming convention for the outputs
+- The order of the dose groups and whether totals are needed across doses
+E: The type of mean, the BLQ rule and the time grouping change the numbers; layout questions can wait for the shell review.
+--- step
+Q: How do you ask?
+[1] One written message listing the three decisions, each with a proposed default to confirm
+[0.5] A call to walk through the table together before writing anything
+[0.25] Three separate chat messages, one per question, as each comes to mind
+[0] No question: program your own defaults and wait for comments on the first draft of the table
+E: A single message with proposed defaults lets the pharmacologist answer in a minute ("yes to all, but geometric means"), in any time zone.
+
+%category ich
+%prefix ICH-SC
+@topic Problem-Solving Scenarios
+
+=== A- scenario
+G: ps:ambiguity
+Q: A site reports a fatal, unexpected adverse event on Friday evening. The sponsor's safety team first receives a report with an identifiable patient, a reporter, the suspect drug and the event on **Monday**. The investigator considers it possibly related.
+E: Safety timelines are precise. Identify when the clock starts, which timeline applies, and what must follow.
+--- step
+Q: When does the clock for the expedited report start (day 0)?
+* Monday, when the sponsor first has the minimum information for a valid case
+- Friday evening, when the event happened at the site
+- The day the investigator signs the final, complete case report form
+- The day the medical monitor finishes the causality assessment
+E: Day 0 is the sponsor's first receipt of the minimum criteria, not the date of the event.
+--- step
+Q: What is the reporting deadline for the initial expedited report?
+* 7 calendar days from day 0, since it is a fatal, unexpected SUSAR
+- 15 calendar days from day 0, since all SUSARs share the same deadline
+- 24 hours from day 0, since deaths must always be reported within a day
+- In the next DSUR, since the trial is ongoing and the drug is unapproved
+E: Fatal or life-threatening SUSARs have a 7-day initial deadline, with a complete follow-up within 8 more days; other SUSARs have 15 days.
+--- step
+Q: On day 5, the site sends the autopsy report with important new details. What does this mean for reporting?
+* A follow-up report is due, with its own clock from receipt of the new information
+- The 7-day clock restarts from day 5 for the initial report
+- Nothing more is reported, since the initial report already covers the case and its outcome
+- The case is withdrawn and reported again later as a new case
+E: Significant follow-up information is reported as it arrives; the initial report is not delayed waiting for completeness.
+
+=== M+ scenario
+G: ps:troubleshooting
+Q: During an internal audit, you are asked for the QC evidence for the ADAE dataset in the CSR. You find that the documented QC comparison was run on the **previous data cut**, and ADAE was re-run on the final data without repeating QC.
+E: Audit findings are handled transparently: do not backdate or hide, fix the gap, and address the process that allowed it.
+--- step
+Q: What do you do first?
+* Tell the auditor and the study lead what you found, factually, and record it
+- Re-run QC now and file it with the date of the original QC run
+- Show the previous QC record, since the program did not change between cuts
+- Say the evidence is being collected and quietly repeat the QC before showing it
+E: Backdating or presenting old evidence as current is a data integrity breach, far worse than the original gap.
+--- step
+Q: What corrective action follows?
+* Repeat QC on the final data now, document it with its real date, and assess the impact on outputs
+- Nothing, since the final outputs were already delivered and accepted
+- Re-run the whole study's outputs from scratch with a new programming team and new programs
+- Remove ADAE from the CSR until the next submission
+E: Evidence of QC on the data actually used is what GCP expects. The impact assessment decides whether anything delivered must be corrected.
+--- step
+Q: How do you prevent a recurrence?
+* A CAPA: a process change such as requiring QC evidence on the final cut in the checklist
+- A reminder email to the team to be more careful in future
+- Run QC only once per study, at the very end, to avoid repeats
+- Keep QC evidence only for the final outputs, and skip QC for dry runs and interim deliveries
+E: A CAPA targets the root cause (nothing checked that QC matched the final cut), so the fix does not depend on memory.
+
+%category async
+%prefix ASY-SC
+@topic Problem-Solving Scenarios
+
+=== M scenario
+G: ps:ambiguity
+Q: A ticket assigned to you says: **"Please update the demographics table to the new format."** No link, no attachment, and the requester is in a time zone 7 hours ahead and already offline.
+E: Ambiguous requests are resolved in writing, with concrete options, while you keep moving on the parts that are clear.
+--- step
+Q: What do you do first?
+[1] Reply in the ticket: which template (two likely candidates linked) and by when?
+[0.5] Ask the requester for a call tomorrow morning to understand exactly what the request means
+[0.25] Wait for the requester to add details, since the ticket is incomplete
+[0] Guess which format they mean and update the table right away
+E: A precise question with candidates can be answered in one line when they come online, and the ticket keeps the record.
+--- step
+Q: While you wait for the answer, what is the most productive thing to do?
+* Prepare what does not depend on the answer, such as checking the data and current program
+- Start on a different study, and come back to the ticket next week
+- Program both candidate formats fully now, so that either answer is already covered when it arrives
+- Nothing on this ticket, since any work now may be wasted
+E: Preparing the format-independent parts keeps the work moving without betting on a guess.
+--- step
+Q: The answer points to a template that conflicts with the company's standard TLF shell. What do you do?
+[1] Point out the conflict in the ticket, with the differences, and ask who decides
+[0.5] Follow the requester's template, since they own the deliverable
+[0.25] Follow the company standard, and tell the requester afterwards
+[0] Make a new format that combines both of them, so that nobody has to decide between them
+E: Surfacing the conflict with evidence lets the right person decide once, in writing.
+
+=== M+ scenario
+G: ps:errors
+Q: A colleague messages you directly: **"Can we call? My ADSL program doesn't run."** You are in the middle of a deadline task.
+E: Good async help teaches the pattern: ask for the evidence, read the error, point to the fix, and make the answer findable for the next person.
+--- step
+Q: How do you reply?
+[1] Ask for the exact error, the failing step and what changed; offer a call if that doesn't unblock them
+[0.5] Say you are busy and ask them to try again later in the week, once your deadline has passed
+[0.25] Accept the call right away, since talking is faster than writing and they are clearly stuck
+[0] Ignore the message until your deadline task is finished
+E: The error text usually makes a call unnecessary, and it costs them a minute to paste.
+--- step
+Q: They paste this error. What does it most likely mean?
+```r
+Error in `mutate()`:
+i In argument: `TRTDURD = TRTEDT - TRTSDT + 1`.
+Caused by error:
+! object 'TRTSDT' not found
+```
+* TRTSDT is not a column of the data at that point, e.g. derived later or named differently
+- TRTSDT is a date, and dates cannot be subtracted inside `mutate()`
+- The `mutate()` function is masked by another package that was loaded after dplyr in the session
+- TRTSDT exists but contains only missing values, so R cannot find it
+E: "Object not found" inside a dplyr verb means the name is neither a column nor an object. Checking `names()` at that step, or the order of the derivations, finds it.
+--- step
+Q: It was the order of the derivations, and it is fixed. What do you do next?
+* Suggest they post the error and fix in the team channel or error map, for the next person
+- Nothing; the problem is solved and the conversation can end
+- Ask them to always call you first in the future, since it was quick
+- Add the fix to your personal notes, so that you can answer faster the next time someone asks
+E: Closing the loop in a searchable place turns a one-off rescue into team knowledge.
+
+# ---------------------------------------------------------------------------------------------
+# Third scenario per area (v2.3): reading error messages, outdated instructions and recovery.
+
+%category git
+%prefix GIT-SC
+@topic Problem-Solving Scenarios
+
+=== M scenario
+G: ps:errors
+Q: Back from two weeks of leave, you run `git pull` on your local `devel` branch and get this:
+```text
+hint: You have divergent branches and need to specify how to reconcile them.
+fatal: Need to specify how to reconcile divergent branches.
+```
+E: Read the message literally, find out what is divergent before choosing a strategy, keep unreviewed work off shared branches, and set an explicit default so that the question does not come back.
+--- step
+Q: What does the message mean?
+* Your local `devel` and `origin/devel` each have commits that the other does not have
+- The remote server is unreachable, so Git cannot compare the two branches at all
+- Your working tree has uncommitted changes, so Git refuses to pull until you stash them
+- The `devel` branch was deleted on the remote while you were away on leave
+E: "Divergent" means both sides moved. Git needs to be told whether to merge, rebase or only fast-forward.
+--- step
+Q: `git log --oneline origin/devel..devel` shows two commits you made on `devel` before your leave. They were meant to go through a pull request. What is the best way forward?
+[1] Branch them off (`git branch fix/ae-dates`), reset `devel` to `origin/devel`, open a pull request
+[0.5] Run `git pull --rebase` and push the two commits straight to `devel`, since they are small
+[0.25] Run `git pull --no-rebase` and push the merge commit, since merging keeps everything
+[0] Run `git reset --hard origin/devel` and forget the two commits, since they are two weeks old
+E: The commits are unpublished, so moving them to a branch is cheap and keeps the review process. Pushing them directly skips review; resetting without a branch throws the work away (although the reflog could still save it).
+--- step
+Q: How do you avoid the question the next time you pull?
+* Set an explicit default, for example `git config --global pull.ff only`
+- Always pull with `--force`, which makes Git accept the remote version
+- Delete your local clone before each pull and clone the repository again
+- Stop pulling, and only ever push, so that the branches cannot diverge
+E: With `pull.ff only`, a pull that is not a fast-forward stops and shows you the situation; `pull.rebase true` is another common choice. Either way, the behaviour is deliberate.
+
+%category r
+%prefix R-SC
+@topic Problem-Solving Scenarios
+
+=== M+ scenario
+G: ps:troubleshooting
+Q: You are double programming a demographics table in R against the SAS production output. Every cell matches except one: 49 of 200 participants, which SAS shows as **25%** and your R output as **24%** (whole percentages).
+E: Reduce the difference to the smallest case, test the hypothesis directly, then fix it in a shared, tested helper rather than with a one-off tweak.
+--- step
+Q: What is the most likely cause?
+* A different rounding rule: R rounds half to even, SAS rounds half away from zero
+- SAS uses a different denominator for this cell, since the table has missing values
+- R computes percentages in single precision, which loses the last decimal place
+- The data differ: one participant was added to the SAS input after your extract
+E: 49 / 200 is exactly 24.5%. R's `round(24.5)` gives 24 (IEC 60559 rounds half to even), while SAS's ROUND gives 25.
+--- step
+Q: How do you confirm it?
+* Compare `round(24.5)` in R with ROUND(24.5, 1) in SAS on the unrounded value
+- Rerun the SAS program with more decimal places on every cell of the table
+- Ask the production programmer to send you their log and the full program
+- Check the package versions in `renv.lock`, since the rounding of numbers changed in base R 4.0
+E: A direct test of the hypothesis on the single value settles it in a minute. (R 4.0.0 did change `round()` for some decimal cases, but not the half-to-even rule.)
+--- step
+Q: How do you fix it?
+[1] Use a documented round-half-up helper agreed by the team, with tests for .5 cases
+[0.5] Add 0.0001 to every value before `round()`, which makes .5 round up in this table
+[0.25] Ask production to change their SAS program so that it rounds half to even like R
+[0] Accept the difference, since the two values are only one percentage point apart
+E: Output must follow the agreed convention (usually SAS-style half away from zero in clinical reporting). A tested helper used everywhere fixes all tables; adding a small constant is fragile and can break other values.
+
+%category sas
+%prefix SAS-SC
+@topic Problem-Solving Scenarios
+
+=== M scenario
+G: ps:troubleshooting
+Q: QC counts the participants with a potassium value below 5 in R with `adlb |> filter(PARAMCD == "K", AVAL < 5) |> distinct(USUBJID) |> nrow()`. Your SAS count, from the code below, is 3 higher.
+```sas
+proc sql;
+  select count(distinct usubjid) from adlb where paramcd = 'K' and aval < 5;
+quit;
+```
+E: When two implementations disagree, look for language semantics before suspecting data: here, how each language treats missing values in a comparison.
+--- step
+Q: What is the most likely cause?
+* In SAS, missing is lower than any number, so `aval < 5` also selects missing AVAL
+- PROC SQL counts every record, because `count(distinct ...)` is ignored in a WHERE query
+- R's `filter()` drops the first row of each group, so it always counts fewer participants
+- The R code compares PARAMCD with double quotes, which does not match SAS's single quotes
+E: In SAS, `.` sorts and compares below every number. In R, `NA < 5` is NA, and `filter()` drops those rows.
+--- step
+Q: How do you confirm it?
+* List the participants with `missing(aval)` among those SAS selects
+- Run both programs again tomorrow, since the data may have been refreshed
+- Compare the number of variables in the two data sets with PROC CONTENTS
+- Send both outputs to the statistician and ask which count looks more plausible
+E: If exactly three participants appear, the hypothesis is confirmed and you know who they are.
+--- step
+Q: Which count is right?
+[1] The one matching the spec's intent (usually excluding missing); make it explicit in code and spec
+[0.5] The R count, since R's handling of missing values is correct by definition
+[0.25] The SAS count, since SAS is the production language for this study
+[0] Both, since each language has its own rules and the difference is expected
+E: Neither language is "right"; the specification is. Make the handling of missing values explicit in both the code and the spec, so that the next comparison agrees for the right reason.
+
+%category shiny
+%prefix SHY-SC
+@topic Problem-Solving Scenarios
+
+=== M scenario
+G: ps:recovery
+Q: You deployed a new version of a Shiny app to Posit Connect at 17:00. At 17:20 the study lead writes that the app fails to start, and the safety review meeting that uses it is tomorrow at 09:00.
+E: Restore service first, then investigate without pressure, then change the process so that production is not where problems are found.
+--- step
+Q: What do you do first?
+* Restore the last working version (activate the previous bundle on Connect)
+- Debug the new version directly on the production content until the error is fixed
+- Delete the content item and deploy it again from scratch under the same name
+- Ask the study lead to postpone the safety review until the app is working again
+E: Connect keeps earlier bundles, so rolling back takes a minute and makes the meeting safe. Deleting content also loses its URL, settings and access list.
+--- step
+Q: The app works again. How do you find the cause?
+* Read the failed bundle's logs, then reproduce it in a staging copy or a clean local session
+- Redeploy the new version to production a few times to see if the failure repeats
+- Compare the two versions of `app.R` by eye, since the bug must be in the file that you changed
+- Ask the Connect administrator to find the bug, since the failure happened on their server
+E: The logs usually name the error (a package that failed to install, a missing environment variable, a file path); a non-production copy lets you test the fix safely.
+--- step
+Q: How do you prevent it from happening again?
+* Deploy to a staging copy first, and promote it to production after checks pass
+- Deploy only on Friday evenings, when fewer people use the app and problems matter less
+- Stop updating the app until the study has finished
+- Keep a zip of every version on your laptop, in case you need to restore an older one
+E: A staging step (manual or in CI) catches start-up failures before users see them. Connect's bundle history already covers the backup part.
+
+%category software
+%prefix SWE-SC
+@topic Problem-Solving Scenarios
+
+=== M scenario
+G: ps:errors
+Q: The CI check of your team's internal R package fails after your pull request. The end of the log reads:
+```text
+* checking for code/documentation mismatches ... WARNING
+Codoc mismatches from documentation object 'derive_flag':
+derive_flag
+  Code: function(data, var, flag_name = "FL")
+  Docs: function(data, var)
+Error: R CMD check found WARNINGs
+```
+E: Read the specific check that failed, fix the cause in the source rather than silencing the check, and move the check earlier in your own workflow.
+--- step
+Q: What does the warning mean?
+* You added `flag_name` to `derive_flag()`, but its help page was not regenerated
+- The function has two definitions in the package, one with each argument list
+- The documentation is correct, and the function's code is missing an argument
+- R CMD check does not allow default values such as `"FL"` for function arguments
+E: The Rd file (generated by roxygen2) still documents the old signature.
+--- step
+Q: What is the right fix?
+* Add `@param flag_name`, run `devtools::document()`, commit the new `man/` file
+- Set `error-on: "never"` in the CI workflow, so that warnings no longer fail the job
+- Delete `man/derive_flag.Rd`, so that there is no documentation left to mismatch
+- Rename the argument to `var2`, since the documentation already mentions `var`
+E: Documentation and code must agree; silencing the check or deleting the help page hides the problem from users.
+--- step
+Q: How do you catch this before CI next time?
+* Run `devtools::document()` and `devtools::check()` locally before pushing
+- Push directly to `main`, since CI only runs on pull requests in this repository
+- Ask a reviewer to read every help page by hand before each merge
+- Run the CI workflow only once a week, so that failures are batched together
+E: A local check (or a pre-commit hook that runs `document()`) gives the same answer in minutes and keeps CI for confirmation.
+
+%category tools
+%prefix TLS-SC
+@topic Problem-Solving Scenarios
+
+=== M+ scenario
+G: ps:troubleshooting
+Q: A weekly Quarto report renders fine when you click **Render** in the IDE, but the scheduled render on Posit Connect fails with `Error: object 'adsl' not found`.
+E: "Works for me" often means "depends on my session". Reproduce in a clean environment, then make the document self-contained.
+--- step
+Q: What is the most likely cause?
+* It uses an object that exists in your session but is never created in the document
+- Connect cannot read `.rds` or parquet files, so the data set could not be loaded at all
+- The scheduled render uses an older Quarto version that does not support R chunks
+- Connect renders documents without running any code, so no objects ever exist
+E: If `adsl` was loaded in the console and the document relies on it, only your session can render it.
+--- step
+Q: How do you reproduce the failure on your own machine?
+* Render from a terminal, in a clean session: `quarto render report.qmd`
+- Click Render in the IDE again, after restarting the IDE application and the R session
+- Deploy the report again and read the Connect log a second time
+- Run each chunk by hand in the console, in the order they appear
+E: A terminal render starts a fresh R process, just like Connect. Running chunks in the console uses your session and hides the problem.
+--- step
+Q: How do you fix it?
+* Read `adsl` inside the document, from the agreed data location
+- Save your workspace to `.RData` and publish it together with the report
+- Add `adsl` as an environment variable on Connect, holding the data
+- Wrap the failing chunk in `try()`, so that the report renders anyway
+E: A self-contained document reads its inputs explicitly (ideally from a path or connection set in configuration), so it renders the same anywhere.
+
+%category cdisc
+%prefix CDI-SC
+@topic Problem-Solving Scenarios
+
+=== M scenario
+G: ps:troubleshooting
+Q: Writing ADSL for the submission with `haven::write_xpt(adsl, "adsl.xpt", version = 5)` stops with an error: a variable name is too long for a version 5 transport file.
+E: Find exactly what violates the rule, fix the cause (the data set does not match its specification), and check against the specification before writing next time.
+--- step
+Q: What do you do first?
+* List the offending names: `names(adsl)[nchar(names(adsl)) > 8]`
+- Switch to `version = 8`, which allows long names and is accepted by FDA
+- Truncate every variable name to 8 characters with `substr()`
+- Write the data set to CSV instead, which has no limits on names
+E: FDA requires SAS transport version 5, which allows names of up to 8 characters. Truncating blindly can create duplicates and meaningless names.
+--- step
+Q: The only offender is `TRTSDT_IMP`, a working variable from the imputation step. What is the right fix?
+* Keep only the specification's variables, in the specified order, before writing
+- Rename it to `TRTSDTIM`, so that it fits and stays in the submitted data set
+- Add it to define.xml, so that the extra variable is documented for reviewers
+- Remove the imputation step, since it created a variable that cannot be submitted
+E: Working variables should not reach submission data. Selecting from the metadata also fixes the order and guards against other strays.
+--- step
+Q: How do you prevent it in the future?
+* Check the data set against the spec before export (metacore, xportr)
+- Ask reviewers to read the log of every program for variable names by hand
+- Avoid working variables in derivations, even when they make the code clearer
+- Write XPT files only at the very end of the study, once all data are final
+E: Automated metadata checks (names, types, lengths, labels, order) catch these problems every time, and xportr reports mismatches before writing.
+
+%category clinical
+%prefix CTR-SC
+@topic Problem-Solving Scenarios
+
+=== A- scenario
+G: ps:recovery
+Q: After database lock of a trial stratified by region and disease stage, data management finds that 12 of 480 participants were randomised under the wrong disease stage: the stratum in the IWRS does not match the eCRF.
+E: Randomisation is never undone; analyse as randomised, follow (or pre-specify) the rule for strata, check robustness, and document the errors transparently.
+--- step
+Q: What happens to the treatment assignment of the 12 participants?
+* Nothing: they stay in their randomised arm
+- They are re-randomised within the correct stratum
+- They are moved to the arm that balances the strata
+- They are excluded from all efficacy populations
+E: The randomised assignment is the basis of the ITT principle and cannot be changed after the fact.
+--- step
+Q: Which stratum values go into the stratified primary analysis?
+[1] The IWRS values used at randomisation, with a sensitivity analysis using the eCRF values
+[0.5] The eCRF values only, since they are the correct ones for these participants
+[0.25] Neither: drop the stratification factors from the primary analysis model for every participant
+[0] Exclude the 12 participants from the stratified analysis and analyse the rest
+E: Analysing by the strata as randomised is generally recommended, since they reflect how randomisation was actually done; the SAP should say so, and a sensitivity analysis shows whether the choice matters.
+--- step
+Q: How is this documented?
+* As protocol deviations, with their handling described in the CSR
+- In an email to the statistician, since it does not affect any of the study's outputs
+- Nowhere, since the primary analysis uses the strata as randomised
+- In the IWRS only, by correcting the stratum retrospectively
+E: Stratification errors are reported transparently (ICH E3 asks for deviations and their handling). Editing IWRS records after the fact would make the randomisation untraceable.
+
+%category phases
+%prefix PHS-SC
+@topic Problem-Solving Scenarios
+
+=== M scenario
+G: ps:ambiguity
+Q: In a single-arm Phase II oncology study, the protocol defines the primary endpoint as "objective response rate (best overall response of CR or PR per RECIST 1.1)". The SAP does not mention confirmation of responses, but the table shell is titled "Confirmed Objective Response Rate".
+E: When documents disagree on a definition that drives the primary result, work out why it matters, resolve it in writing with the owner, and check that the data support the answer.
+--- step
+Q: Why does the difference matter?
+* Counting unconfirmed responses can raise the ORR, and confirmation is expected here
+- It does not matter, since confirmation only changes the reporting of stable disease
+- It only matters for randomised trials, where the comparison between arms is primary
+- It changes the denominator of the ORR, but never the number of responders
+E: RECIST 1.1 requires confirmation of CR and PR in non-randomised trials where response is the primary endpoint, since single unconfirmed responses inflate the rate.
+--- step
+Q: What do you do?
+* Raise it in writing with the statistician, citing RECIST 1.1 and the shell
+- Program unconfirmed ORR, since the protocol is the higher-ranking document
+- Program confirmed ORR, since the shell is the document that programmers work from day to day
+- Program both, and let the team choose the one with the better result
+E: The statistician owns the definition. Bring the evidence and a proposal (for example confirmed ORR as primary and unconfirmed as supportive, with the SAP updated).
+--- step
+Q: Confirmed ORR is agreed. What do you check in the data?
+* That a confirmatory scan 4 or more weeks later is captured and linked
+- That every participant has at least one scan recorded before the first dose
+- That the best overall response variable is stored as a number, not as text
+- That the tumour measurements are recorded in centimetres, not in millimetres
+E: Confirmation needs a repeat assessment (no less than 4 weeks after the first response in RECIST 1.1). If the data or the derivation do not support it, the team needs to know early.
+
+%category pkpd
+%prefix PKP-SC
+@topic Problem-Solving Scenarios
+
+=== M+ scenario
+G: ps:troubleshooting
+Q: You QC the NCA of a Phase I study with your own R program. AUClast is 2–4% higher in your results than in the PK group's Phoenix WinNonlin output for most participants, while Cmax and Tmax match exactly.
+E: A small systematic difference in one parameter points to a method setting. Check the settings, prove it on one case, and fix it by aligning both with the plan.
+--- step
+Q: What is the most likely reason?
+* The two programs use different AUC methods (linear vs linear-up/log-down)
+- Concentrations below the limit of quantification were handled differently
+- One program used actual times and the other nominal times for every sample
+- Your program rounds the concentrations before the AUC is calculated
+E: The linear trapezoidal rule overestimates AUC in the declining phase compared with log-down, which gives a small, consistent difference while Cmax and Tmax agree.
+--- step
+Q: How do you confirm it?
+* Rerun one participant with each method, by hand or in your program
+- Rerun the whole study in your program with a different R version
+- Compare the number of samples per participant in the two data sets
+- Ask the PK group to rerun their analysis with a new software licence
+E: If your result reproduces theirs when you switch the method, the cause is proven for every participant.
+--- step
+Q: How do you resolve it?
+* Use the PK analysis plan's method in both, and record the settings in the QC record
+- Keep both sets of results, since each method is valid in its own software
+- Switch your program to whatever WinNonlin uses, since it is the reference software for PK analysis
+- Average the two sets of AUC values, so that the differences are halved
+E: The plan, not the software default, decides the method. Documented settings make the QC reproducible.
+
+%category ich
+%prefix ICH-SC
+@topic Problem-Solving Scenarios
+
+=== A- scenario
+G: ps:recovery
+Q: Two months after a clinical study report was submitted, a programmer finds that one safety table counted a participant twice (duplicate records after a merge). One adverse event rate is 12.5% instead of 12.0%.
+E: Confirm and size the problem, use the quality process so that the right people decide on regulatory communication, and fix the cause across all affected work, not only the one table.
+--- step
+Q: What do you do first?
+* Reproduce it, find every affected output, and size the impact on conclusions
+- Correct the table quietly, since the difference is only half a percentage point
+- Contact the regulatory agency directly to report the error before checking anything else
+- Do nothing, since the report was already submitted and cannot be changed
+E: Facts first: which outputs, which numbers, and whether any conclusion changes.
+--- step
+Q: Who needs to know, and how?
+* The study lead, the statistician and QA, through the quality-issue process
+- Only your line manager, by a private message, to avoid alarming the team
+- The whole company, by email, so that everyone learns from the mistake
+- Nobody, as long as the corrected table is used in any future submissions
+E: The quality process records the issue and its assessment; regulatory affairs decides whether and how agencies are informed.
+--- step
+Q: The table is corrected. What else is needed?
+* A root cause and CAPA (e.g. duplicate-key checks after merges), including other studies
+- A new naming convention for the output files, so that corrected tables stand out
+- An extra reviewer for the same table in future studies, while the process stays as it is
+- A note in the program header saying that the table was once wrong
+E: ICH E6 expects root-cause analysis and corrective and preventive actions for significant quality issues; shared code means other studies may be affected too.
+
+%category async
+%prefix ASY-SC
+@topic Problem-Solving Scenarios
+
+=== M scenario
+G: ps:troubleshooting
+Q: Your admiral derivation gives a different AVAL from QC for 3 participants. The colleague who knows this derivation best is 9 hours behind you, and you will post in the team channel before you log off.
+E: Make the problem reproducible without real data, narrow it down yourself, and leave a message that can be answered without a call.
+--- step
+Q: What do you include in your post?
+* A minimal reprex with made-up data, the expected and actual values, and your package versions
+- The whole program and the real patient-level data, so that nothing at all is missing from the post
+- "AVAL is broken for 3 subjects, can you check when you are online?" and nothing else
+- A screenshot of the two data sets side by side, with the three rows highlighted in red
+E: A reprex is runnable, small and safe to share; real patient data must not be posted, and a screenshot cannot be run.
+--- step
+Q: While you build the reprex with three made-up participants, the difference disappears. What now?
+* Add features of the real data back one at a time (partial dates, duplicates)
+- Post the reprex anyway, since it shows the code that you are using in the derivation
+- Conclude that QC must be wrong, since your code gives the right result on clean data
+- Give up on the reprex and send the real data through a secure channel instead
+E: The difference is caused by something in the real data. Adding features back one by one isolates it, and often solves the problem.
+--- step
+Q: You find the cause: one participant has two records on the same day. What do you post before you log off?
+* The finding, a minimal example, your proposed fix and the open question
+- Nothing, since you found the cause yourself and the problem is solved
+- A request for a call tomorrow morning to discuss the finding together
+- The fix only, committed directly to the shared branch without comment
+E: A complete written update lets your colleague confirm or correct your fix in their morning, and leaves a searchable record for the next person.

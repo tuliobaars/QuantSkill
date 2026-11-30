@@ -1,0 +1,526 @@
+%category phases
+%source QuantSkill v2.2 seed
+%prefix PHS
+
+@topic Development Milestones & Pathways
+
+=== E+ order
+Q: Put these milestones of a US drug development programme in order.
+1. Nonclinical safety and toxicology studies
+2. IND submission to FDA
+3. First-in-human (Phase I) study
+4. End-of-Phase 2 meeting with FDA
+5. Pivotal Phase III trials
+6. NDA or BLA submission
+E: Phases can overlap in practice (for example, Phase I studies of special populations run alongside Phase III), but the regulatory gates stay in this order.
+
+=== E single
+Q: After a sponsor submits an IND to FDA, when may the first clinical trial usually start?
+* 30 days after FDA receives it, unless FDA imposes a clinical hold
+- Only after FDA sends a formal written approval letter for the IND
+- Immediately, since the IND is only a notification to FDA
+- 6 months after submission, once the review team has inspected the site
+E: The 30-day review period gives FDA time to raise safety concerns. An IRB must also approve the trial.
+
+=== E+ single
+Q: How is a clinical trial application submitted in the European Union today?
+* Through the CTIS portal, under the Clinical Trials Regulation (EU) No 536/2014
+- Separately to each national authority, under the old Clinical Trials Directive
+- Directly to the EMA, which approves every trial for all member states at once
+- To the ethics committee of the lead site only, which informs the other countries
+E: The Regulation gives one application and a coordinated assessment across the member states concerned, with ethics review built in.
+
+=== M- single
+Q: What is the difference between an NDA and a BLA in the US?
+* An NDA is for most synthesised drugs; a BLA is for biological products
+- An NDA is for new indications of a drug; a BLA is for a brand-new active substance
+- An NDA is reviewed by FDA; a BLA is reviewed by the EMA for the US market
+- An NDA is for adults only; a BLA is needed for any paediatric use of a drug
+E: Biologics such as monoclonal antibodies and vaccines are licensed under the Public Health Service Act through a BLA.
+
+=== M single
+Q: What is the basis of FDA accelerated approval?
+* An effect on a surrogate endpoint reasonably likely to predict clinical benefit, with confirmatory trials required
+- Any positive Phase II trial in a rare disease, without the need for any further studies
+- A faster review clock for any application that the sponsor pays an extra fee for
+- Approval in another major region, which FDA accepts without its own review
+E: If the confirmatory trials do not verify the clinical benefit, the approval can be withdrawn.
+
+=== M single
+Q: What distinguishes Breakthrough Therapy designation from Fast Track designation?
+* Breakthrough needs early clinical evidence of substantial improvement on existing therapy
+- Breakthrough can be requested before any data exist, while Fast Track needs Phase III results
+- Fast Track is only for oncology drugs, while Breakthrough is for all other therapeutic areas
+- Fast Track guarantees approval, while Breakthrough only guarantees a faster review clock
+E: Both target serious conditions. Fast Track can be based on nonclinical data and an unmet need; Breakthrough adds intensive FDA guidance.
+
+=== M single
+Q: What is FDA's review goal for an application with priority review, compared with standard review?
+* About 6 months instead of about 10 months
+- About 30 days instead of about 6 months
+- About 12 months instead of about 24 months
+- Priority review changes the evidence needed, not the time
+E: Priority review shortens the review clock for drugs that would be significant improvements. It does not lower the evidence standard.
+
+=== M+ single
+Q: Which threshold defines a rare disease for orphan drug designation in the US?
+* Fewer than 200,000 people affected in the US
+- Fewer than 5 in 10,000 people affected in the US
+- Fewer than 1,000 patients worldwide with the disease
+- Any disease without an approved treatment in the US
+E: The EU criterion is a prevalence of no more than 5 in 10,000 people. Orphan status brings incentives such as market exclusivity.
+
+=== A- single
+Q: For most new medicines in the EU, what must be agreed with the Paediatric Committee before the marketing authorisation application can be validated?
+* An agreed paediatric investigation plan (or a waiver or deferral), with results that comply with it
+- A paediatric formulation that is already approved in at least one EU member state
+- A completed paediatric Phase III trial in every age group of the indication
+- A commitment to start paediatric studies within ten years of approval
+E: In the US, the Pediatric Research Equity Act leads to an initial Pediatric Study Plan agreed with FDA.
+
+=== A single
+Q: FDA places an ongoing study on clinical hold. What does this mean for the sponsor?
+* The affected dosing or enrolment stops until the sponsor has responded and FDA has lifted the hold
+- The study can continue as planned, but the sponsor must report safety data to FDA every week
+- The data collected so far must be deleted, and the study must be restarted from scratch
+- The IND is withdrawn automatically, and a new IND must be filed for the program
+E: A hold can be complete or partial. The sponsor answers the deficiencies, and FDA has a set time to respond to a complete response.
+
+@topic Phase I & First-in-Human
+
+=== E- single
+Q: What are the main objectives of a Phase I study?
+* Safety, tolerability and pharmacokinetics, to find a safe dose range
+- Confirmation of efficacy against the standard of care in a large population
+- Long-term safety and effectiveness in routine clinical practice
+- Comparison of several doses to choose the dose for the marketing application
+E: Phase I also often explores pharmacodynamics and food or drug interactions. Efficacy is at most exploratory.
+
+=== E single
+Q: Why are first-in-human studies of cytotoxic cancer drugs usually done in patients rather than in healthy volunteers?
+* The expected toxicity is unacceptable for people who cannot benefit
+- Healthy volunteers clear cytotoxic drugs too quickly to measure their PK
+- Regulators do not allow healthy volunteers in any first-in-human study
+- Patients are easier to recruit than healthy volunteers for Phase I studies
+E: For most other drugs, healthy volunteers give clean safety and PK data without disease or co-medication effects.
+
+=== E+ single
+Q: What is the difference between a SAD and a MAD study?
+* SAD gives single rising doses; MAD gives repeated doses, often to steady state
+- SAD is done in patients and MAD in healthy volunteers, using exactly the same dose levels
+- SAD compares a drug with placebo; MAD compares several drugs with each other
+- SAD measures safety only; MAD measures efficacy only, at a single dose level
+E: Single and multiple ascending dose studies build the safety and PK profile step by step, including accumulation.
+
+=== E+ multi
+Q: Which of these are typical Phase I (clinical pharmacology) studies? Select all that apply.
+* A food-effect study
+* A drug-drug interaction study
+* A relative bioavailability study of a new formulation
+- A pivotal trial against the standard of care
+- A post-authorisation safety study
+E: Clinical pharmacology studies continue during the whole programme, not only before Phase II.
+
+=== M- single
+Q: In a 3+3 dose escalation, one of the first three patients at a dose level has a dose-limiting toxicity (DLT). What happens next?
+* Three more patients are treated at the same dose level
+- The dose is escalated to the next level with three new patients
+- The study stops and the previous dose is declared the MTD
+- The dose is reduced by half for all the following patients
+E: 0 of 3 → escalate; 1 of 3 → expand to 6; escalate if at most 1 of 6 has a DLT. Two or more DLTs mean the dose is too toxic.
+
+=== M single
+Q: In a 3+3 design, 2 of 6 patients at dose level 4 have a DLT. Which dose is usually declared the maximum tolerated dose (MTD)?
+* Dose level 3, if at most 1 of its 6 patients had a DLT
+- Dose level 4, since 2 out of 6 patients is still an acceptable rate
+- Dose level 5, since the rule allows one more step
+- Dose level 1, to keep a safety margin of three levels
+E: The MTD is the highest dose at which at most 1 of 6 patients had a DLT. Level 3 may need expanding to 6 patients first.
+
+=== M single
+Q: What is a dose-limiting toxicity (DLT)?
+* A toxicity defined in advance (type, grade, time window) that limits escalation
+- Any adverse event that is reported during the study, whatever its severity or its timing
+- The toxicity that occurs most often at the highest dose tested in the study
+- A toxicity that the investigator decides, after the study, is linked to the dose
+E: The protocol defines DLTs (often by CTCAE grade) and the DLT observation period, such as the first treatment cycle.
+
+=== M single
+Q: How is the maximum recommended starting dose for a first-in-human study of a small molecule usually derived under FDA guidance?
+* The NOAEL in the most appropriate animal species, scaled to a human equivalent dose and divided by a safety factor
+- The highest dose tested in animals, divided by the average body weight of the volunteers
+- The dose that gave the best efficacy in animals, scaled to humans without a safety factor
+- A fixed starting dose of 1 mg for every new drug, increased in steps of 100%
+E: The human equivalent dose usually uses body-surface-area scaling from the most appropriate species.
+
+=== M single
+Q: What is sentinel dosing in a first-in-human cohort?
+* Dosing one or two subjects first, and the rest after a safety review
+- Dosing every subject in the cohort on the same morning, to save clinic time and staff
+- Giving the first subject in each cohort the highest dose of the study
+- Dosing only subjects who were in an earlier study of the same drug
+E: Sentinel subjects (often one on active drug and one on placebo) limit how many people are exposed if an unexpected reaction occurs.
+
+=== M+ single
+Q: Why do Phase I multiple ascending dose cohorts usually include placebo subjects (for example 6 active and 2 placebo)?
+* To tell drug-related findings from background events and variability
+- To blind the PK laboratory, which would otherwise know the dose level of each sample
+- To provide a control group large enough for a confirmatory efficacy analysis
+- Because regulators require a placebo arm in every clinical study
+E: Headaches, ECG changes or liver enzyme rises also occur on placebo. The placebo group gives context for the safety signals.
+
+=== M+ single
+Q: How is a standard food-effect study usually designed?
+* A randomised crossover of the same dose given fasted and after a high-fat meal
+- A parallel study where one group eats normally and the other group fasts for a week
+- A single-arm study where the drug is given with each meal for a month
+- An observational study of how patients take the drug at home after approval
+E: The crossover compares AUC and Cmax within subjects and supports the label's dosing instructions.
+
+=== A- single
+Q: For which kind of first-in-human study does EMA guidance stress basing the starting dose on the minimal anticipated biological effect level (MABEL)?
+* High-risk products, such as immune agonists on a novel target
+- All small-molecule drugs, whatever their target or mechanism
+- Generic drugs, which need to show bioequivalence to the originator product
+- Vaccines given to healthy adults in a Phase III efficacy trial
+E: After the TGN1412 incident in 2006, guidance moved towards pharmacology-based starting doses when the NOAEL may not predict the human response.
+
+=== A- single
+Q: What characterises a Phase 0 (exploratory IND or microdose) study?
+* Very small, sub-therapeutic doses to get early human PK or target data
+- The first efficacy study in patients, with a full therapeutic dose range
+- A study in animals that is required before a Phase I study can start
+- A study of a marketed drug to add a new indication to its label
+E: A microdose is typically no more than 100 µg. It can help to choose between candidates, but it gives little safety information and no efficacy information.
+
+=== A single
+Q: What is the main purpose of a human ADME (mass balance) study with a radiolabelled drug?
+* To measure how the drug is metabolised and excreted, and to identify its main metabolites
+- To find the maximum tolerated dose in patients with advanced disease
+- To show the efficacy of the drug in a small, selected group of patients
+- To compare two formulations of the drug for bioequivalence in volunteers
+E: Mass balance results guide which interaction and organ impairment studies are needed.
+
+=== A single
+Q: A drug is mainly cleared by CYP3A. Which Phase I study would a regulator most expect?
+* An interaction study with a strong CYP3A inhibitor
+- A food-effect study comparing a high-fat meal with a low-fat meal
+- A thorough QT study at four times the highest therapeutic dose level
+- A mass balance study in patients with severe kidney impairment
+E: A strong inhibitor shows the worst-case rise in exposure. The results feed into the label's dose adjustments and contraindications.
+
+=== A+ single
+Q: What is a key advantage of model-based dose escalation designs (such as CRM or BOIN) over the 3+3 design?
+* They use the data from all dose levels to target a DLT rate, treating more patients near the MTD
+- They need no prior assumptions and no statistician involvement at all during the study
+- They guarantee that no patient will experience a dose-limiting toxicity
+- They allow the dose to skip levels freely without any safety rules
+E: The 3+3 design ignores information from other doses and has a poorly defined target rate. Model-based designs still use safety rules such as no skipping.
+
+@topic Phase II & Dose Finding
+
+=== E single
+Q: What is the main goal of Phase II?
+* To get early evidence of efficacy and choose the dose(s) for Phase III
+- To confirm efficacy in thousands of patients for the marketing application
+- To establish the maximum tolerated dose in healthy volunteers
+- To monitor rare adverse events after the drug reaches the market
+E: Phase II also continues the safety characterisation in the target patient population.
+
+=== M- single
+Q: What is the usual distinction between Phase IIa and Phase IIb?
+* IIa tests proof of concept; IIb explores the dose-response
+- IIa is done in healthy volunteers; IIb is done in patients only
+- IIa is open-label; IIb is always a blinded, confirmatory trial with a placebo
+- IIa tests safety only; IIb tests efficacy only, at one dose
+E: Dose-ranging in IIb is often where programmes fail or succeed, since a wrong dose can sink Phase III.
+
+=== M single
+Q: What is Simon's two-stage design used for?
+* Single-arm Phase II trials that stop early for futility after the first stage
+- Randomised Phase III trials that stop early for efficacy at an interim analysis
+- Dose escalation in Phase I, with two patients at each dose level
+- Bioequivalence studies with two periods and two sequences
+E: If too few responses occur in stage 1, the trial stops. Otherwise more patients are enrolled and the total number of responses is tested.
+
+=== M single
+Q: A single-arm Phase II trial compares its response rate with historical controls. What is the main weakness?
+* Historical patients may differ in population, standard of care and assessments, which biases the comparison
+- Single-arm trials cannot measure response rates with any kind of confidence interval
+- Historical controls always make a new treatment look worse than it really is
+- Regulators do not allow response rate as an endpoint in single-arm trials
+E: Randomised Phase II trials avoid this bias, at the cost of more patients.
+
+=== M single
+Q: In oncology Phase II trials, how is the objective response rate usually assessed in solid tumours?
+* With RECIST: the proportion with a complete or partial response
+- With the proportion of patients who are still alive at the end of the trial
+- With the investigator's overall impression of improvement, on a 0–10 scale
+- With the number of patients who complete all planned treatment cycles
+E: Response rate is a common early signal. Independent central review is often used to reduce assessment bias.
+
+=== M+ single
+Q: What does MCP-Mod combine for dose finding?
+* A multiple comparison test for a dose-response signal, then modelling
+- Monte Carlo simulation of patients and a model of manufacturing costs per dose
+- A placebo-controlled Phase I study and a single-arm Phase II study
+- Multiple endpoints combined into one composite score per dose
+E: It guards against a false dose-response finding while still estimating the dose-response curve to choose doses. Regulators have qualified the approach.
+
+=== A- single
+Q: What are go/no-go decision criteria in Phase II?
+* Pre-specified rules, tied to the target product profile, for starting Phase III
+- The stopping rules that the DMC uses to stop a trial early for safety reasons
+- The criteria that decide whether a patient continues treatment after progression
+- Rules for choosing which sites may enrol patients in the Phase III trial
+E: Criteria such as a minimum and a target effect, with the probability of reaching them, make decisions less driven by hope.
+
+=== A single
+Q: What must be true for a seamless Phase II/III design to be acceptable?
+* The adaptation is pre-specified, and the overall type I error is controlled
+- The Phase II data are excluded from the final analysis, whatever the design
+- The dose is chosen by the investigators at each site once results are known
+- The Phase II part must be open-label, so that the dose can be chosen quickly
+E: Methods such as combination tests or closed testing allow the stage 1 data to be used without inflating the false positive rate.
+
+@topic Phase III & Pivotal Evidence
+
+=== E single
+Q: What is the main purpose of a Phase III trial?
+* To confirm efficacy and safety in a larger population, for approval
+- To find the maximum tolerated dose of a new drug in healthy adult volunteers
+- To describe the metabolism and excretion of a new drug in humans
+- To compare different formulations of a drug for bioequivalence
+E: Phase III trials are usually randomised and controlled, and they often involve hundreds or thousands of patients.
+
+=== M- single
+Q: Why is FDA's standard for effectiveness traditionally met with two adequate and well-controlled trials?
+* Independent replication makes a false positive result much less likely
+- Two trials are needed to include both male and female patients in the safety database
+- One trial must be placebo-controlled and the other must be open-label
+- The second trial is needed only to measure long-term safety, not efficacy
+E: FDA can also accept one adequate and well-controlled trial with confirmatory evidence, for example in rare diseases.
+
+=== M single
+Q: What is the main purpose of the End-of-Phase 2 meeting with FDA?
+* To agree on the Phase III design, endpoints and doses in advance
+- To approve the Phase II results, which then appear in the label of the drug
+- To decide whether the drug receives orphan designation and its incentives
+- To inspect the Phase II sites before the pivotal trials start
+E: Agreeing early reduces the risk of running an expensive Phase III programme that does not support approval.
+
+=== M single
+Q: In an event-driven Phase III trial, what determines when the primary analysis is done?
+* Reaching the pre-specified number of events, such as deaths
+- A fixed calendar date set in the protocol before the first patient enrols
+- The date on which the last patient completes one year of treatment
+- The first interim look at which the p-value falls below 0.05
+E: For time-to-event endpoints, the statistical power depends on the number of events rather than on the number of patients.
+
+=== M+ single
+Q: What is a key consideration in a multi-regional clinical trial (ICH E17)?
+* Planning for consistency of the treatment effect across regions, with enough subjects in each region
+- Running a separate trial in each region and then pooling all of the results afterwards
+- Using a different primary endpoint in each region to match local practice
+- Limiting enrolment to regions where the drug will first be marketed
+E: MRCTs can support simultaneous submissions, but differences in ethnicity, practice and co-medication must be anticipated.
+
+=== A- single
+Q: An effective treatment exists for a serious disease. Why do Phase III trials then often use an active comparator or an add-on design instead of placebo alone?
+* Withholding an effective treatment could harm patients, which ethics principles such as the Declaration of Helsinki do not allow
+- Placebo-controlled trials are never accepted by regulators for any serious disease
+- Active comparators always make a new drug look better than placebo does
+- Add-on designs do not need randomisation, so they can enrol patients faster
+E: Placebo can still be acceptable as an add-on to standard care, or when withholding treatment causes no serious or lasting harm.
+
+=== A single
+Q: According to ICH E1, roughly how many patients are expected in the safety database of a drug for long-term treatment of a non-life-threatening condition?
+* About 1,500 in total, with 300–600 for 6 months and 100 for a year
+- About 100 in total, all treated for at least 6 months at the proposed dose
+- At least 10,000, all followed up for 5 years after their last dose
+- The number needed to show efficacy; no separate safety target exists
+E: These numbers detect fairly common adverse events. Rare events need larger exposure, which is one reason for Phase IV studies.
+
+@topic Phase IV & Post-Approval
+
+=== E single
+Q: What is a Phase IV study?
+* A study done after approval, for example on long-term safety
+- The last Phase III trial, done after the marketing application has been submitted
+- A study that tests the drug in animals after the first human studies
+- The fourth dose-escalation cohort of a first-in-human study
+E: Phase IV studies include post-marketing requirements, safety studies, registries and studies in new populations.
+
+=== M- single
+Q: A drug causes a serious adverse reaction in 1 of 10,000 patients. Why is it often missed before approval?
+* Pre-approval safety databases of a few thousand patients are too small to detect it reliably
+- Pre-approval trials do not collect any adverse events after the first month of dosing
+- Rare reactions are excluded from the analysis as outliers in clinical trials
+- Regulators only ask for adverse events that occur in more than 10% of patients
+E: By the "rule of three", about 30,000 patients are needed for a 95% chance of seeing at least one case of a 1-in-10,000 event.
+
+=== M single
+Q: What is the difference between an FDA post-marketing requirement (PMR) and a post-marketing commitment (PMC)?
+* A PMR is required; a PMC is a study the sponsor agreed to do
+- A PMR is about efficacy only; a PMC is about safety only
+- A PMR applies to biologics only; a PMC applies to small molecules only
+- A PMR is done before approval; a PMC is done after approval
+E: PMRs come, for example, from accelerated approval, paediatric requirements or safety concerns. FDA tracks both publicly.
+
+=== M single
+Q: What is a PASS in the EU?
+* A post-authorisation study of a safety hazard
+- A pre-approval study that all new drugs must pass before submission
+- A paediatric study agreed as part of a paediatric investigation plan (PIP)
+- A bioequivalence study for a generic medicine of an approved drug
+E: A PASS may be imposed as a condition of the marketing authorisation or done voluntarily, often as part of the risk management plan.
+
+=== M+ single
+Q: What is the periodic benefit-risk evaluation report (PBRER/PSUR) described in ICH E2C(R2)?
+* A periodic, cumulative evaluation of a drug's benefit-risk balance
+- A yearly listing of every adverse event report, without any evaluation
+- A report of each serious adverse event, sent within 15 days of receipt
+- A summary of the Phase III results, written for the product label
+E: Unlike individual case reports, the PBRER looks at the whole picture, including new information on benefits.
+
+=== M single
+Q: What is the US REMS programme, and what is its closest EU counterpart?
+* A risk evaluation and mitigation strategy; the EU risk management plan
+- A randomised efficacy study after approval; the EU post-authorisation efficacy study
+- A reporting system for medication errors; the EU EudraVigilance database
+- A list of restricted medicines; the EU list of medicines under additional monitoring
+E: A REMS can require, for example, prescriber certification or restricted distribution for drugs with serious risks.
+
+=== A- single
+Q: A signal from spontaneous reports shows a high reporting ratio for liver injury with a new drug. What is the correct interpretation?
+* It is a signal that needs evaluation, not an incidence rate, since exposure and reporting are unknown
+- It proves that the drug causes liver injury, and the label must be changed at once
+- It gives the incidence of liver injury, since every case is reported by law
+- It can be ignored, since spontaneous reports are never used by regulators
+E: Disproportionality methods (such as the PRR or ROR) help find signals. Causality needs case review, other data sources and often a study.
+
+=== A single
+Q: A Phase IV study compares outcomes of two drugs using health records. What is the main threat to its validity?
+* Confounding by indication: each drug is given for different reasons
+- Lack of blinding of the statisticians who analyse the electronic health records
+- Too many patients, which makes every difference statistically significant
+- Missing informed consent, which makes the data unusable for research
+E: Designs such as an active-comparator new-user cohort, emulating a target trial, and careful adjustment reduce, but never remove, this bias.
+
+%category phases
+%prefix PHSO
+
+@topic Phase I & First-in-Human
+
+=== M open
+Q: Walk us through the design of a first-in-human study of a new small molecule, and the data it produces.
+A: Starting dose from the NOAEL and human equivalent dose with a safety factor (or MABEL for high-risk products); SAD then MAD cohorts, typically 6 active and 2 placebo; sentinel dosing; pre-defined stopping and escalation rules with safety review between cohorts; intensive PK sampling (Cmax, AUC, half-life, dose proportionality, accumulation); safety labs, ECGs and vital signs; possibly food effect and PD biomarkers. Data: many timepoints per subject, PK concentrations and parameters (PC and PP domains), cohort-by-dose summaries and dose-escalation decision outputs on tight timelines.
+
+=== A open
+Q: Compare the 3+3 design with a model-based dose-escalation design such as BOIN or CRM. When would you recommend each?
+A: 3+3 is simple and familiar but uses only the current cohort's data, has no explicit target DLT rate, tends to under-dose and gives an imprecise MTD. Model-based or model-assisted designs (CRM, BOIN, mTPI-2) target a DLT rate, use all data, treat more patients near the MTD and can handle late toxicities or combinations. BOIN is easy to implement with pre-tabulated decisions. A strong answer mentions simulations to show operating characteristics, safety rules (no skipping, overdose control) and communication with investigators and regulators.
+
+@topic Phase II & Dose Finding
+
+=== M open
+Q: How would you decide which dose or doses to take into Phase III?
+A: Use the dose-response and exposure-response for efficacy and safety from Phase II (for example with MCP-Mod or E-R modelling), the therapeutic window, PK variability and covariates, the target product profile, practical considerations (formulation, regimen, adherence), and regulatory feedback at the End-of-Phase 2 meeting. Consider taking two doses forward when uncertainty remains. Poor dose selection is a common reason for Phase III failure or post-marketing dose changes.
+
+@topic Phase III & Pivotal Evidence
+
+=== M open
+Q: How does the work of a programming team change between Phase I and Phase III studies?
+A: Phase I: small, fast, many timepoints, PK-heavy, dose-escalation reviews on tight timelines, often in healthy volunteers. Phase III: large, multi-regional, complex endpoints and estimands, many analysis populations and subgroups, interim analyses with DMC support, integrated summaries (ISS/ISE) and submission-ready SDTM/ADaM with define.xml and reviewer's guides. Phase III needs more automation, stronger QC processes, standard macros or packages and careful blinding controls.
+
+=== A open
+Q: A Phase III trial narrowly misses its primary endpoint, but a key secondary endpoint looks strong. What do you tell the team?
+A: With hierarchical testing, secondary endpoints cannot be claimed as confirmatory if the primary failed; results are exploratory. Look at the estimand and sensitivity analyses, the consistency across subgroups and regions, and any conduct issues; avoid post-hoc re-definitions. Options include a new trial with a refined design, discussions with regulators, or a different development path. Communicate transparently in the CSR and in publications.
+
+@topic Phase IV & Post-Approval
+
+=== M open
+Q: What kinds of studies and data sources are used after approval, and what are their strengths and limitations?
+A: Spontaneous reporting (signal detection, no denominator, under-reporting), registries (long-term outcomes, selected populations), electronic health records and claims (large, real-world, confounding and misclassification), post-authorisation safety and efficacy studies (targeted questions), pragmatic randomised trials (randomisation in routine care), and periodic reports (PBRER). A strong answer mentions confounding by indication and designs such as active-comparator new-user cohorts.
+
+@topic Development Milestones & Pathways
+
+=== M open
+Q: Explain the expedited programmes FDA offers and what they change for a development team.
+A: Fast Track (serious condition and unmet need; more interaction and rolling review), Breakthrough Therapy (preliminary clinical evidence of substantial improvement; intensive guidance and organisational commitment), Accelerated Approval (surrogate endpoint reasonably likely to predict benefit; confirmatory trials required) and Priority Review (6-month goal). For the team: compressed timelines, earlier and more frequent data deliveries, rolling submissions, readiness of datasets and outputs earlier, and post-approval commitments.
+
+=== A open
+Q: Your company plans to submit the same programme to FDA and EMA. Which differences would you plan for?
+A: IND vs CTA through CTIS; paediatric requirements (iPSP under PREA vs PIP agreed with the PDCO before MAA validation); expedited programmes (Breakthrough/Fast Track/Accelerated Approval vs PRIME/conditional marketing authorisation/accelerated assessment); differences in preferred endpoints or comparators; data standards (CDISC required by FDA; EMA accepting but with different expectations); post-approval obligations (PMR/PMC and REMS vs PASS/PAES and RMP); scientific advice and timing; MRCT design under ICH E17.
+
+@topic Phase I & First-in-Human
+
+=== E open
+Q: Describe the four phases of clinical development and the main question each answers.
+A: Phase I: is it safe and tolerable, and how does the body handle it (PK), at which doses? Phase II: does it work in patients, and at which dose (proof of concept and dose finding)? Phase III: does it work and is it safe enough in a larger, representative population to support approval (confirmatory)? Phase IV: how does it perform after approval (long-term and rare safety, effectiveness in practice, new populations)? A strong answer notes that phases overlap and that clinical pharmacology studies continue throughout.
+
+@topic Phase II & Dose Finding
+
+=== E open
+Q: Why do many drugs that succeed in Phase II fail in Phase III?
+A: Phase II is small and often uses surrogate endpoints, selected populations or single-arm designs, so effects are overestimated (regression to the mean, optimistic selection of positive results); the dose may be wrong; Phase III uses clinical endpoints, broader populations, active comparators and multi-regional conduct; safety signals appear with larger exposure; and operational issues (missing data, adherence) dilute effects.
+
+=== A open
+Q: How would you design a dose-ranging Phase IIb study that gives a reliable basis for choosing the Phase III dose?
+A: Several doses spanning the expected effective range plus placebo (and possibly an active control), randomised and blinded; enough subjects per arm for the dose-response rather than pairwise comparisons; a pre-specified dose-response analysis (for example MCP-Mod or an Emax model) with exposure-response using PK sampling; endpoints that predict Phase III outcomes; safety and tolerability by dose; go/no-go criteria linked to the target product profile; and simulations to check operating characteristics.
+
+@topic Phase III & Pivotal Evidence
+
+=== E open
+Q: What makes a Phase III trial "adequate and well-controlled"?
+A: A clear objective and pre-specified analysis, a valid concurrent control (placebo, active, dose-comparison or, rarely, historical), randomisation and blinding where possible, a well-defined population, reliable and clinically meaningful endpoints, adequate size, appropriate statistical analysis with type I error control, and conduct and data quality that allow the results to be trusted.
+
+@topic Phase IV & Post-Approval
+
+=== E open
+Q: Why are Phase IV studies and pharmacovigilance needed if a drug has already been approved?
+A: Pre-approval trials are limited in size, duration and diversity (they exclude many patients with comorbidities, older people, children and pregnant women), so rare, long-latency or interaction-related adverse effects, effectiveness in routine care and optimal use in special populations are not fully known. Regulators may also require confirmatory or safety studies as conditions of approval.
+
+=== A open
+Q: An approved drug has a new safety signal from post-marketing data. Walk through how the signal is handled and what it can mean for the data and programming team.
+A: Signal validation and case review, assessment with all available data (trials, spontaneous reports, literature, observational data), possibly a dedicated study (PASS or PMR) or analyses of pooled trial data, communication with regulators, and label or risk management changes (REMS/RMP). For the team: fast, well-documented ad hoc analyses of pooled clinical databases, consistent MedDRA versions and search strategies (SMQs), traceable outputs and clear caveats on what the data can show.
+
+@topic Development Milestones & Pathways
+
+=== E open
+Q: What is an IND (or a CTA in the EU), and what does it contain?
+A: The application to regulators to start clinical trials with an investigational drug: the protocol(s), the investigator's brochure, chemistry, manufacturing and controls information, nonclinical pharmacology and toxicology data, previous human experience, and investigator information. In the US, the trial can start 30 days after submission unless FDA places a clinical hold; in the EU, a CTA is submitted through CTIS and assessed by the member states concerned with the ethics review.
+
+%category phases
+%source QuantSkill v2.3 seed
+%prefix PHS
+
+@topic Phase I & First-in-Human
+
+=== M single
+G: ps:ambiguity
+Q: A single ascending dose protocol says the next cohort may start "after review of safety data up to Day 7", but PK sampling runs to Day 10 and PK is meant to guide the next dose. What do you do?
+* Ask the study team in writing which data the escalation review needs, and record it
+- Send only the Day 7 safety data, since the protocol's sentence is the binding instruction here
+- Wait for the Day 10 PK data without telling anyone, since PK is needed for the dose
+- Send everything available on the day of the meeting, whatever its cleaning status
+E: A review package that misses the data the committee relies on, or that is held back without agreement, delays or weakens the decision. Clarify the scope once and document it.
+
+=== M single
+G: ps:troubleshooting
+Q: The DLT summary shows 2 of 3 participants with a DLT at 100 mg, but the DLT listing shows only one DLT at that dose. What do you check first?
+* Whether both outputs use the same DLT-evaluable population and DLT window
+- Whether the summary table rounds the counts up to the nearest whole participant
+- Whether the listing is sorted by dose, so that the second DLT is on another page
+- Whether the escalation committee has already met, so that the summary is final
+E: Differences between a summary and its listing usually come from different populations, windows or flags. In dose escalation, the count decides the next step, so the definitions must be consistent.
+
+@topic Phase IV & Post-Approval
+
+=== M+ single
+G: ps:ambiguity
+Q: A post-authorisation safety study protocol defines exposure as "at least one prescription", but the claims database records dispensings, not prescriptions. What is the best approach?
+* Document and agree an operational definition based on dispensings, with a sensitivity analysis
+- Treat the study as not feasible, since prescriptions are not available in the chosen data source
+- Use dispensings without mentioning it, since the two are the same in practice
+- Ask the database provider to add prescription records for the study period
+E: Real-world data rarely match protocol wording exactly. The operational definition (and its limitations) must be explicit, agreed and tested in sensitivity analyses.

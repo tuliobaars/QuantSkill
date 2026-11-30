@@ -1,0 +1,865 @@
+%category r
+%prefix R
+
+@topic Data Structures & Types
+
+=== E single
+Q: What does `typeof(1:3)` return?
+* "integer"
+- "double"
+- "numeric"
+- "list"
+E: The colon operator returns an integer vector when the start value is integer-valued. `typeof(c(1, 2, 3))` would be "double" because numeric literals are doubles.
+
+=== E single
+Q: What is the result of `c(TRUE, 2L, "3")`?
+* A character vector: "TRUE" "2" "3"
+- A numeric vector: 1 2 3 (TRUE becomes 1)
+- A list of length 3, one element per type
+- An error: cannot combine logical and character
+E: Atomic vectors hold a single type, so R coerces to the most flexible one: logical → integer → double → character.
+
+=== E single
+Q: What does `length(NULL)` return?
+* 0
+- 1
+- NA
+- An error
+E: NULL represents the absence of an object and has length 0, unlike NA, which is a length-1 missing value.
+
+=== E single
+Q: For a base `data.frame` called `df`, which expression returns a **one-column data frame** rather than a vector?
+* `df["x"]`
+- `df$x`
+- `df[["x"]]`
+- `df[, "x"]`
+E: Single-bracket list-style indexing keeps the data frame. `df[, "x"]` drops to a vector because `drop = TRUE` is the default for data frames.
+
+=== M single
+Q: Given the list below, which expression returns the **number** 2?
+```r
+x <- list(a = 1, b = list(c = 2))
+```
+* `x[["b"]][["c"]]`
+- `x[["b"]]["c"]`
+- `x["b"]["c"]`
+- `x$b[1]`
+E: `[[` extracts an element. `[` always returns a sub-list, so `x[["b"]]["c"]` is `list(c = 2)`, not the number.
+
+=== M single
+Q: What do these two expressions return?
+```r
+sum(c(1, NA, 3), na.rm = TRUE)
+mean(c(NA, NA), na.rm = TRUE)
+```
+* 4 and NaN
+- 4 and NA
+- 4 and 0
+- NA and NA
+E: After removing NAs, `mean()` of an empty vector divides 0 by 0, which gives NaN. `sum()` of the remaining values is 4.
+
+=== M single
+Q: What are the levels of `factor(c("low", "high", "medium"))`?
+* "high" "low" "medium"
+- "low" "high" "medium"
+- "low" "medium" "high"
+- There are no levels until they are specified explicitly
+E: By default, factor levels are the sorted unique values (alphabetical for character vectors). Pass `levels =` to control the order.
+
+=== M single
+Q: What does `as.numeric(factor(c("10", "20", "10")))` return?
+* 1 2 1
+- 10 20 10
+- NA NA NA with a warning
+- "10" "20" "10"
+E: `as.numeric()` on a factor returns the underlying integer codes. Use `as.numeric(as.character(f))` or `as.numeric(levels(f))[f]` to get the original values.
+
+=== M single
+Q: Why is `for (i in seq_along(x))` safer than `for (i in 1:length(x))`?
+* When `x` is empty, `1:length(x)` gives `c(1, 0)` and the loop still runs twice
+- `seq_along()` is vectorised in C, so loops over it run noticeably faster
+- `1:length(x)` fails with an error when `x` is a character vector
+- They behave identically; preferring `seq_along()` is only a style convention
+E: `1:0` counts down and produces `c(1, 0)`. `seq_along(x)` returns `integer(0)` for an empty `x`, so the loop correctly does nothing.
+
+=== M single
+Q: What does `identical(0.1 + 0.2, 0.3)` return, and what is the robust way to compare these values?
+* FALSE; compare with `isTRUE(all.equal(0.1 + 0.2, 0.3))`
+- TRUE; R stores decimal literals exactly, so `identical()` is safe
+- FALSE; floating point values can never be compared reliably in R
+- NA; use `0.1 + 0.2 == 0.3` instead, which handles the rounding
+E: Binary floating point cannot represent 0.1 or 0.2 exactly. `all.equal()` compares with a tolerance, and `isTRUE()` turns its result into a single TRUE/FALSE.
+
+=== M single
+Q: How is a `POSIXct` value stored internally?
+* A double counting seconds since 1970-01-01 UTC; `tzone` only affects display
+- A character string in ISO 8601 format, parsed again whenever it is used
+- A list of components (year, month, day, hour, ...) plus a time zone
+- An integer counting days since 1970-01-01, with the time stored separately
+E: POSIXct is a number of seconds since the epoch. POSIXlt is the list of components, and `Date` counts days since the epoch.
+
+=== A single
+Q: What does the last line print?
+```r
+e1 <- new.env()
+e2 <- e1
+e2$a <- 1
+exists("a", envir = e1, inherits = FALSE)
+```
+* TRUE: environments have reference semantics, so e1 and e2 are the same object
+- FALSE: `e2` became a modified copy of `e1` because of copy-on-modify semantics
+- An error: an environment cannot be bound to a second name
+- NA: `exists()` cannot tell which environment the name came from
+E: Most R objects are copied on modification. Environments are the exception: they are mutable, reference-semantic objects, and this is what R6 and Shiny's reactive values are built on.
+
+=== A single
+Q: Which object-oriented system gives you mutable objects with reference semantics (methods modify the object in place)?
+* R6 (and base Reference Classes)
+- S3 (a class attribute plus generic functions)
+- S4 (formal classes with validity checks)
+- S7 (the newer system combining S3 and S4)
+E: S3, S4 and S7 objects follow copy-on-modify semantics. R6 classes are built on environments, so they are mutable.
+
+@topic Language, Scoping & Evaluation
+
+=== E single
+Q: With the native pipe, `x |> f(y)` is equivalent to:
+* `f(x, y)`
+- `f(y, x)`
+- `f(x)(y)`
+- `x(f, y)`
+E: The native pipe (R ≥ 4.1) inserts the left-hand side as the first argument of the call on the right.
+
+=== M single
+Q: What does `g()` return?
+```r
+x <- 1
+f <- function() x
+g <- function() {
+  x <- 2
+  f()
+}
+g()
+```
+* 1
+- 2
+- An error: object 'x' not found
+- NULL
+E: R uses lexical scoping, so `f` looks up `x` in the environment where `f` was defined (the global environment), not where it was called.
+
+=== M single
+Q: What happens when this is run?
+```r
+f <- function(a, b) {
+  if (a > 0) "positive" else b
+}
+f(1, stop("boom"))
+```
+* It returns "positive"; `b` is never evaluated, so no error occurs
+- It throws "boom", because arguments are evaluated before the body runs
+- It returns NULL, because the error in `b` is silently swallowed
+- It returns "positive" and then reports "boom" as a warning
+E: Arguments are promises that are evaluated only when used, and `b` is never touched when `a > 0`.
+
+=== M single
+Q: Which statement about `%>%` (magrittr) and `|>` (base R) is TRUE?
+* `%>%` allows `.` anywhere; `|>` allows `_` only as a named argument (R ≥ 4.2)
+- They behave identically, so the two can be mixed freely in one pipeline
+- `|>` only becomes available after loading the tidyverse or magrittr
+- `%>%` is expanded at parse time, which is why it is faster than the native `|>`
+E: The native pipe is a syntax transformation with a restricted placeholder. The magrittr pipe is a function with a more flexible `.` placeholder.
+
+=== M single
+Q: This helper fails with "object 'col' not found". What is the idiomatic fix?
+```r
+my_mean <- function(df, col) {
+  df |> dplyr::summarise(m = mean(col))
+}
+my_mean(adsl, AGE)
+```
+* Embrace the argument: `mean({{ col }})`
+- Quote it: `mean(quote(col))`
+- Call it as `my_mean(adsl, "AGE")` without other changes
+- Use `mean(eval(col))`
+E: `{{ }}` ("curly-curly") forwards a user-supplied column name through tidy evaluation into dplyr verbs.
+
+=== A single
+Q: Inside dplyr verbs, what is the correct way to refer to a column whose name is stored as a **string** in the variable `var`?
+* `.data[[var]]`
+- `{{ var }}`
+- `!!var`
+- `var`
+E: The `.data` pronoun with `[[` looks up a column by a character name. `{{ var }}` would use the string itself as a constant value, not as a column.
+
+=== A single
+Q: What do the two calls below print?
+```r
+make_counter <- function() {
+  i <- 0
+  function() { i <<- i + 1; i }
+}
+c1 <- make_counter(); c1(); c1()
+c2 <- make_counter()
+c2()
+```
+* 2, then 1
+- 2, then 3
+- 1, then 1
+- 3, then 1
+E: Each call to `make_counter()` creates a new enclosing environment. `c1` increments its own `i` twice, and `c2` starts from 0 in its own environment.
+
+=== A single
+Q: With S3 classes, what happens when `print(obj)` is called?
+```r
+print.myclass <- function(x, ...) cat("hi\n")
+obj <- structure(list(), class = c("child", "myclass"))
+print(obj)
+```
+* It prints "hi": dispatch tries `print.child`, then uses `print.myclass`
+- It uses default list printing, because there is no `print.child` method
+- It fails with "no applicable method for 'print' applied to class child"
+- It prints "hi" twice, once for each class in the class vector
+E: S3 dispatch walks the class vector in order and uses the first method it finds, then `print.default` if none is found.
+
+=== A single
+Q: Since R 3.2.0, what does this return?
+```r
+adders <- lapply(1:3, function(i) function(x) x + i)
+adders[[1]](10)
+```
+* 11
+- 13
+- 10
+- An error, because `i` no longer exists
+E: Higher-order functions such as `lapply()` now force their arguments, so each closure captures its own `i`. Before R 3.2.0, lazy evaluation made every closure see the last `i` (13).
+
+@topic Data Manipulation
+
+=== E single
+Q: Which dplyr verb keeps only the rows that satisfy a condition?
+* `filter()`
+- `select()`
+- `mutate()`
+- `arrange()`
+E: `filter()` subsets rows, `select()` picks columns, `mutate()` adds or modifies columns and `arrange()` sorts rows.
+
+=== E single
+Q: Which tidyr function reshapes data from **wide** to **long**?
+* `pivot_longer()`
+- `pivot_wider()`
+- `separate()`
+- `nest()`
+E: `pivot_longer()` turns columns into name/value pairs, and `pivot_wider()` does the reverse.
+
+=== E single
+Q: What does `left_join(x, y, by = "id")` return?
+* All rows of `x`, plus `y`'s columns (NA where `id` has no match)
+- Only the rows whose `id` appears in both `x` and `y`
+- All rows from both `x` and `y`, with NA filling the gaps
+- All rows of `y`, plus `x`'s columns (NA where `id` has no match)
+E: A left join keeps every row of the left table. `inner_join()` keeps only matches and `full_join()` keeps everything.
+
+=== E single
+Q: What does `arrange(df, desc(AGE))` do?
+* Sorts rows by AGE from largest to smallest
+- Sorts the columns alphabetically in descending order
+- Keeps only the row with the largest AGE
+- Sorts rows by AGE from smallest to largest
+E: `desc()` reverses the sort order inside `arrange()`.
+
+=== M single
+Q: After `left_join(adsl, adae, by = "USUBJID")`, the row count grows from 100 to 340. What is the most likely reason?
+* `adae` has several rows per USUBJID, so matching `adsl` rows are repeated
+- `left_join()` duplicates every row whose key contains an NA value
+- Unmatched subjects were dropped and replaced with extra rows taken from `adae`
+- A dplyr bug: a left join can never change the number of rows
+E: A one-to-many join repeats left-side rows. dplyr ≥ 1.1 can enforce expectations with `relationship = "one-to-one"` or `"many-to-one"`.
+
+=== M single
+Q: What does this code compute?
+```r
+df |> group_by(ARM) |> mutate(pct = AVAL / sum(AVAL))
+```
+* Each AVAL divided by its ARM total, keeping every row
+- Each AVAL divided by the overall total across all arms
+- One row per ARM containing the summed percentage
+- An error, because `mutate()` cannot use grouped summaries
+E: On grouped data, `mutate()` evaluates `sum(AVAL)` within each group while preserving rows, unlike `summarise()`.
+
+=== M single
+Q: In `case_when()`, what value do rows get when no condition matches and no `.default` is given?
+* NA
+- An error is raised
+- The value of the last condition
+- 0 for numeric results, "" for character results
+E: Unmatched rows become NA. Use `.default = ` (dplyr ≥ 1.1) or a final `TRUE ~ value` for a fallback.
+
+=== M single
+Q: What does this do?
+```r
+df |> mutate(across(where(is.numeric), round))
+```
+* Rounds every numeric column in place
+- Rounds only the first numeric column
+- Creates new columns named `round_<col>` and keeps the originals
+- It errors, because `where()` only works inside `select()`
+E: `across()` applies a function to a tidyselect set of columns, and `where()` selects columns by predicate.
+
+=== M single
+Q: `count(df, ARM)` is equivalent to:
+* `df |> group_by(ARM) |> summarise(n = n()) |> ungroup()`
+- `df |> summarise(n = n_distinct(ARM))`
+- `df |> group_by(ARM) |> mutate(n = n()) |> ungroup()`
+- `df |> distinct(ARM)`
+E: `count()` is shorthand for grouping, counting rows and returning an ungrouped result.
+
+=== M single
+Q: Which tidyr function makes **implicit** missing combinations explicit, for example one row for every subject × visit even if a visit was not recorded?
+* `complete()`
+- `fill()`
+- `drop_na()`
+- `unnest()`
+E: `complete()` expands to all combinations of the given columns and fills new rows with NA (or supplied defaults).
+
+=== M single
+Q: What does `anti_join(adsl, adae, by = "USUBJID")` return?
+* Rows of `adsl` whose USUBJID has no match in `adae`
+- Rows of `adae` whose USUBJID has no match in `adsl`
+- Rows of `adsl` whose USUBJID also appears in `adae`
+- Rows from both tables that do not match exactly
+E: Filtering joins (`semi_join()` and `anti_join()`) keep or drop rows of `x` based on matches in `y`, without adding columns.
+
+=== M multi
+Q: Which of the following are principles of **tidy data**? Select all that apply.
+* Each variable is a column
+* Each observation is a row
+* Each type of observational unit forms a table
+- Each value is stored twice for validation
+- Column names must be lowercase
+E: Tidy data (Wickham, 2014) is defined by variables in columns, observations in rows and one table per observational unit.
+
+=== A single
+Q: What is TRUE about `summarise(..., .by = ARM)` compared with `group_by(ARM) |> summarise(...)`?
+* `.by` leaves the result ungrouped and keeps groups in order of appearance
+- They are identical, including the grouping and the order of the result
+- `.by` is deprecated and will be removed in favour of `group_by()`
+- `.by` keeps the result grouped by ARM, just like `group_by()`
+E: Per-operation grouping (dplyr ≥ 1.1) never leaves lingering groups. `group_by()` orders the groups.
+
+=== A single
+Q: In dplyr ≥ 1.1, which verb should you use when a summary returns **several rows per group**, such as `quantile(x, c(.25, .5, .75))`?
+* `reframe()`
+- `summarise()`, which is the documented way to do this
+- `transmute()`
+- `mutate()`
+E: Returning more or fewer than one row per group from `summarise()` is deprecated. `reframe()` is designed for that case.
+
+=== A single
+Q: What is the bug in this change-from-previous-visit derivation?
+```r
+advs |>
+  arrange(USUBJID, AVISITN) |>
+  mutate(CHG_PREV = AVAL - lag(AVAL))
+```
+* `lag()` runs across subjects, so first visits use the previous subject's value
+- `lag()` needs a `default` argument, otherwise it errors on the first row
+- `arrange()` must come after `mutate()` so that `lag()` sees the right row order
+- There is no bug: `arrange()` already separates the subjects correctly
+E: Window functions respect groups. Without `group_by(USUBJID)` (or `.by = USUBJID`), the lag runs across the whole table.
+
+=== A single
+Q: What does `dt[, y := x * 2]` do for a data.table `dt`?
+* Adds column `y` to `dt` by reference, without copying it
+- Returns a modified copy of `dt` and leaves the original unchanged
+- Nothing happens unless the result is assigned back to `dt`
+- It errors, because `:=` is only defined inside dplyr verbs
+E: `:=` modifies by reference. This is fast, but it also affects any other name pointing to the same data.table (use `copy()` when needed).
+
+=== M single
+Q: What does `distinct(df, USUBJID, .keep_all = TRUE)` return?
+* The first row for each USUBJID, with all columns kept
+- Only the USUBJID column, with duplicate values removed
+- The last row for each USUBJID, with all columns kept
+- All rows, with duplicates flagged in a new column
+E: `.keep_all = TRUE` keeps the other columns from the first occurrence of each distinct key.
+
+@topic Data Visualization
+
+=== E single
+Q: In ggplot2, which function maps data variables to visual properties such as x, y and colour?
+* `aes()`
+- `geom_point()`
+- `theme()`
+- `labs()`
+E: Aesthetic mappings are declared with `aes()`. Geoms draw them, and themes control non-data styling.
+
+=== E single
+Q: How do you save plot `p` as a 6 × 4 inch PNG at 300 dpi?
+* `ggsave("p.png", p, width = 6, height = 4, dpi = 300)`
+- `png("p.png"); p` (without closing the device)
+- `saveRDS(p, "p.png")`
+- `print(p, width = 6, height = 4, dpi = 300, file = "p.png")`
+E: `ggsave()` handles the device. With base devices, remember to call `dev.off()`.
+
+=== E single
+Q: Bars appear in alphabetical order, but you need "Placebo", "Low dose", "High dose". What is the cleanest fix?
+* Convert it to a factor with the levels in the desired order
+- Sort the rows of the data frame into the desired order first
+- Add `coord_flip()` so that the bars are drawn in data order
+- Prefix the labels with numbers so alphabetical order matches
+E: Discrete scales follow factor level order. For character vectors, ggplot2 sorts alphabetically.
+
+=== M single
+Q: What happens with `geom_point(aes(colour = "blue"))`?
+* Points get the palette's first colour, with a legend entry "blue"
+- Points are drawn in blue, since "blue" is a valid colour name
+- It errors, because colours must be set outside `aes()`
+- No points are drawn, because "blue" is not a column of the data
+E: To set a fixed colour, put it outside `aes()`: `geom_point(colour = "blue")`.
+
+=== M single
+Q: What is the difference between `geom_bar()` and `geom_col()`?
+* `geom_bar()` counts rows; `geom_col()` uses y values as the bar heights
+- They are aliases: `geom_col()` is a shorter name for `geom_bar()`
+- `geom_col()` draws vertical bars; `geom_bar()` draws horizontal bars
+- `geom_bar()` requires a y aesthetic; `geom_col()` counts rows itself
+E: Use `geom_col()` when the heights are already computed, and `geom_bar()` to count occurrences.
+
+=== M single
+Q: When should you use `facet_grid()` rather than `facet_wrap()`?
+* When panels form a matrix of a row variable by a column variable
+- When there is only one faceting variable and panels should wrap
+- When you need free scales, which `facet_wrap()` does not support
+- Never: they are identical and `facet_grid()` is the older name
+E: `facet_wrap()` wraps a one-dimensional sequence of panels, while `facet_grid()` crosses row and column variables.
+
+=== A single
+Q: What is the difference between `coord_cartesian(ylim = c(0, 10))` and `scale_y_continuous(limits = c(0, 10))`?
+* `coord_cartesian()` zooms; scale limits drop out-of-range data before stats
+- They are equivalent ways of zooming the y axis without dropping data
+- Scale limits only zoom; `coord_cartesian()` removes out-of-range data
+- `coord_cartesian()` limits only take effect together with `coord_flip()`
+E: Scale limits turn out-of-range values into NA before statistical transformations. Coordinate limits only change the viewport.
+
+=== M multi
+Q: Which practices improve the accessibility of a clinical figure? Select all that apply.
+* Use a colour-blind-safe palette
+* Encode groups redundantly (shape or linetype as well as colour)
+* Use readable font sizes and sufficient contrast
+- Use a rainbow palette so that groups are maximally distinct
+- Add 3D effects to make differences stand out
+E: Colour alone should never carry the meaning. Rainbow palettes and 3D effects distort perception and hurt accessibility.
+
+@topic Functional Programming & Iteration
+
+=== E single
+Q: What does `sapply(1:3, function(x) x^2)` return?
+* A numeric vector: 1 4 9
+- A list of three elements: 1, 4, 9
+- A 1 × 3 matrix of the squares
+- 14
+E: `sapply()` simplifies the list of results into a vector when every result has length 1.
+
+=== E single
+Q: What does `purrr::map(1:3, \(x) x * 2)` return?
+* A list containing 2, 4, 6
+- A numeric vector 2 4 6
+- A data frame with one column
+- An error, because `\(x)` is not valid R syntax
+E: `map()` always returns a list. Use `map_dbl()` for a double vector. `\(x)` is the lambda shorthand from R ≥ 4.1.
+
+=== M single
+Q: Which function guarantees the type and length of each result and errors if they differ?
+* `vapply()` with a template such as `numeric(1)`
+- `sapply()` with `simplify = TRUE` and `USE.NAMES = FALSE`
+- `lapply()` followed by `unlist()`
+- `apply()` with `MARGIN = 1`
+E: `sapply()` silently changes its output shape. `vapply(x, f, numeric(1))` is type-stable.
+
+=== M single
+Q: What does this return?
+```r
+Reduce(`+`, 1:4, accumulate = TRUE)
+```
+* 1 3 6 10
+- 10
+- 1 2 3 4
+- 4 7 9 10
+E: `Reduce()` folds a binary function over a vector, and `accumulate = TRUE` returns the intermediate results (a cumulative sum here).
+
+=== M single
+Q: You need to call a function once per **row** of a data frame, passing three columns as arguments. Which purrr function fits best?
+* `pmap()`
+- `map2()`
+- `imap()`
+- `reduce()`
+E: `pmap()` iterates over any number of parallel inputs, such as the columns of a data frame.
+
+=== M single
+Q: When should you use `purrr::walk()` instead of `map()`?
+* When the function is called only for its side effects
+- When the iterations should run in parallel on several cores
+- When each call returns a data frame that should be row-bound
+- When iterating over two vectors of the same length at once
+E: `walk()` signals intent: the return values are discarded and the input is returned invisibly for piping.
+
+=== A single
+Q: What does `purrr::safely(log)("a")` return?
+* A list with `result = NULL` and `error` holding the condition
+- NA, with a warning that the input could not be converted
+- It still throws "non-numeric argument to mathematical function"
+- NULL, with the error message printed to the console
+E: `safely()` wraps a function so that it never throws an error. `possibly()` returns a default value instead.
+
+@topic Debugging & Error Handling
+
+=== E single
+Q: After an error, which function shows the sequence of calls that led to it?
+* `traceback()`
+- `browser()`
+- `debugonce()`
+- `warnings()`
+E: `traceback()` prints the call stack of the last uncaught error. `browser()` and `debugonce()` are for interactive stepping.
+
+=== E single
+Q: What is the difference between `stop()` and `warning()`?
+* `stop()` halts the current evaluation; after `warning()` execution continues
+- `warning()` halts the current evaluation; after `stop()` execution continues
+- Both halt execution; they only differ in the colour of the message
+- `stop()` only has an effect when it is called inside `tryCatch()`
+E: Errors abort the current evaluation unless they are caught. Warnings are reported, by default after the top-level call completes.
+
+=== M single
+Q: What does this print and return?
+```r
+tryCatch(stop("x"),
+         error = function(e) "caught",
+         finally = cat("done\n"))
+```
+* It prints "done" and returns "caught"
+- It returns "caught" and never prints "done"
+- It throws the error "x" after printing "done"
+- It prints "x" and returns NULL
+E: The error handler's value is returned, and `finally` always runs, whether or not an error occurred.
+
+=== M single
+Q: How can you make R turn every warning into an error while debugging?
+* `options(warn = 2)`
+- `options(error = recover)`
+- `suppressWarnings(...)`
+- `options(warn = -1)`
+E: `warn = 2` converts warnings to errors so that you can locate them with `traceback()`. `warn = -1` ignores warnings.
+
+=== M single
+Q: What is `on.exit()` used for?
+* Registering clean-up code that runs however the function exits
+- Registering code that runs when the R session itself quits
+- Registering code that runs only if the function succeeds
+- Suppressing any errors that are raised while the function is exiting
+E: `on.exit()` is commonly used to restore `options()`, close connections or reset the working directory (consider `withr::defer()` as well).
+
+=== A single
+Q: When would you use `withCallingHandlers()` instead of `tryCatch()`?
+* To log a condition and then continue from where it was signalled
+- To catch errors faster, because no stack unwinding is needed
+- To retry the failed expression automatically a set number of times
+- Never: they are interchangeable apart from their argument names
+E: `tryCatch()` unwinds the stack to the handler. Calling handlers run in place, and with `invokeRestart("muffleWarning")` they can log and continue.
+
+=== A single
+Q: What is the main benefit of signalling errors with a custom class, for example `rlang::abort("Spec not found", class = "missing_spec")`?
+* Callers can catch that specific error with a `missing_spec` handler
+- Errors with a class are signalled faster than plain `stop()` errors
+- The class makes the message appear in colour in the console
+- The class turns the error into a warning unless it is caught
+E: Condition classes let code react to specific failures without parsing message text, which changes easily.
+
+=== M single
+Q: In package or pipeline code, why is `message()` usually preferred to `print()` or `cat()` for progress information?
+* It is a condition that callers can silence with `suppressMessages()`
+- It is faster than `cat()`, because it does not need to format its output
+- `print()` and `cat()` do not produce output inside functions
+- It also appends every message to a log file automatically
+E: Messages are conditions that users can control. Output from `print()` and `cat()` goes to stdout and mixes with results.
+
+@topic Performance & Parallelism
+
+=== M single
+Q: What is the performance problem with `res <- c(res, new_value)` inside a long loop?
+* Each iteration copies the whole vector, so time grows quadratically
+- None: R grows vectors in place, so appending costs constant time
+- It leaks memory that is only freed when the R session restarts
+- It only becomes a problem for vectors longer than 2^31 elements
+E: Growing objects triggers repeated allocation and copying. Preallocate with `vector("list", n)` or `numeric(n)`.
+
+=== M single
+Q: Why is `x * 2` much faster than `sapply(x, function(v) v * 2)`?
+* `x * 2` loops in C; `sapply()` calls an R function for every element
+- `sapply()` always runs in parallel, and starting workers has overhead
+- `x * 2` is cached after its first call, so later calls cost nothing
+- They run at the same speed since R 4.0 byte-compiles `sapply()` calls
+E: Each R-level function call has overhead. Vectorised primitives avoid it.
+
+=== M single
+Q: Which tool shows where time is spent in R code, line by line, with a flame graph?
+* `profvis::profvis()`
+- `system.time()`
+- `microbenchmark::microbenchmark()`
+- `tracemem()`
+E: Profilers show where the time goes. Benchmarking tools only compare total timings of alternatives.
+
+=== A single
+Q: What does `future::plan(multisession)` do?
+* It runs futures in background R sessions, which also works on Windows
+- It forks the current R process, which is not possible on Windows machines
+- It sends the computations to the GPU when one is available
+- It uses several threads inside the current R process
+E: `multicore` uses forking (not on Windows or RStudio). `multisession` launches background R workers.
+
+=== A single
+Q: A 40 GB parquet dataset must be filtered and aggregated on a 16 GB laptop. What is the best approach?
+* Query it lazily with `arrow::open_dataset()` and dplyr, then `collect()`
+- Read it all with `read.csv()` in chunks, then filter the combined data in memory
+- Raise `memory.limit()` so that the whole file fits into memory
+- Split the files manually in Excel into pieces that fit in memory
+E: Arrow and duckdb scan only the needed columns and row groups, and push computation down, so only the small result reaches R memory.
+
+=== A single
+Q: What does `bench::mark()` give you that `system.time()` does not?
+* Repeated runs, a timing distribution, result checks and memory use
+- Only the wall-clock time of a single run of each expression
+- A line-by-line profile of each expression, with a flame graph of the call stack
+- Automatic parallelisation of the expressions being compared
+E: Benchmarking needs repetition. `bench::mark()` also reports allocations and GC runs.
+
+@topic Data Ingestion & I/O
+
+=== E single
+Q: Which function reads a SAS dataset (`.sas7bdat`)?
+* `haven::read_sas()`
+- `readxl::read_excel()`
+- `readr::read_csv()`
+- `utils::read.table()`
+E: haven reads SAS, SPSS and Stata files and preserves variable labels as attributes.
+
+=== E single
+Q: How does `readr::read_csv()` differ from base `read.csv()`?
+* It returns a tibble and reports the column types it guessed
+- It converts strings to factors by default, like old `read.csv()`
+- It can only read files that are smaller than 2 GB in size
+- It ignores header rows unless `col_names = TRUE` is set
+E: readr parses consistently, shows the column specification it used and never creates factors implicitly.
+
+=== M single
+Q: Subject IDs such as "001" come in as the number 1 after `read_csv()`. What is the fix?
+* Specify `col_types`, e.g. `cols(SUBJID = col_character())`
+- Pad them back afterwards with `sprintf("%03d", SUBJID)`
+- Set `stringsAsFactors = TRUE` so that the IDs stay as text
+- Save the file as `.xlsx`, which always keeps leading zeros
+E: Declare column types explicitly for identifiers. Type guessing drops leading zeros.
+
+=== M single
+Q: Text such as "café" shows up as "cafÃ©" after import. What is the most likely cause?
+* UTF-8 bytes were decoded as Windows-1252; declare the encoding
+- The file is corrupted and has to be exported again from the source
+- R cannot display accented characters without a special font
+- The column must be converted to a factor to keep its characters
+E: This "mojibake" pattern (Ã© for é, â€™ for ’) is the signature of UTF-8 bytes decoded as Windows-1252.
+
+=== M single
+Q: How do `saveRDS()`/`readRDS()` differ from `save()`/`load()`?
+* RDS holds one object you name on read; `load()` restores saved names
+- RDS files are plain text, whereas RData files are always binary
+- They are identical formats that use different file extensions
+- Only `load()` can read objects that were saved with `compress = TRUE`
+E: `readRDS()` is explicit and side-effect free, which is safer in scripts than the implicit assignment done by `load()`.
+
+=== M single
+Q: Why is parquet often preferred over CSV for analysis data?
+* It is columnar, compressed and typed, so readers can skip unneeded data
+- It is human-readable, so it can be reviewed and diffed in any text editor
+- It is row-based and optimised for appending single records
+- It is the only file format that can represent missing values
+E: Parquet keeps types (no re-guessing), compresses well and supports predicate pushdown and column pruning.
+
+=== A single
+Q: An FDA submission requires SAS transport **version 5** files. What must you check when using `haven::write_xpt()`?
+* Set `version = 5` (the default is 8) and respect the v5 name/label limits
+- Nothing: `write_xpt()` always writes version 5 transport files
+- Use `.rds` files instead, which regulators now accept for R-based submissions
+- Use `write.csv()` and rename the file extension to `.xpt`
+E: Transport v5 is the regulatory standard. Packages such as xportr help enforce metadata (types, lengths, labels) before writing.
+
+@topic Reproducible Reports & Pipelines
+
+=== E single
+Q: In a Quarto or R Markdown chunk, what does `#| echo: false` do?
+* Hides the code; output still shows
+- Hides both the code and its output
+- Prevents the chunk from running at all
+- Hides only warnings and messages
+E: `echo` controls code display. Use `eval: false` to skip running and `include: false` to hide everything.
+
+=== E single
+Q: Simulation results change every time you run the same script. What is the most likely missing piece?
+* A call to `set.seed()` before generating random numbers
+- Loading `library(stats)` explicitly at the top of the script
+- Setting `options(digits = 7)` so that printing is consistent
+- Calling `rm(list = ls())` at the top of the script
+E: Without a fixed seed, the random number generator starts from a different state on every run.
+
+=== M single
+Q: How do you produce the same report for 20 different studies without duplicating the document?
+* A parameterised report (`params:`) rendered once per study
+- Copy the .qmd 20 times and edit the study ID in each copy
+- Global variables set in the console before each render
+- `knitr::purl()` to turn the report into one script per study
+E: Quarto (`-P key:value` or `execute_params`) and R Markdown (`params =`) both support parameterised rendering.
+
+=== M single
+Q: Why should a report be rendered in a **fresh** R session rather than knitted interactively with a populated global environment?
+* Leftover objects can hide missing code, so it fails for others
+- Fresh sessions render faster because less memory is in use
+- knitr cannot access objects in the global environment at all
+- A fresh session is required to produce PDF output
+E: Reproducibility means the document builds from its own code and data only. Quarto and `rmarkdown::render()` in a new process enforce this.
+
+=== M single
+Q: What problem does the `{targets}` package solve?
+* It runs a pipeline, skipping steps that are already up to date
+- It installs and pins package versions for a project
+- It schedules scripts to run at fixed times on a server
+- It converts R scripts into Quarto documents, including their outputs
+E: targets tracks code and data dependencies, caches results and gives you a reproducible, efficient workflow.
+
+=== A single
+Q: In a targets pipeline, you edit a function that is used only by target `B`. What happens on the next `tar_make()`?
+* Only `B` and the targets downstream of `B` are rebuilt
+- The whole pipeline is rebuilt
+- Nothing, because targets ignores function changes
+- Only `B` is rebuilt; downstream targets keep stale results
+E: targets hashes functions as dependencies, so changes invalidate the affected branch of the graph.
+
+@topic Package Development
+
+=== E single
+Q: Which file declares a package's dependencies?
+* `DESCRIPTION`
+- `NAMESPACE`
+- `README.md`
+- `.Rbuildignore`
+E: DESCRIPTION lists what must be installed. NAMESPACE controls what is imported and exported (usually generated by roxygen2).
+
+=== M single
+Q: What does the roxygen2 tag `@export` do?
+* It adds the function to NAMESPACE so users can call it
+- It writes the function out to a separate R file in `R/`
+- It exports the function's documentation to a PDF manual
+- It byte-compiles the function so that it runs faster
+E: Unexported functions are internal, reachable only with `pkg:::fun`.
+
+=== M single
+Q: What is the difference between `Imports` and `Suggests` in DESCRIPTION?
+* Imports are required; Suggests are optional and checked before use
+- Suggests are installed first; Imports are installed only on request
+- Imports are only used by tests; Suggests are used by package code
+- There is no practical difference; both are always installed
+E: Putting optional dependencies in Suggests keeps installation light, but code must handle their absence.
+
+=== M single
+Q: Why should package code avoid calling `library()` inside functions?
+* It alters the user's search path; declare dependencies and use `pkg::fun()`
+- `library()` is slower than `require()`, which should be used instead
+- R CMD check fails immediately if `library()` appears anywhere in a package
+- It prevents the package from being installed on other machines
+E: Packages should be well-behaved guests and must not attach other packages for the user.
+
+=== M single
+Q: What does `devtools::load_all()` do?
+* It loads the package from source, including internal functions
+- It builds a source tarball ready for submission to CRAN
+- It installs all CRAN dependencies listed in DESCRIPTION
+- It runs R CMD check on the package and reports notes, warnings and errors
+E: `load_all()` gives a fast edit–reload–test loop without a full install.
+
+=== A single
+Q: `R CMD check` reports: "no visible binding for global variable 'AVAL'". What is the usual cause and fix?
+* Bare column names in dplyr code; use `.data$AVAL` instead
+- A dependency that defines AVAL is missing from DESCRIPTION
+- AVAL must be exported in NAMESPACE with roxygen's `@export`
+- The package's compiled code has to be rebuilt from source
+E: Static code analysis cannot see data-masked columns. The `.data` pronoun makes them explicit.
+
+=== A single
+Q: What does `testthat::expect_snapshot()` do?
+* It records output in `_snaps/` and fails if later output differs
+- It takes a screenshot of the current plot and stores it as a PNG
+- It saves the whole R workspace for comparison in later runs
+- It can only be used interactively, never in `R CMD check`
+E: Snapshot tests are ideal for complex printed output and messages, and changes are reviewed with `snapshot_review()`.
+
+%category r
+%source QuantSkill v2.3 seed
+%prefix R
+
+@topic Debugging & Error Handling
+
+=== M- single
+G: ps:errors
+Q: What does this dplyr error tell you?
+```r
+adsl |> filter(SAFFL == "Y")
+#> Error in `filter()`:
+#> In argument: `SAFFL == "Y"`.
+#> Caused by error:
+#> ! object 'SAFFL' not found
+```
+* `adsl` has no column called SAFFL at this point (check `names(adsl)`)
+- SAFFL is a character column, and `filter()` only accepts numeric conditions
+- `filter()` is masked by `stats::filter()`, which cannot see the columns of a data frame
+- The pipe passes `adsl` to `filter()` as a list, so its columns cannot be found by name
+E: Data masking looks for SAFFL among the columns first and then in the environment; the error means it is in neither. Typical causes are a different name (`saffl`), a column derived later in the program, or the wrong input data set.
+
+=== M single
+G: ps:errors
+Q: `readr::read_csv("lb.csv")` finishes with this warning. What should you do?
+```text
+Warning message:
+One or more parsing issues, call `problems()` on your data frame for details
+```
+* Call `problems()` to see which rows and columns failed, then set the column types
+- Nothing: readr only warns about cosmetic issues, and the values are read correctly
+- Re-read the file with base `read.csv()`, which never has parsing problems
+- Convert every column to numeric after reading, which clears the parsing issues
+E: Values that do not fit the guessed type (such as "<0.5" in a numeric result column) become NA without any further warning. Declare `col_types`, keep the raw text column and derive the numeric one by an explicit rule.
+
+=== M single
+G: ps:ambiguity
+Q: The specification defines the age groups as "<65", "65-75" and "75+". Ages are whole years. What do you do about participants aged exactly 75?
+* Ask the spec author to fix the overlap, proposing 65-74 and >=75
+- Put them in "65-75", since `case_when()` uses the first condition that matches
+- Put them in "75+", since the oldest age group is the more conservative choice
+- Put them in both groups, so that the counts follow the specification as written
+E: The categories overlap, so the specification is ambiguous. Whatever the code does would be a silent decision; raise it, propose a fix and reference the question in the program until it is answered.
+
+=== M+ single
+G: ps:errors
+Q: This function works in your interactive session, but `R CMD check` and a fresh session give the error below. What is the most likely cause?
+```r
+#> Error in str_detect(AETERM, "HEADACHE") :
+#>   could not find function "str_detect"
+```
+* Your session had stringr attached; use `stringr::str_detect()` or import it
+- `str_detect()` was removed from stringr, and your session still has an old copy loaded
+- The function name is misspelled, and your interactive session corrects it automatically
+- AETERM is a factor, and R cannot find a `str_detect()` method for factor inputs
+E: Code that depends on packages attached with `library()` in your session is not self-contained. In a package, declare stringr in Imports and call it with `::` or `@importFrom`; in a script, load every package at the top.
+
+=== M single
+G: ps:ambiguity
+Q: The project README shows `mutate_at(vars(starts_with("AVAL")), round, 1)`, and the dplyr documentation marks `mutate_at()` as superseded. What is the best action?
+* Use `across()` in your code, and update the README example in a pull request
+- Keep `mutate_at()`, since superseded functions are removed in the next dplyr release
+- Pin dplyr to an older version so that the README example stays correct for everyone
+- Avoid dplyr here and write a loop over the columns, which never goes out of date
+E: Superseded functions still work but are no longer the recommended way. Following the current form and fixing the outdated example helps the next reader; pinning old versions to match stale documentation does not.

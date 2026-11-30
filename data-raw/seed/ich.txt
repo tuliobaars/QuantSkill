@@ -1,0 +1,476 @@
+%category ich
+%source QuantSkill v2.2 seed
+%prefix ICH
+
+@topic ICH Organisation & CTD
+
+=== E- single
+Q: What is ICH?
+* A council of regulators and industry that harmonises drug requirements
+- A US government agency that approves new drugs and inspects clinical trial sites worldwide
+- A CDISC working group that writes data standards for regulatory submissions
+- A European network of ethics committees that reviews multinational trials
+E: The International Council for Harmonisation brings regulators and industry together. Its guidelines are implemented by regulators such as FDA, EMA, PMDA and others.
+
+=== E single
+Q: ICH guidelines are grouped into four series. Which series covers clinical topics such as GCP, statistics and safety reporting?
+* E (Efficacy)
+- Q (Quality)
+- S (Safety)
+- M (Multidisciplinary)
+E: Q covers manufacturing quality, S covers nonclinical safety, E covers clinical topics, and M covers cross-cutting topics such as the CTD and MedDRA.
+
+=== M- single
+Q: At which step of the ICH process is a guideline adopted as the harmonised final text?
+* Step 4
+- Step 1
+- Step 2
+- Step 5
+E: Step 2 releases a draft for public consultation, Step 4 adopts the final guideline, and Step 5 is implementation by each regulator.
+
+=== M single
+Q: In the Common Technical Document (ICH M4), where are the clinical study reports placed?
+* Module 5
+- Module 2
+- Module 3
+- Module 4
+E: Module 1 is regional, Module 2 holds summaries and overviews, Module 3 quality, Module 4 nonclinical study reports and Module 5 clinical study reports and datasets.
+
+=== M single
+Q: Which CTD module is not harmonised and differs between regions?
+* Module 1 (regional information)
+- Module 2 (summaries and overviews)
+- Module 3 (quality and manufacturing)
+- Module 5 (clinical study reports and data)
+E: Module 1 holds forms, labelling and other region-specific content. Modules 2 to 5 follow the harmonised structure.
+
+=== M+ single
+Q: What is the difference between the Clinical Overview (2.5) and the Clinical Summary (2.7) in the CTD?
+* 2.5 critically interprets the evidence; 2.7 summarises the data in detail
+- 2.5 summarises the nonclinical study data; 2.7 summarises the clinical study data
+- 2.5 is written by the regulator; 2.7 is written by the sponsor
+- 2.5 is for efficacy only; 2.7 is for safety only
+E: The overview interprets the evidence and its limits. The summary presents the data, including summaries of efficacy and safety across studies.
+
+=== A- single
+Q: What is the aim of ICH M11?
+* A harmonised, structured protocol template with an electronic specification
+- A harmonised format for the electronic exchange of individual adverse event reports
+- A harmonised dictionary of medical terms for coding adverse events
+- A harmonised standard for the electronic submission of the whole CTD
+E: M11 (CeSHarP) makes protocols consistent and machine-readable. E2B covers case safety reports, MedDRA coding is M1, and the eCTD is M8.
+
+@topic Good Clinical Practice (E6)
+
+=== E single
+Q: What are the two main goals of Good Clinical Practice (ICH E6)?
+* To protect participants' rights and safety, and to ensure reliable results
+- To speed up trials and reduce their cost by standardising the visit schedule across sites
+- To ensure that all trials use the same statistical methods and software
+- To protect the sponsor's intellectual property and confidential data
+E: GCP is an international ethical and scientific quality standard for the design, conduct, recording and reporting of trials.
+
+=== E+ single
+Q: What must be in place before a trial can start enrolling at a site?
+* A favourable opinion from the IRB/IEC (and regulatory approval where required)
+- Approval from the principal investigator's hospital finance department, and nothing else
+- A signed publication agreement between the sponsor and every investigator
+- A completed monitoring visit to check the site's source documents
+E: Independent ethics review protects participants. The IRB/IEC also reviews amendments, consent materials and safety information during the trial.
+
+=== M- single
+Q: A participant cannot read. What does GCP require for informed consent?
+* An impartial witness attends the whole consent discussion and also signs the form
+- The investigator signs the form on the participant's behalf after explaining it
+- The participant cannot take part in the trial under any circumstances
+- A family member signs instead, without the participant being present
+E: The participant still gives consent (orally and, if able, by signing or marking). The witness confirms that the information was explained and understood.
+
+=== M single
+Q: According to ICH E6, how quickly should an investigator report a serious adverse event to the sponsor?
+* Immediately, except for those that the protocol says need no immediate report
+- Within 15 calendar days, at the same time as the report to the regulator
+- At the next monitoring visit, together with the other case report forms
+- Only after the investigator has assessed whether the event is drug-related
+E: Prompt reporting lets the sponsor meet its own expedited reporting timelines and protect other participants.
+
+=== M single
+Q: A sponsor outsources monitoring and data management to a CRO. Who is ultimately responsible for the quality and integrity of the trial data?
+* The sponsor
+- The CRO
+- The investigators
+- The ethics committee
+E: A sponsor can transfer tasks but not its final responsibility. ICH E6 expects oversight of outsourced activities.
+
+=== M single
+Q: What are source data?
+* The information in original records needed to reconstruct the trial
+- The SAS programs used to create the analysis datasets for the clinical study report
+- The datasets that the sponsor sends to the regulator with the marketing application
+- The data in the CRF after the data management team has cleaned it
+E: Source data live in source documents (hospital records, lab printouts, diaries) or certified copies. The CRF should be verifiable against them.
+
+=== M+ single
+Q: In the ALCOA+ principles of data integrity, what does "contemporaneous" mean?
+* Recorded at the time the activity was performed
+- Recorded by a person who is currently employed at the site
+- Recorded in the most recent version of the CRF
+- Recorded in a format that current software can read
+E: ALCOA stands for attributable, legible, contemporaneous, original and accurate. The "+" adds complete, consistent, enduring and available.
+
+=== M+ single
+Q: What is the trial master file (TMF)?
+* The essential documents that show how the trial was conducted
+- The master copy of the clinical database, locked after the last patient's last visit
+- The file that lists all the investigators and their contact details
+- The SAS program that produces every table of the clinical study report
+E: The TMF (sponsor and investigator parts) is what inspectors review to reconstruct how the trial was run.
+
+=== A- single
+Q: What is a central theme of the revised GCP guideline, ICH E6(R3)?
+* Quality by design and risk-proportionate approaches
+- A fixed checklist of monitoring activities that applies equally to every trial everywhere
+- Full source data verification of every data point at every site
+- Replacing investigators with central study teams for all trial activities
+E: E6(R3) is principles-based and media-neutral. It is meant to fit a wide range of designs and technologies, including decentralised elements.
+
+=== A single
+Q: Your team's statistical computing environment produces trial results. What does GCP expect of such a computerised system?
+* Risk-based validation, with access control, audit trails and change control
+- Nothing, since GCP only applies to the systems that sites use to collect trial data
+- That it runs only software bought from a commercial vendor with a support licence
+- That every program is printed and signed on paper before it is run
+E: ICH E6 expects systems that affect participant safety or the reliability of results to be validated in proportion to their risk.
+
+@topic Statistical Principles (E9)
+
+=== E single
+Q: What is ICH E9 about?
+* Statistical principles for clinical trials
+- The structure and content of the clinical study report
+- The definitions and reporting timelines for adverse drug reactions
+- The choice of control group in clinical trials
+E: E9 covers topics such as randomisation, blinding, sample size, analysis sets, multiplicity, missing data and interim analyses.
+
+=== M- single
+Q: When should the detailed statistical analysis plan be finalised, according to ICH E9?
+* Before the blind is broken
+- Before the first subject is screened
+- After the primary results are known
+- Before each interim analysis only
+E: Finalising the plan before unblinding protects against data-driven choices. It can be written later than the protocol.
+
+=== M single
+Q: What did the ICH E9(R1) addendum add to E9?
+* The estimand framework and a matching approach to sensitivity analysis
+- Rules for the use of Bayesian methods in confirmatory trials
+- Requirements for the electronic submission of analysis datasets to regulators
+- A list of the statistical software accepted by regulators
+E: E9(R1) links the trial objective to a precise estimand, then chooses the estimator and the sensitivity analyses.
+
+=== M single
+Q: In ICH E9(R1), what is an intercurrent event?
+* An event after treatment starts that affects the meaning or existence of the outcome data
+- Any adverse event that occurs between two of the scheduled study visits
+- A protocol deviation that occurs before randomisation
+- An interim analysis done between the first and the last subject's visits
+E: Examples are stopping treatment, using rescue medication, switching treatment and death.
+
+=== M+ single
+Q: Which covariates should be in the primary analysis model, according to ICH E9?
+* Pre-specified covariates, usually including the stratification factors
+- The covariates that turn out to be significant once the data are unblinded
+- No covariates at all, since adjustment is never allowed in confirmatory trials
+- All variables collected at baseline, to remove every possible imbalance
+E: Choosing covariates after seeing the data can bias the result. Adjusting for strong prognostic factors and stratification factors improves precision.
+
+=== A- single
+Q: According to ICH E9, which exclusion from the full analysis set can be acceptable?
+* Subjects who failed an objective major entry criterion
+- Subjects who stopped the study drug early because of adverse events
+- Subjects whose results at the primary time point were missing
+- Subjects who took prohibited medication during the treatment period
+E: Other accepted exclusions are subjects who took no study drug or have no data after randomisation, with the rules applied without bias.
+
+=== A- single
+Q: In ICH E9(R1), what distinguishes a sensitivity analysis from a supplementary analysis?
+* Sensitivity analyses vary the assumptions for the same estimand; supplementary ones add other insight
+- Sensitivity analyses are done before unblinding; supplementary analyses are done after unblinding
+- Sensitivity analyses use the per-protocol set; supplementary analyses use the full analysis set
+- Sensitivity analyses are exploratory; supplementary analyses are confirmatory
+E: If the sensitivity analyses agree, the estimate is robust to the assumptions. Supplementary analyses can add insight but do not test robustness.
+
+=== A single
+Q: The estimand uses a hypothetical strategy for rescue medication. What happens to values observed after rescue?
+* They are not used as observed; the no-rescue outcome is estimated
+- They are used exactly as observed, since every measured value is relevant to the question
+- They are set to the worst possible value, whatever the assumptions
+- The subject is excluded from the analysis population altogether
+E: The data after rescue may exist but do not answer the hypothetical question, so models or imputation estimate what would have happened.
+
+@topic Safety Reporting (E2)
+
+=== E multi
+Q: Which outcomes make an adverse event "serious" under ICH E2A? Select all that apply.
+* Death
+* It is life-threatening
+* Hospitalisation, or prolongation of an existing hospitalisation
+* A congenital anomaly or birth defect
+- Severe intensity, such as a severe headache
+- A grade 3 laboratory abnormality without clinical consequences
+E: Persistent or significant disability and other important medical events are also serious. Severity is about intensity, not seriousness.
+
+=== E+ single
+Q: A participant has a severe headache that resolves at home without treatment. Is it a serious adverse event?
+* Not on that basis: "severe" describes intensity, not seriousness
+- Yes, since any event rated "severe" is serious by definition
+- Yes, since headaches are always reported as serious adverse events in clinical trials
+- No, since headaches can never be serious adverse events
+E: A mild event can be serious (for example one that leads to hospitalisation), and a severe event can be non-serious.
+
+=== M single
+Q: What makes an adverse reaction "unexpected" in clinical trial safety reporting?
+* Its nature or severity does not match the reference safety information
+- It occurred in a subject who was not expected to be enrolled in the trial at that site
+- The investigator did not expect it at the time the subject was dosed
+- It has never been reported for any drug in the same class
+E: Expectedness is judged against the reference safety information, not against the investigator's experience.
+
+=== M single
+Q: Under ICH E2A, what is the deadline for the initial expedited report of a fatal or life-threatening, unexpected serious adverse reaction?
+* 7 calendar days, with a complete follow-up report within 8 more days
+- 15 calendar days, with a complete follow-up within 30 more days
+- 24 hours, with a complete follow-up within 7 more days
+- 30 calendar days, in the next periodic safety report
+E: Other serious, unexpected adverse reactions must be reported within 15 calendar days.
+
+=== M single
+Q: What is a SUSAR?
+* A suspected unexpected serious adverse reaction, needing expedited reporting
+- A serious adverse event that the investigator has not yet assessed for causality
+- A summary of all serious adverse reactions in the annual safety report
+- A serious adverse event that occurs after the end of the study
+E: All three elements apply: suspected causal relationship, unexpected and serious.
+
+=== M+ single
+Q: What is the difference between an adverse event and an adverse drug reaction in a clinical trial?
+* A reaction implies a reasonable possibility that the drug caused it
+- A reaction is always serious, while an event is always non-serious
+- An event happens in clinical trials, while a reaction happens only after approval
+- An event is reported by the subject, while a reaction is found by lab tests
+E: An adverse event is any untoward medical occurrence, whether or not it is related to the drug.
+
+=== M single
+Q: What does ICH E2B(R3) standardise?
+* The electronic format for transmitting individual case safety reports (ICSRs)
+- The content and timing of the annual development safety update report
+- The seriousness criteria and the expedited reporting timelines
+- The MedDRA coding conventions for adverse event terms
+E: E2B(R3) lets sponsors and regulators exchange case reports electronically in a common structure.
+
+=== M+ single
+Q: What is the DSUR (ICH E2F)?
+* An annual, cumulative safety report for a drug under development
+- A report of each single serious case, sent within 15 days
+- A periodic benefit-risk report for a marketed drug
+- A safety section inside the clinical study report
+E: The DSUR gives regulators a yearly, cumulative view of the safety of an investigational drug across the programme.
+
+=== A single
+Q: When does the clock start for an expedited safety report?
+* When the sponsor first has the minimum information needed for a valid case report
+- When the adverse event starts in the participant, as recorded by the site
+- When the medical monitor finishes the causality assessment
+- When the data manager enters the case in the clinical database
+E: A valid case needs an identifiable patient and reporter, a suspect product and an adverse event. Follow-up information restarts the clock for follow-up reports.
+
+=== A single
+Q: What does ICH E19 allow in some late-stage or post-approval trials?
+* Selective safety data collection when the safety profile is well known
+- Stopping all safety reporting once the drug is approved in at least one region
+- Replacing serious adverse event reporting with periodic summary tables
+- Collecting only efficacy data, with safety data taken from registries
+E: A justified, pre-agreed approach can reduce the collection of non-serious events while keeping serious and key events.
+
+@topic Other Efficacy Guidelines
+
+=== E single
+Q: What does ICH E3 describe?
+* The structure and content of the clinical study report
+- The statistical principles for the design and analysis of clinical trials
+- The choice of control group in clinical trials
+- The format of the Common Technical Document (CTD)
+E: E3 sets the CSR sections, from the synopsis through to the appendices with patient listings.
+
+=== M+ single
+Q: In a CSR structured according to ICH E3, where are the patient data listings?
+* In appendix 16.2
+- In section 14, with the tables and figures
+- In section 9, in the investigational plan
+- In the synopsis, as a summary
+E: Section 14 holds the tables, figures and graphs referred to but not included in the text. Appendix 16.2 holds the patient data listings.
+
+=== M single
+Q: Which ICH guideline provides general considerations for clinical studies, including quality by design and critical-to-quality factors?
+* E8(R1)
+- E2A
+- E3
+- E9(R1)
+E: E8(R1) describes how to design quality into studies. E6(R3) builds on it for trial conduct.
+
+=== M single
+Q: What is the main topic of ICH E5?
+* Ethnic factors in accepting foreign clinical data
+- Dose-response information to support the registration of a drug
+- Clinical trials in older people, including those with several diseases
+- Clinical trials in children, from newborns to adolescents
+E: A bridging study can show that efficacy, safety or dosing results apply to the new region's population.
+
+=== M+ single
+Q: Which ICH guideline covers the nonclinical evaluation of a drug's potential to delay ventricular repolarisation (for example, hERG assays)?
+* S7B
+- E14
+- M3(R2)
+- Q9
+E: E14 covers the clinical evaluation of QT/QTc. Their joint Q&As describe how nonclinical and clinical data can be combined.
+
+=== A- single
+Q: ICH E10 stresses that a non-inferiority trial needs "assay sensitivity". What does this mean?
+* The trial could tell an effective treatment apart from a less effective or ineffective one
+- The laboratory assays used in the trial were validated before the study began
+- The trial was large enough to show superiority if the new drug is better
+- The sensitivity analyses of the primary endpoint all gave the same result
+E: Without assay sensitivity, finding "no difference" may just mean that the trial could not detect differences.
+
+=== A single
+Q: When is a thorough QT study (ICH E14) considered negative?
+* When the upper bound of the one-sided 95% CI for the mean QTc effect is below 10 ms
+- When no subject in the study has a QTc above 500 ms at any time point
+- When the mean QTc change from baseline is below 20 ms at every time point
+- When the p-value for the drug-placebo difference is above 0.05
+E: This rules out a mean effect of around 5 ms or more. A positive control shows that the study could detect such an effect.
+
+=== A single
+Q: What does ICH E11A address?
+* Extrapolating efficacy from adults or other paediatric groups to children
+- Clinical trials in older people with several chronic conditions
+- The ethics of placebo use in trials of life-threatening diseases
+- Genomic sampling and the management of genomic data
+E: Extrapolation can reduce the number of children in trials when the disease and the drug response are similar enough, supported by modelling.
+
+=== A+ single
+Q: ICH E4 is about dose-response information. Why do regulators care about dose-response, not just a dose that works?
+* To choose a dose that balances benefit and risk
+- Because every approved drug must be available in at least three strengths
+- Because a flat dose-response proves that the drug has no side effects
+- Because dose-response studies replace the need for pivotal trials
+E: Knowing the shape of the curve helps avoid doses that are higher than needed, a common cause of post-approval dose reductions.
+
+%category ich
+%prefix ICHO
+
+@topic Good Clinical Practice (E6)
+
+=== E open
+Q: How does ICH GCP affect your daily work as a programmer or statistician, even though you never see a participant?
+A: Data integrity (ALCOA+), validated and access-controlled computing environments, version control and audit trails, documented and reproducible analyses, blinding controls and restricted access to randomisation, traceability from results to source, QC according to SOPs, documentation kept in the TMF, confidentiality of participant data (pseudonymisation, no patient data in emails or chats), and readiness for inspection.
+
+=== M open
+Q: What changed with ICH E6(R3), and what does it mean for a data or programming team?
+A: A principles-based, media-neutral guideline built on quality by design and risk proportionality (critical-to-quality factors), with clearer expectations on data governance, computerised systems (validation proportionate to risk, audit trails, access management), sponsor oversight, and flexibility for decentralised elements and varied data sources. For teams: risk assessments of processes and tools, documented validation of analysis environments, clear data flow and ownership, and focus of QC on what matters most.
+
+@topic Statistical Principles (E9)
+
+=== M open
+Q: How do the E9(R1) estimands change what goes into a protocol, SAP and ADaM specification?
+A: The protocol states the estimand attributes for each key objective; the SAP defines intercurrent events, strategies, the main estimator and sensitivity analyses targeting the same estimand; data collection continues after intercurrent events when a treatment-policy strategy needs it; ADaM needs variables for intercurrent event dates and types, flags for data to include or exclude, and records for imputations (DTYPE); outputs label the estimand they address.
+
+@topic Safety Reporting (E2)
+
+=== M open
+Q: Explain the difference between severity and seriousness, and why it matters for reporting and for tables.
+A: Severity is intensity (mild, moderate, severe or CTCAE grade); seriousness follows regulatory criteria (death, life-threatening, hospitalisation or prolongation, disability, congenital anomaly, important medical event). Seriousness drives expedited reporting (with expectedness and causality), while severity is summarised in AE tables by maximum severity. Programmers must use the right variables (AESEV or AETOXGR vs AESER), avoid treating "severe" as "serious", and reconcile SAEs between the clinical and safety databases.
+
+=== A open
+Q: How do clinical trial safety data flow from the site to regulators, and where can discrepancies arise?
+A: Site records the event in the EDC (AE page) and reports SAEs to the sponsor's safety team immediately; the safety database holds case reports (E2B ICSRs) sent as expedited reports (7/15 days for SUSARs) and periodic reports (DSUR); the clinical database feeds SDTM/ADaM and CSR tables. Discrepancies: different coding versions, different onset dates or outcomes, late updates, events only in one database. SAE reconciliation before database lock resolves them.
+
+@topic ICH Organisation & CTD
+
+=== M open
+Q: Describe the structure of the CTD and where the outputs your team produces end up.
+A: Module 1 regional administrative information; Module 2 summaries (2.5 Clinical Overview, 2.7 Clinical Summary with summaries of efficacy and safety); Module 3 quality; Module 4 nonclinical reports; Module 5 clinical study reports (E3 structure with TLFs in section 14 and listings in appendix 16.2), integrated analyses, literature, and in the US the study data (SDTM, ADaM, define.xml, reviewer's guides) following the eCTD (M8) structure.
+
+@topic Other Efficacy Guidelines
+
+=== A open
+Q: Which ICH efficacy guidelines would you consult when planning a global programme for a new chronic-disease drug, and why?
+A: E8(R1) for general design and quality by design; E6(R3) for GCP; E9 and E9(R1) for statistics and estimands; E1 for the size of the safety database; E4 for dose-response; E5 and E17 for ethnic factors and multi-regional trials; E7 and E11/E11A for older and paediatric populations; E10 for the choice of control; E14 (with S7B) for QT; E2A/E2F for safety reporting; E3 for the CSR; M4 and M8 for the dossier.
+
+@topic Good Clinical Practice (E6)
+
+=== A open
+Q: An inspector asks how you know that the analysis results in the CSR were produced by validated programs from the locked data. What evidence do you show?
+A: The controlled environment and its validation (risk-based, with access control and audit trails), version-controlled programs with change history, the QC records (independent programming or review, comparison results, sign-offs), run logs with dates, data versions and clean-log checks, the link between the locked database, the SDTM/ADaM versions and the outputs, SOPs followed and training records, and the TMF documents filed for all of this.
+
+@topic Statistical Principles (E9)
+
+=== E open
+Q: Why does ICH E9 insist on pre-specification of the analysis?
+A: To prevent data-driven choices that inflate the chance of false positive findings: the primary endpoint, analysis sets, statistical methods, covariates, handling of missing data and multiplicity are fixed in the protocol and SAP before unblinding. Later changes must be justified and documented, and post-hoc analyses are labelled as such.
+
+=== A open
+Q: How would you explain the difference between a missing-data problem and an intercurrent event to a study team?
+A: Missing data are values that should have been collected for the estimand but were not (for example a missed visit); an intercurrent event is something that happens after treatment starts that changes the interpretation or existence of the outcome (for example stopping treatment, rescue medication, death). The estimand strategy decides whether data after an intercurrent event are relevant; only data that are relevant but not observed are missing data, and they are handled with assumptions and sensitivity analyses.
+
+@topic Safety Reporting (E2)
+
+=== E open
+Q: What is the difference between an adverse event, an adverse drug reaction and a serious adverse event?
+A: An adverse event is any untoward medical occurrence in a participant, whether or not related to the drug; an adverse drug reaction is one with at least a reasonable possibility of a causal relationship with the drug; a serious adverse event meets a seriousness criterion (death, life-threatening, hospitalisation or prolongation, persistent or significant disability, congenital anomaly, other important medical event), whatever its relationship or severity.
+
+@topic ICH Organisation & CTD
+
+=== E open
+Q: What is ICH, and why does it matter to people who program and analyse clinical trial data?
+A: The International Council for Harmonisation brings regulators and industry together to agree technical guidelines (Quality, Safety, Efficacy and Multidisciplinary). Its guidelines define how trials are run (E6 GCP), analysed (E9 and E9(R1)), reported (E3) and submitted (M4 CTD, M8 eCTD), and how safety data are handled (E2 series), so they shape specifications, analysis plans, outputs and documentation that programmers and statisticians produce.
+
+=== A open
+Q: A new ICH guideline (or a revision) reaches Step 4. How would you assess and implement its impact on your team's processes and deliverables?
+A: Read the guideline and any Q&A; track regional implementation dates (Step 5) and differences between regulators; compare with current SOPs, templates, standard programs and training; identify gaps and risks (for example new expectations on data governance or estimands); plan updates with owners and timelines; pilot on a study; update training and documentation; communicate changes in writing; and review after the first studies.
+
+@topic Other Efficacy Guidelines
+
+=== E open
+Q: What is the purpose of ICH E3, and how does it shape your outputs?
+A: E3 defines the structure and content of the clinical study report, so that regulators across regions get a complete, consistently organised account of each study. It determines which tables, figures and listings are needed (for example demographics, disposition, protocol deviations, efficacy, adverse events, laboratory data, patient data listings in appendix 16.2) and how they are referenced in the report.
+
+=== M open
+Q: What does ICH E10 say about choosing a control group, and how does the choice affect the analysis?
+A: Options include placebo, no treatment, different doses of the test drug, an active control and external (historical) controls. Placebo and dose-comparison controls can show superiority directly; active-control trials that aim at non-inferiority need assay sensitivity and a justified margin; external controls are prone to bias and are used only in special situations. The choice drives the hypotheses, the analysis sets, the sample size and how convincing the results are.
+
+%category ich
+%source QuantSkill v2.3 seed
+%prefix ICH
+
+@topic Statistical Principles (E9)
+
+=== A- single
+G: ps:ambiguity
+Q: The SAP states a treatment policy strategy for treatment discontinuation, but the case report form stops collecting the primary endpoint when a participant discontinues treatment. What is the problem?
+* The data the estimand needs will not exist; collection must continue after discontinuation
+- There is no problem, since a treatment policy strategy ignores data after discontinuation
+- The problem is only for the per-protocol analysis, which needs the data after discontinuation
+- The SAP should change to a hypothetical strategy, since that needs no extra data at all
+E: A treatment policy estimand uses outcomes whatever happens after the intercurrent event, so follow-up must continue. ICH E9(R1) asks for estimand, design and data collection to be aligned; the mismatch must be raised early.
+
+@topic Good Clinical Practice (E6)
+
+=== M single
+G: ps:recovery
+Q: A site reports that a participant received kits for the other treatment arm for two weeks. How is this handled in the analysis and reporting?
+* A protocol deviation: ITT keeps the randomised arm; safety follows the SAP's actual-treatment rule
+- The participant is re-randomised, and all data are analysed under the new assignment
+- The participant is moved to the other arm in every analysis, since that is what they actually received
+- The participant is removed from every analysis population, since the data are unreliable
+E: The randomised assignment never changes. The event is documented and assessed as a deviation (and for safety), the ITT and full analysis sets use the randomised arm, and safety analyses assign treatment by the rule the SAP gives for the treatment actually received.

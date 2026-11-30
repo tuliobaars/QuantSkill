@@ -1,0 +1,7 @@
+{
+  "name": "quantskill-tests",
+  "private": true,
+  "description": "Test dependencies: webR (R compiled to WebAssembly) runs the R engine, build and server tests without a local R.",
+  "type": "module",
+  "dependencies": { "webr": "^0.6.0" }
+}

@@ -1,0 +1,487 @@
+%category cdisc
+%source QuantSkill v2.2 seed
+%prefix CDI
+
+@topic CDISC Foundations
+
+=== E- order
+Q: Put the stages of a CDISC-based clinical data flow in order.
+1. Collect data on CDASH-based case report forms in the EDC system
+2. Map the collected data to SDTM domains
+3. Derive ADaM datasets from SDTM
+4. Produce tables, listings and figures from ADaM
+E: Each stage keeps traceability to the one before it. define.xml and the reviewer's guides document the metadata at the SDTM and ADaM stages.
+
+=== E single
+Q: What is CDASH?
+* The CDISC standard for collecting data on case report forms, designed to map to SDTM
+- The CDISC standard for analysis datasets, designed to be one procedure away from the results
+- The CDISC standard for nonclinical (animal) study data submitted to regulators
+- The XML standard for exchanging study metadata such as define.xml
+E: CDASH defines how to collect data. Collecting with CDASH-aligned fields makes the later mapping to SDTM simpler.
+
+=== E+ single
+Q: Which CDISC standard is used for nonclinical (toxicology) study data?
+* SEND
+- CDASH
+- ODM
+- ADaM
+E: SEND (Standard for Exchange of Nonclinical Data) is based on the SDTM model and is used for animal study data.
+
+=== M- single
+Q: Who publishes CDISC Controlled Terminology, and how often is it updated?
+* NCI EVS publishes it, with regular (quarterly) updates
+- FDA publishes it once for each new SDTM version
+- Each sponsor maintains its own version, updated for each study
+- MedDRA publishes it twice a year with the dictionary
+E: A study fixes the version of the terminology it uses and records it in define.xml. Extensible codelists may take sponsor terms; non-extensible ones may not.
+
+=== M single
+Q: What is CDISC Dataset-JSON?
+* A JSON-based dataset exchange format, proposed as an alternative to XPT v5
+- A JSON version of define.xml that replaces the dataset-level metadata with a schema file
+- A JSON export of the CDISC Library API for controlled terminology look-ups
+- A JSON format for SDTM trial design domains only, used for registries
+E: Dataset-JSON removes XPT v5 limits such as 8-character names and 200-byte text values. Check the current regulatory status before you use it for a submission.
+
+@topic SDTM Domains & Variables
+
+=== E- single
+Q: Which SDTM domain has exactly one record per subject, with demographics and reference dates?
+* DM
+- SV
+- SE
+- DS
+E: DM (Demographics) holds one record per subject, including RFSTDTC, RFENDTC, ARM and ACTARM. Many derivations start from it.
+
+=== E single
+Q: To which SDTM general observation class does the LB (laboratory) domain belong?
+* Findings
+- Events
+- Interventions
+- Special purpose
+E: Findings hold results of planned assessments (LB, VS, EG), Events hold occurrences (AE, MH, DS), and Interventions hold treatments (EX, CM).
+
+=== E single
+Q: How are dates and times stored in SDTM variables such as AESTDTC?
+* As ISO 8601 text such as "2024-03-15T08:30", which allows partial dates
+- As SAS numeric dates with a DATE9. format attached to the variable in the dataset
+- As the number of days since the subject's first dose of study treatment
+- As text in the format the site entered on the CRF, for example "15MAR2024"
+E: --DTC variables are ISO 8601 text, so partial dates such as "2024-03" can be kept exactly as collected.
+
+=== E+ multi
+Q: Which of these are SDTM Findings domains? Select all that apply.
+* LB (Laboratory Test Results)
+* VS (Vital Signs)
+* EG (ECG Test Results)
+- AE (Adverse Events)
+- CM (Concomitant Medications)
+E: AE is an Events domain and CM is an Interventions domain. The class tells you the structure of the domain, for example --TESTCD and --ORRES for Findings.
+
+=== M- single
+Q: RFSTDTC is "2024-03-10". A lab sample was taken on "2024-03-09". What is LBDY?
+* -1
+- 0
+- 1
+- -2
+E: SDTM study days have no day 0: day 1 is the reference date and the day before it is day -1.
+
+=== M single
+Q: What is the difference between AETERM and AEDECOD?
+* AETERM is the reported verbatim term; AEDECOD is its MedDRA preferred term
+- AETERM is the MedDRA preferred term; AEDECOD is the MedDRA system organ class term
+- AETERM is the investigator's diagnosis; AEDECOD is the sponsor's medical review of that diagnosis
+- AETERM holds the coded term; AEDECOD holds a decoded text version for display
+E: Analyses count by AEDECOD (PT) and AEBODSYS (SOC). Verbatim terms stay in the data for traceability and listings.
+
+=== M single
+Q: In a Findings domain, what is the difference between LBORRES, LBSTRESC and LBSTRESN?
+* Original result as collected; standardised text result; standardised numeric result
+- Original numeric result; standardised result as text; normal range for the standardised result
+- Result from the central lab; result from the local lab; the average of both lab results
+- Result at screening; result at baseline; the change from baseline at each visit
+E: Standardisation converts units and formats, for example mg/dL to mmol/L. Numeric analysis uses --STRESN, and results such as "<0.5" stay only in the character versions.
+
+=== M single
+Q: A sponsor collects an AE variable for which SDTM has no standard variable. Where does it go?
+* In SUPPAE, linked to the parent record with IDVAR = "AESEQ" and IDVARVAL
+- As a new variable in the AE domain, using any name of up to 8 characters that fits
+- In the CO (Comments) domain, as free text for each affected record
+- Nowhere, because non-standard data cannot be submitted in SDTM
+E: Supplemental qualifiers (SUPP--) hold non-standard variables with QNAM, QLABEL, QVAL, QORIG and QEVAL.
+
+=== M single
+Q: Why can DM have different values for ARM and ACTARM for the same subject?
+* ARM is the planned arm; ACTARM is the arm actually received
+- ARM is the arm at screening; ACTARM is the arm at the end of the study
+- ARM holds the arm code; ACTARM holds the text description of that same arm
+- ARM is used for efficacy analyses; ACTARM is used for PK analyses only
+E: A dosing error or a switch makes them differ. Safety analyses usually use the actual treatment, and efficacy (ITT) analyses the planned treatment.
+
+=== M+ single
+Q: What is the difference between the EX and EC domains?
+* EC holds exposure as collected; EX holds it in protocol-specified terms
+- EX holds exposure as collected; EC holds the exposure records after the monitor checked them
+- EC is for concomitant medications; EX is for study drug exposure records only
+- EX is used in blinded studies; EC is used in open-label studies only
+E: When the collected data differ from the protocol terms (blinded kits, dose in tablets), EC keeps the collected version and EX the protocol version.
+
+=== M single
+Q: Which trial design dataset describes the planned visits of a study?
+* TV (Trial Visits)
+- TA (Trial Arms)
+- TI (Trial Inclusion/Exclusion Criteria)
+- TS (Trial Summary)
+E: TA describes the arms and their elements, TE the elements, TV the planned visits, TI the eligibility criteria and TS the key study parameters.
+
+=== M+ single
+Q: What does the RELREC dataset do?
+* It links related records across domains, such as an AE and the CM given for it
+- It relates each subject to the site and the investigator who is responsible for the subject
+- It records the release history of each SDTM dataset in the submission package
+- It links SDTM variables to their ADaM counterparts for traceability
+E: RELREC links records with RDOMAIN, IDVAR, IDVARVAL and RELID. It is also used to show which PC concentrations were used for which PP parameters.
+
+=== A- single
+Q: Why is --SEQ (for example AESEQ) a poor key for linking records across different data transfers?
+* It is only unique within one delivery, and it can be renumbered when the data change
+- It is a character variable, so it cannot be used reliably in joins in SAS or R
+- It is unique across the whole submission, so it is too long to be used as a key
+- It is assigned by the EDC system, and the sponsor cannot see or change its values
+E: Use natural keys (subject, term, start date, reference ID) to track records across data cuts. --SEQ identifies a record within one version of the dataset.
+
+=== A- single
+Q: An SDTM value is derived rather than collected. What is the SDTM principle about derivations?
+* SDTM holds mostly collected data, plus a limited set of standard derived variables such as --DY
+- SDTM should contain every analysis derivation, so that ADaM only needs to copy the variables
+- Derivations are allowed only in SUPPQUAL datasets, and never in the parent domain
+- Derived values are allowed only if the define.xml marks their origin as "Assigned"
+E: Analysis derivations belong in ADaM, where they follow the SAP and keep traceability back to SDTM.
+
+=== A single
+Q: What does the EPOCH variable tell a reviewer?
+* The trial epoch, such as screening, treatment or follow-up, in which the observation started
+- The version of the protocol that was in force when the record was collected at the site
+- The number of days between the observation and the subject's first dose of study drug
+- The analysis period that the trial statistician assigned to the record
+E: EPOCH is derived from the subject's elements (SE) and the trial design. It helps reviewers see, for example, whether an AE started on treatment.
+
+@topic ADaM Datasets & Derivations
+
+=== E single
+Q: Which principle describes the goal that an ADaM dataset should be "one proc away" from the analysis?
+* Analysis-ready: results need minimal further processing
+- Traceability: every value can be traced back to its SDTM source record
+- Normalisation: every fact is stored exactly once, to avoid any redundancy
+- Conformance: every dataset passes the published validation rules
+E: ADaM datasets carry all the derived variables and flags that the analysis needs, so the statistical program only selects and summarises.
+
+=== E+ single
+Q: In a BDS dataset such as ADLB, what does PARAMCD identify?
+* The analysis parameter of the record, for example "ALT"
+- The unit in which the analysis value AVAL is expressed
+- The analysis visit at which the value was measured, for example "WEEK 4"
+- The population flag that applies to each record in the dataset
+E: BDS has one record per subject, parameter and analysis time point. PARAM and PARAMCD identify the parameter, and AVAL holds its value.
+
+=== M- single
+Q: What values may an ADSL population flag such as SAFFL take?
+* "Y" or "N"; it must not be null
+- "Y" or null; "N" is not allowed
+- 1 or 0 as a numeric variable
+- Any sponsor-defined value with a codelist
+E: Subject-level population flags are always "Y" or "N". Record-level flags such as ABLFL or ANL01FL are "Y" or null.
+
+=== M single
+Q: In an ADTTE dataset, what does CNSR = 0 mean?
+* The event occurred; AVAL is the time to the event
+- The subject was censored at the time stored in AVAL
+- The subject was excluded from the time-to-event analysis
+- The time to event could not be calculated for the subject
+E: CNSR = 0 is an event, and positive integers are censoring reasons (described in EVNTDESC and CNSDTDSC). Many survival functions expect the opposite coding, so convert it explicitly.
+
+=== M single
+Q: What does a populated DTYPE value such as "LOCF" indicate?
+* The record was created by a derivation, such as carrying a value forward
+- The record was collected at an unscheduled visit outside the planned schedule
+- The record has an imputed date, and DTYPE holds the imputation rule that was used
+- The record is a duplicate that must be excluded from analyses
+E: DTYPE marks derived records that were added to the dataset. Collected records have DTYPE null.
+
+=== M single
+Q: How is BASE populated in a BDS dataset?
+* From the ABLFL = "Y" record, copied to all records of that subject and parameter
+- From the screening visit record, whatever the analysis definition of baseline is in the SAP
+- Only on the baseline record; post-baseline records have BASE null
+- From the mean of all pre-dose records, on the baseline record only
+E: BASE is on every record so that CHG = AVAL - BASE can be derived per record. ABLFL identifies the record that the baseline came from.
+
+=== M single
+Q: What does ASTDTF = "M" mean on an ADAE record?
+* Both the month and the day of the analysis start date were imputed
+- The start date was imputed with the mean of the other start dates
+- The start date was modified by the medical monitor
+- Only the day of the start date was imputed
+E: Date imputation flags show the highest level imputed: "D" for the day, "M" for the month and day, and "Y" for the year, month and day.
+
+=== M+ single
+Q: A subject has BASE = 0 for a parameter. How should PCHG be handled?
+* Leave PCHG missing for those records and document the rule
+- Set PCHG to 0, since there is no change that can be measured
+- Set PCHG to 100 when AVAL > 0 and to -100 when AVAL < 0
+- Replace BASE with a small value such as 0.001 and calculate PCHG
+E: Percentage change is undefined when the baseline is zero. The rule should be in the specification and define.xml, not improvised.
+
+=== M+ single
+Q: Two lab records fall into the same analysis window for a subject. How does ADaM usually mark the one used for the analysis?
+* With an analysis flag such as ANL01FL = "Y" on the selected record
+- By deleting the other record from the ADaM dataset before it is delivered
+- By averaging the two records and keeping both of the original records too
+- By setting AVISIT to null on the record that is not used
+E: ADaM keeps all records for traceability and flags the one chosen by the SAP rule (for example the closest to the target day).
+
+=== M single
+Q: Why must each PARAM in a BDS dataset have a single unit?
+* So that AVAL can be analysed directly, without unit conversions
+- Because XPT files cannot store more than one unit of measure in the same variable
+- Because define.xml allows only one codelist to be attached to each parameter
+- So that the PARAMCD can be kept to 8 characters or fewer
+E: If a test is reported in different units, convert to one unit in the derivation, or create separate parameters.
+
+=== M single
+Q: What are criterion variables such as CRIT1 and CRIT1FL used for?
+* Flagging whether a record meets a defined condition, such as "ALT > 3 x ULN"
+- Storing the inclusion criteria that a subject failed at screening
+- Storing the reason why a record was excluded from the per-protocol set
+- Ranking the records of a parameter from the highest value to the lowest
+E: CRIT1 holds the text of the criterion and CRIT1FL says whether the record meets it. This keeps the logic reviewable and the summary tables simple.
+
+=== M+ single
+Q: Why can AVISIT differ from the SDTM VISIT for the same record?
+* AVISIT follows the SAP's analysis windows, which can remap visits
+- AVISIT is always the same as VISIT, but it is stored in upper case
+- AVISIT is assigned by the EDC system when the data are entered at the site
+- AVISIT only differs from VISIT when the subject discontinued the study early
+E: Analysis visits apply windowing rules. Keep VISIT or VISITNUM for traceability and document the windowing in the specification.
+
+=== A- single
+Q: In an ADAE dataset, which flag identifies the first occurrence of each preferred term for a subject?
+* AOCCPFL
+- AOCCFL
+- TRTEMFL
+- ANL01FL
+E: AOCCFL flags the first occurrence of any AE, AOCCSFL the first in each SOC and AOCCPFL the first in each PT, which supports counts of subjects.
+
+=== A single
+Q: In a crossover study, where do you find the treatment a subject received in a given period of an ADaM BDS dataset?
+* TRTA with APERIOD, from ADSL's TRT01A, TRT02A and so on
+- TRT01A only, because ADSL holds exactly one treatment variable per subject
+- ARM from DM, which lists the treatment sequence of each subject in the study
+- EXTRT from EX, merged in by visit date for each record of the dataset
+E: ADSL holds one set of variables per period (TRT01A, TRT02A, and so on). Records in BDS get APERIOD and the matching TRTA/TRTP.
+
+=== A single
+Q: When does a BDS dataset need BASETYPE?
+* When one parameter has more than one definition of baseline
+- When the baseline value was measured at an unscheduled visit
+- When the baseline value is missing for some of the subjects
+- When the dataset contains more than one analysis parameter
+E: BASETYPE names each baseline definition (for example "PERIOD 1 BASELINE"), so that the rows for each definition can be selected without confusion.
+
+@topic Define-XML & Submission Data
+
+=== E single
+Q: What is the annotated CRF (aCRF)?
+* The blank CRF annotated with the SDTM variable behind each field
+- The CRF filled in for one example subject, for the reviewer to follow
+- The list of all the data queries raised on the CRF pages during the study
+- The CRF completion guidelines given to the site staff at initiation
+E: The aCRF lets reviewers trace collected data to SDTM. It is part of the data package with define.xml.
+
+=== M single
+Q: What are the cSDRG and the ADRG?
+* Reviewer's guides explaining the SDTM and the ADaM data
+- The statistical analysis plan and its programming appendix for reviewers
+- Checklists that the FDA completes when it receives the study data
+- The data transfer agreements between the sponsor and the EDC vendor
+E: The PHUSE templates are widely used. They explain design, data decisions and validation findings that cannot be fixed.
+
+=== M single
+Q: ADAE.AEDECOD is copied unchanged from AE.AEDECOD. Which define.xml origin is appropriate?
+* Predecessor
+- Derived
+- Assigned
+- Not Available
+E: Predecessor means the value is copied from another variable in a predecessor dataset. Derived means it is calculated by an algorithm.
+
+=== M+ single
+Q: What is value-level metadata in define.xml used for?
+* To describe attributes that vary by record, such as the data type of LBORRES for each LBTESTCD
+- To describe the value of each dataset to the reviewer, in order of importance
+- To list all the distinct values of every variable in the submission datasets
+- To store the validation results for each value in the dataset
+E: Value-level metadata uses where clauses (for example, LBTESTCD = "GLUC") to give record-dependent attributes and derivations.
+
+=== A- single
+Q: A conformance check (for example Pinnacle 21) reports an issue that is correct by design. What should you do?
+* Explain it in the reviewer's guide, and do not change correct data to silence it
+- Change the data until the check passes, since all issues must be fixed before submission
+- Remove the affected records from the submission and describe them in a listing
+- Leave it unexplained, since reviewers know that checks produce false positives
+E: Not every issue can or should be fixed. Unexplained issues slow the review, and data changed only to pass a check are wrong data.
+
+=== A single
+Q: Why does the TS (Trial Summary) dataset matter for an FDA submission?
+* FDA's technical rejection criteria check for it and its study start date
+- It is the only dataset that the FDA loads into its review tools, so the others are optional
+- It replaces the protocol synopsis, so the protocol itself does not need to be submitted
+- It holds the randomisation list, which the FDA uses to verify the treatment groups
+E: A missing or incomplete TS dataset can lead to a technical rejection. It also feeds the reviewers' tools with design information.
+
+@topic Conformance & Traceability
+
+=== M single
+Q: What is CDISC CORE?
+* An open-source engine that runs the CDISC conformance rules on datasets
+- The core set of SDTM variables that every domain must contain
+- A CDISC training certification for clinical programmers and statisticians
+- A commercial EDC system that collects data directly in SDTM
+E: CORE (CDISC Open Rules Engine) executes the published conformance rules, making them transparent and reusable.
+
+=== A- single
+Q: ADTTE is derived from ADAE and ADSL. How do you keep traceability for the event dates?
+* Record the source in SRCDOM, SRCVAR and SRCSEQ, and describe the derivation in define.xml
+- Traceability is only needed from ADaM back to SDTM, never between ADaM datasets
+- Copy every ADAE variable into ADTTE, so that reviewers can see the full source row
+- Keep the ADAE program in the submission, which replaces any metadata
+E: Traceability can point to another ADaM dataset. Metadata plus source variables let a reviewer find the exact record behind each event or censoring date.
+
+=== A+ single
+Q: A reviewer re-derives your primary endpoint from ADaM and gets a different number. Which gap in the data package is the most likely cause?
+* A derivation or selection rule is missing or ambiguous in define.xml and the ADRG
+- The ADaM datasets were delivered as XPT v5 files rather than as Dataset-JSON
+- The SDTM datasets were not sorted in the order of their key variables
+- The ADaM dataset labels are longer than the 40-character limit
+E: Reproducibility by a reviewer depends on metadata that states exactly which records, windows, imputations and flags produce the result.
+
+%category cdisc
+%prefix CDIO
+
+@topic SDTM Domains & Variables
+
+=== E open
+Q: Explain the structure of an SDTM Findings domain such as LB. Which variables would you expect, and why?
+A: One record per subject, test and time point. Identifiers (STUDYID, DOMAIN, USUBJID, LBSEQ), topic (LBTESTCD/LBTEST), qualifiers for results (LBORRES/LBORRESU, LBSTRESC/LBSTRESN/LBSTRESU), normal ranges (LBORNRLO/HI, LBSTNRLO/HI, LBNRIND), specimen, method, baseline or last-before-exposure flag, and timing (VISITNUM, VISIT, LBDTC, LBDY, LBTPT). A strong answer explains original vs standardised results and why --TESTCD follows controlled terminology.
+
+=== M open
+Q: Walk us through how you would map a raw adverse event dataset to SDTM AE.
+A: Read the specification and aCRF; map identifiers; keep the verbatim term (AETERM) and the MedDRA coding (AEDECOD, AEBODSYS and the hierarchy); map seriousness criteria, severity, relationship, action taken, outcome with controlled terminology; convert dates to ISO 8601 keeping partials; derive AESTDY/AEENDY and EPOCH; assign AESEQ; put non-standard variables in SUPPAE; validate with a conformance tool; independent QC; document issues in the cSDRG.
+
+=== A open
+Q: A data transfer changes and your SDTM programs break. How do you design SDTM programs that are robust to this?
+A: Metadata-driven mapping from a specification; explicit checks on raw inputs (expected variables, types, codelist values, duplicates) that stop with clear messages; no reliance on record order or --SEQ across transfers; unit tests on edge cases; reporting of new or unmapped values; version control and a change log; comparison of outputs between transfers (record counts, new and removed records); communicating issues to data management in writing.
+
+@topic ADaM Datasets & Derivations
+
+=== M open
+Q: How would you derive the baseline and change from baseline in ADLB so that it follows the SAP?
+A: Read the SAP definition (for example the last non-missing value on or before the first dose, possibly with time for same-day records); select candidate records; handle ties and unscheduled visits; set ABLFL = "Y" on the chosen record; copy BASE to all records of the subject and parameter; derive CHG and PCHG (missing when BASE is 0 or missing); handle multiple baselines with BASETYPE; document in define.xml; test edge cases such as missing baseline, only post-dose values and repeated measures.
+
+=== A open
+Q: Explain how you would build an ADTTE dataset for progression-free survival.
+A: Events from the progression and death sources, censoring rules from the SAP (last adequate assessment, new anticancer therapy, two or more missed assessments, no post-baseline assessment), STARTDT from randomisation, ADT as the event or censoring date, AVAL = ADT - STARTDT + 1 (in the unit the SAP defines), CNSR with 0 for events and coded censoring reasons, EVNTDESC/CNSDTDSC, traceability with SRCDOM/SRCVAR/SRCSEQ, population flags from ADSL, and QC by independent derivation and by checking each censoring reason.
+
+@topic Define-XML & Submission Data
+
+=== M open
+Q: What goes into a good define.xml, and how do you keep it in sync with the data?
+A: Dataset-level metadata (structure, keys, class, location), variable-level metadata (label, type, length, format, origin, codelists), value-level metadata with where clauses, codelists with the CT version, computational methods and comments, and links to the aCRF and the reviewer's guides. Keep it in sync by generating datasets and define.xml from the same specification (metacore, P21 specs), checking datasets against the specification in the pipeline and validating define.xml with a conformance tool.
+
+@topic Conformance & Traceability
+
+=== M open
+Q: Your conformance report has 300 issues a week before a data cut. How do you triage them?
+A: Group by rule and dataset; separate errors from warnings and by their impact on the review; fix the systematic causes first (one mapping bug can cause hundreds of issues); identify issues that are correct by design and draft their explanations for the reviewer's guide; assign owners; rerun and track the trend; communicate status and risks in writing to the study lead; never change correct data just to pass a check.
+
+=== A open
+Q: How do you demonstrate traceability from a number in a CSR table back to the collected data?
+A: Table → analysis program and ADaM dataset and the flags used (population, ANL01FL, criteria) → ADaM variable metadata and derivation in define.xml → source variables (SRCDOM, SRCVAR, SRCSEQ or predecessor variables) → SDTM record → aCRF annotation → CRF page. A strong answer mentions programs and specifications under version control and the ADRG explaining non-obvious derivations.
+
+@topic CDISC Foundations
+
+=== M open
+Q: Why do regulators and sponsors invest in CDISC standards? Give the benefits from a reviewer's and from a programmer's point of view.
+A: Reviewers: predictable structures and names across submissions, standard tools and checks, faster review, pooling across studies, traceability from results to collected data. Programmers: reusable code, macros and packages (for example admiral), metadata-driven programming, fewer ad hoc decisions, easier onboarding across studies and vendors, automated conformance checks. A strong answer also names the costs (mapping effort, version management) and how they are controlled.
+
+=== A open
+Q: A new study must use a newer SDTM IG version and controlled terminology version than your standard programs. How do you manage the change?
+A: Compare the versions (new, changed and deprecated domains, variables, rules and codelist terms), assess the impact on the specification templates, macros or packages and conformance checks, update metadata first (specification and define.xml templates), version the standard programs and keep the old ones for ongoing studies, test on pilot data, document decisions and agree them with stakeholders, train the team, and check regulatory acceptance of the versions (for example the FDA Data Standards Catalog).
+
+@topic ADaM Datasets & Derivations
+
+=== E open
+Q: What is ADSL, and why do almost all other ADaM datasets depend on it?
+A: The subject-level analysis dataset: one record per subject with treatment variables (TRT01P/TRT01A), population flags (SAFFL, ITTFL), key dates (TRTSDT, TRTEDT, RANDDT), demographics and baseline characteristics, and stratification factors. Other ADaM datasets merge these variables in so that each is analysis-ready and consistent; changing ADSL therefore requires re-running the datasets that depend on it.
+
+@topic Define-XML & Submission Data
+
+=== E open
+Q: What is the purpose of define.xml, and who uses it?
+A: Machine-readable metadata that describes each submitted dataset and variable: structure, keys, labels, types, lengths, origins, codelists, value-level metadata and derivation methods, with links to the aCRF and the reviewer's guides. Regulatory reviewers use it to navigate and understand the data; sponsors use it as the documentation of record and in conformance checks.
+
+=== A open
+Q: What belongs in the ADRG, and how do you decide what to explain there?
+A: Study and analysis overview, the ADaM datasets and their relationships, key derivations and imputation rules that are not obvious from define.xml, analysis populations, program information (software, macros or packages, execution order), data conformance issues that remain with their justification, and any deviations from standards. Explain what a reviewer would need to reproduce key results or would otherwise question; keep it consistent with define.xml and the SAP.
+
+@topic Conformance & Traceability
+
+=== E open
+Q: What is a conformance (validation) check for SDTM or ADaM data, and what do you do with its report?
+A: Automated checks (for example Pinnacle 21 or CDISC CORE) of datasets and define.xml against the CDISC rules and regulatory business rules: structure, required variables, controlled terminology, consistency between datasets and metadata. Review every issue, fix real problems at the source (mapping, derivation or specification), explain issues that are correct by design in the reviewer's guide, and re-run until the report is clean or fully explained.
+
+%category cdisc
+%source QuantSkill v2.3 seed
+%prefix CDI
+
+@topic Conformance & Traceability
+
+=== M single
+G: ps:errors
+Q: The conformance check reports that AESEQ is not unique within USUBJID in the AE domain. What is the most likely cause in the mapping program?
+* AESEQ was numbered within the wrong grouping, or before the source records were combined
+- AESEQ must be unique across the whole study, so the check is always expected to fail for AE
+- USUBJID values are too long for the transport file, so some of them were truncated
+- AE records with a partial start date are always given the same sequence number
+E: --SEQ must be unique for each record within a subject in a domain. Numbering per source form, per visit or before stacking sources breaks that; derive it as the last step, after sorting by the agreed keys.
+
+=== M+ single
+G: ps:errors
+Q: The conformance report says ADSL contains a variable that is not described in define.xml. What do you do?
+* Decide with the spec owner if it belongs, then add it to the spec and define.xml, or drop it
+- Remove the variable from define.xml checks, since extra variables are never a problem
+- Rename the variable to an existing define.xml variable name, so that the finding goes away for good
+- Leave the variable in the data set and explain the finding in the reviewer's guide only
+E: Data, specification and define.xml must describe the same thing. A stray working variable should be dropped; a real analysis variable needs metadata. Regenerate define.xml from the updated specification.
+
+@topic CDISC Foundations
+
+=== M single
+G: ps:ambiguity
+Q: The study's data standards plan says SDTMIG 3.2, while the company's standards library now uses SDTMIG 3.4. Which version do you map to?
+* The version agreed for this study (plan, regulatory agreements), confirmed in writing
+- SDTMIG 3.4, since the newest version of the implementation guide always applies
+- SDTMIG 3.2 for old domains and 3.4 for new domains, so that both documents are followed
+- Whichever version gives the fewest findings when the conformance check is run on the study data
+E: The version is a study-level decision that must match define.xml and what regulators accept for the submission date. If the plan is out of date, get the decision confirmed and the plan updated rather than switching silently.
+
+@topic ADaM Datasets & Derivations
+
+=== M+ single
+G: ps:ambiguity
+Q: The ADaM specification says "ANL01FL = Y for the record analysed at each visit", but two records fall in the same visit window for some subjects, and the spec gives no rule. What do you do?
+* Check the SAP's windowing rules, propose a rule (e.g. closest to target), and confirm it
+- Flag both records, since the specification says nothing about removing either of them
+- Flag the first record in each window, since the earliest value is always the one that is analysed
+- Flag neither record for these subjects, so that no wrong value is ever analysed
+E: The selection rule changes results, so it must be explicit. The SAP often defines it (closest to the target day, then the later or the worst value); if not, propose one in writing and document it in the specification.

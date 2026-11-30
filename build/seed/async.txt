@@ -1,0 +1,268 @@
+%category async
+%prefix ASY
+
+@topic Written Communication
+
+=== E single
+Q: Which request is the most actionable for a reviewer in another time zone?
+* "Please review PR #42 (ADAE flags) by Thu 12:00 UTC, focusing on TRTEMFL; tests pass."
+- "Hi! Could you have a look at my PR at some point when you get a chance? Thanks a lot!"
+- "ping me when you're online, I need to talk to you about something related to a PR"
+- "URGENT!!! Review needed ASAP on my branch, the deadline is very close, please help!!!"
+E: Self-contained requests give the context, the ask, the focus and the deadline, so the reader can act without a follow-up round trip.
+
+=== E single
+Q: Which habit best suits asynchronous messaging?
+* Write self-contained messages with context, the question and the deadline
+- Send each thought as a separate short message, so the reader can reply to each
+- Start with a quick "Hi" and wait for a reply before explaining the question
+- Keep chat open all day and expect replies within a few minutes
+E: Every round trip across time zones can cost a day, so front-load everything the reader needs.
+
+=== E single
+Q: You have a technical question that others on the team might also have. Where should you ask it?
+* In the team's public channel or as an issue, where others can find it later
+- In a private message to the most senior person, who is the most likely to know
+- In next week's team meeting, where everyone can discuss it together
+- In an email to the whole department, so that nobody misses it
+E: Public, searchable answers scale and avoid one person becoming a bottleneck.
+
+=== E single
+Q: When asking for help with an R problem asynchronously, what is the single most useful thing to include?
+* A minimal reproducible example: small data, code, the error, session info
+- A screenshot of your whole screen, so helpers see exactly what you see
+- A description of how long you have been stuck and what you need it for
+- Your entire 2,000-line script, so that nothing relevant is left out
+E: A reprex lets helpers run the problem immediately, and often you solve it yourself while making one.
+
+=== M sjt
+Q: You are blocked on a question for a colleague who is 6 hours ahead and already offline. What do you do?
+[1] Send one message with context, the question, what you tried and your deadline, then work on something else
+[0.5] Ask for a quick call tomorrow morning so you can explain everything properly, rather than writing a long message
+[0.25] Send "Hi, are you there?" now, and explain the question once they reply so they aren't overwhelmed
+[0] Pause the task until they are back online, since you can't continue without their answer anyway
+E: Good async practice is one complete message plus a productive fallback. Calls without context waste the overlap time.
+
+=== M sjt
+Q: A deliverable due Friday will probably slip because you found a data issue on Tuesday. What do you do?
+[1] Flag it now in the tracker or channel with the cause, impact, options and a revised estimate
+[0.5] Raise it at Thursday's team meeting, where it can be discussed with everyone present at once
+[0.25] Work late to try to catch up, and only mention the issue if you really cannot make the date
+[0] Wait until Friday to see how far you get, since estimates often turn out better than expected
+E: Bad news travels best early and in writing. Stakeholders in other time zones need time to adapt.
+
+=== M multi
+Q: You hand work over at the end of your day to a colleague who will continue it in their time zone. What belongs in the handoff note? Select all that apply.
+* The current status: what's done and what's verified
+* The next steps and open questions, in priority order
+* Where the code, branch and data are and how to run them
+* Known risks, gotchas or partially finished changes
+- A list of every file you opened today
+- Nothing; they can read the commit log
+E: A good handoff lets the next person continue without waiting for you to come online.
+
+=== M sjt
+Q: You open a 600-line pull request, and the reviewer is in another time zone. What is the best approach?
+[1] Write a description (purpose, changes, how to test, risky areas) and split the PR if you can
+[0.5] Ask the reviewer for a call to walk through the changes together, since the diff is large
+[0.25] Add only a clear title, since a well-written diff should speak for itself without prose
+[0] Merge it yourself after your own thorough testing, since the reviewer is offline and time is short
+E: Reviewers should understand why and where to look without you. Smaller PRs get faster and better reviews.
+
+=== M sjt
+Q: You are reviewing a teammate's PR asynchronously. Which approach is the most effective?
+[1] Comment on specific lines, mark blocking vs optional ("nit:") points and suggest fixes
+[0.5] Leave one summary comment saying it needs some work, and offer to discuss the details later on
+[0.25] Rewrite the problematic parts yourself and push them to their branch, to save them some time
+[0] Approve with "LGTM" straight away, so that you don't block them while they are offline
+E: Clear, actionable, prioritised feedback reduces the number of review rounds, and each round can cost a day across time zones.
+
+@topic Decisions & Documentation
+
+=== M sjt
+Q: An important design decision was made in a call that half the team could not attend. What do you do next?
+[1] Write a short decision record (what, why, alternatives, owner) and link it from the ticket
+[0.5] Tell the people who missed the call when they ask, so they get the full context first-hand
+[0.25] Send a private summary to your lead, who can decide whether the wider team needs to know
+[0] Do nothing, since the people who attended will remember and can pass it on as needed
+E: Decisions that are not written down get re-litigated. Written records make them durable and searchable.
+
+=== M single
+Q: What is the main benefit of a "write-first" culture for a distributed team?
+* A durable, searchable record that works across time zones and saves repeated questions
+- It removes the need for any meetings, since every topic is handled in writing instead
+- It mainly makes individual contributors slower, in exchange for better compliance records
+- It is mainly a legal requirement, so that every decision can be audited later on
+E: Writing scales: one good document answers the same question for everyone, at any hour.
+
+=== M single
+Q: Why should task status live in a shared tracker (Jira, GitHub Issues, etc.) rather than in personal notes?
+* Everyone can see who is doing what without status meetings
+- Trackers are required by Git to link commits to tasks
+- Personal notes are not allowed under most company policies
+- Trackers close tasks automatically when their deadline passes
+E: Shared visibility is what makes "async by default" work.
+
+=== M multi
+Q: Which of these make a bug report or issue actionable? Select all that apply.
+* Steps to reproduce, with the expected and the actual behaviour
+* Environment details (package versions, R version, data cut)
+* A minimal reproducible example or the exact inputs
+- Your opinion on who caused the bug
+- "It doesn't work" as the title
+E: Actionable issues can be picked up by anyone, in any time zone, without a clarification round trip.
+
+=== M single
+Q: What does it mean to assign a DRI (Directly Responsible Individual) to an async decision?
+* One named person drives the decision to a conclusion by a date
+- The most senior person in the team makes every decision
+- Decisions are made by a majority vote of everyone who took part
+- Whoever raised the topic must also implement the outcome
+E: Async discussions without an owner drift. A DRI and a deadline close the loop.
+
+=== A sjt
+Q: You join a distributed team and find the onboarding documentation badly out of date. What do you do?
+[1] Fix the docs as you learn, in small reviewable changes, flagging unsure points to the owners
+[0.5] Keep your own detailed private notes, so that you have an accurate reference until the docs are updated
+[0.25] Mention in the next team meeting that the docs are out of date, so that the owners can prioritise it
+[0] Leave it alone, since documentation belongs to the people who wrote it and you are still new
+E: Newcomers are best placed to spot gaps, and improving shared docs compounds for everyone after you.
+
+=== A sjt
+Q: A ticket's requirement is ambiguous, and the stakeholder is 10 hours away. What is the best action?
+[1] Note your interpretation in the ticket, ask the specific question and proceed in an easy-to-change way
+[0.5] Wait for the stakeholder's answer before starting, so that no work is wasted on a wrong interpretation
+[0.25] Pick the most likely interpretation and carry on, and explain it if someone asks about it later
+[0] Fully implement both interpretations in parallel, so that whichever one they meant is ready
+E: Stating assumptions in writing keeps work moving and makes corrections cheap.
+
+@topic Coordination & Time Zones
+
+=== M single
+Q: What is a healthy response-time norm for a distributed team?
+* Agreed norms (e.g. reply within one working day) plus a separate urgent path
+- Everyone replies within five minutes during working hours, without exception
+- No explicit norms, so that people can reply whenever suits them best
+- Email only, checked once a week to protect focus time for everyone
+E: Explicit norms reduce anxiety and interruptions, and an urgent channel covers real emergencies.
+
+=== M sjt
+Q: A production report job failed, and the output is due to the client in 2 hours. What do you do?
+[1] Use the agreed urgent path (call or page on-call), then document the incident and fix in the ticket
+[0.5] Send a detailed email to the owner, so they have all the facts as soon as they read their inbox
+[0.25] Post in the general channel so that whoever is online can pick it up when they notice it
+[0] Wait for tomorrow's stand-up, where the whole team can discuss what went wrong together
+E: Async by default does not mean async for everything. Real emergencies need a synchronous escalation path.
+
+=== M multi
+Q: When is a synchronous meeting better than async communication? Select all that apply.
+* Complex, highly ambiguous problems that need rapid back-and-forth
+* Sensitive interpersonal topics or conflict
+* Kick-offs and brainstorming, where fast iteration helps
+- Routine status updates
+- Announcements that need no discussion
+E: Use meetings for high-bandwidth interaction and async for information transfer.
+
+=== A sjt
+Q: A PR comment thread has reached 15 back-and-forth comments without agreement. What is the best next step?
+[1] Propose a short call to settle it, then summarise the outcome in the thread
+[0.5] Escalate to your manager immediately, so that someone with authority makes the call
+[0.25] Keep replying in the thread with more detail until the other person accepts your view
+[0] Merge the PR anyway, since the discussion is only delaying the rest of the work
+E: Long threads signal that async has stopped converging. A short sync conversation, documented afterwards, is the efficient fix.
+
+=== A sjt
+Q: Your team spans UTC−5 to UTC+5:30. How should the weekly sync be scheduled?
+[1] Use the overlap window, rotate inconvenient slots fairly, and share notes and recordings
+[0.5] Always hold it at headquarters' preferred time, since most of the leadership is there
+[0.25] Hold it at 02:00 UTC, so that nobody has an advantage and everyone shares the pain
+[0] Cancel all team meetings permanently and replace them with written updates only
+E: Fairness and good notes keep everyone included, even when they cannot attend live.
+
+=== A multi
+Q: Which practices make meetings friendly to asynchronous teammates? Select all that apply.
+* Share the agenda and pre-reads in advance
+* Record the decisions and action items, each with an owner and a due date
+* Allow written input before the meeting from people who cannot attend
+- Invite everyone "just in case"
+- Make decisions verbally without writing them down
+E: Meetings should produce artefacts that people outside the room can act on.
+
+=== A sjt
+Q: Your numbers differ from a teammate's. The results go to the client tomorrow, and your teammate is asleep. What do you do?
+[1] Send a blame-free message with the evidence, flag the risk to the lead and propose next steps
+[0.5] Wait until your teammate wakes up and discuss it with them first, before involving anyone else
+[0.25] Quietly change their code so that it matches your numbers, to save them time in the morning
+[0] Leave it, since it is their deliverable and they will have checked their own numbers already
+E: Surface the risk early, with evidence, to the right people, and keep the tone factual.
+
+=== M single
+Q: How should you communicate an estimate asynchronously?
+* As a range with your confidence and assumptions, updated when they change
+- As a single exact date, never revised, so that others can rely on it
+- Verbally in a call only, so that it is not treated as a commitment
+- Only once the work is finished, so that the estimate is always correct
+E: Ranges and assumptions let others plan, and updates prevent surprises.
+
+@topic Focus & Ownership
+
+=== M sjt
+Q: During a 2-hour deep-work block, a non-urgent message arrives. What is the best practice?
+[1] Keep focusing: your status shows focus time, you batch messages later, and urgent issues have a path
+[0.5] Reply briefly right away so the sender isn't left waiting, then try to get back into the deep-work block
+[0.25] Turn off all notifications for the rest of the day, without setting a status, to avoid any interruptions
+[0] Drop your current work and start on the request immediately, since responsiveness matters most
+E: Async norms protect focus. Clear status and an urgent path make that safe.
+
+=== A sjt
+Q: You go on vacation next week. What is the best handover?
+[1] Write a handover (status, open items, contacts), reassign tickets and name a backup in your OOO
+[0.5] Set an out-of-office message that says when you'll be back, so people know to wait for your reply
+[0.25] Tell one colleague verbally what is in progress, so they can answer any urgent questions
+[0] Nothing special, since you can catch up on everything when you are back from vacation
+E: Work should continue without you, and nobody should need to reach you on holiday.
+
+=== E single
+Q: When is a short recorded screen walkthrough (a few minutes) most useful?
+* To show UI behaviour or walk distant reviewers through a complex change
+- As a full replacement for written documentation, which nobody reads
+- For sharing passwords and credentials with new team members securely
+- For daily status updates, instead of updating the shared tracker
+E: Short recordings add context that is hard to write, but they complement searchable text rather than replacing it.
+
+@topic Decisions & Documentation
+
+=== A sjt
+Q: You are the DRI for a decision with input from five people in three time zones, and feedback is split. What do you do?
+[1] Summarise the options in writing, set a deadline, decide, record why and invite "disagree and commit"
+[0.5] Keep the discussion open until everyone agrees, since a consensus decision will be easier to implement
+[0.25] Hold a meeting at a time only two of the five can attend and decide there, to avoid further delay
+[0] Make the decision quietly on your own and move on, since you are the owner of the decision anyway
+E: Async decisions need an owner, a deadline and a written rationale. Consensus is nice but not required.
+
+=== A sjt
+Q: A stakeholder keeps sending change requests to you by direct message, bypassing the tracker, and requests get lost. What is the best response?
+[1] Log this request in the tracker yourself, link it for them and agree an intake process with your lead
+[0.5] Make the changes quickly as they come in, and keep going as before so that the stakeholder stays happy
+[0.25] Refuse to act on anything sent by direct message until they learn to use the tracker properly
+[0] Ignore the messages, since requests that do not come through the tracker do not count
+E: Redirect kindly and make the right path the easy path. The work then becomes visible to the whole team.
+
+@topic Coordination & Time Zones
+
+=== A multi
+Q: Which signals suggest that an async thread should move to a short synchronous conversation? Select all that apply.
+* Repeated misunderstandings despite clear writing
+* The tone is becoming tense or personal
+* Many participants are talking past each other without converging
+- A simple yes/no question
+- A routine status update
+E: Switch channels when async stops converging, then write up the outcome for everyone else.
+
+=== A single
+Q: Which measures best indicate a healthy asynchronous code review flow?
+* Time to first review and review cycle time
+- The number of review comments left on each pull request
+- Lines of code written per developer per day, team-wide
+- Hours each developer spends online in chat and email
+E: Flow metrics show whether work waits on people, which is the main cost of async collaboration.

@@ -1,0 +1,233 @@
+%category tools
+%prefix TLS
+%status starter
+
+@topic Posit Platform
+
+=== E single
+Q: What is Posit Workbench?
+* A server-based IDE environment (RStudio, VS Code, Jupyter) on company infrastructure
+- A publishing platform that hosts Shiny apps, Quarto reports, Plumber APIs and scheduled jobs
+- A package repository that mirrors CRAN with dated snapshots for each project
+- A Git hosting service with pull requests, code review and CI pipelines
+E: Workbench is where you develop, Connect is where you publish and Package Manager is where packages come from.
+
+=== E single
+Q: What is Posit Connect primarily used for?
+* Publishing apps, reports, APIs and scheduled jobs with access control
+- Writing and debugging R code in a browser-based IDE on the server
+- Hosting Git repositories and reviewing pull requests from the team
+- Running legacy SAS programs next to R code in one environment
+E: Connect hosts content with authentication, scheduling, email distribution and runtime settings.
+
+=== M single
+Q: What does Posit Package Manager provide for reproducibility?
+* CRAN and internal repositories with dated snapshots to pin installs
+- Automatic unit testing of every package before it can be installed by users
+- A project library manager that replaces renv and its lockfile
+- Encryption of internal package source code for compliance
+E: Snapshot URLs, combined with renv, make package installs repeatable across machines and time.
+
+=== M single
+Q: How does Connect learn which packages a deployed Shiny app needs?
+* From the deployment's manifest, which records package versions and sources
+- It scans the app at runtime and installs the latest version of each package
+- You upload your personal R library folder together with the app's code
+- It relies on whatever packages are installed system-wide on the server
+E: The manifest (like `renv.lock`) is what makes server installs match your development environment. Git-backed deployment relies on a committed manifest.json.
+
+=== M single
+Q: An app on Connect needs a database password. Where should it be set?
+* In the content's environment variables (Vars), read with `Sys.getenv()`
+- Hard-coded in app.R, which is only readable by the publisher on Connect
+- In the README, so that other maintainers know how to connect
+- In `renv.lock`, which Connect reads while deploying the app
+E: Connect stores environment variables encrypted and out of your source code.
+
+=== M single
+Q: How do you produce a Quarto report that refreshes every Monday and emails stakeholders?
+* Publish it with source to Connect, then set a schedule and email
+- Leave RStudio running with a loop that renders the report weekly
+- Email the .qmd file to stakeholders so they can render it themselves
+- Call `Sys.sleep(604800)` at the end of the report and re-render
+E: Publishing with source lets Connect re-render the report on the server on a schedule.
+
+=== A single
+Q: A Shiny app on Connect queues users at peak times. Which runtime settings address this?
+* Raise max processes and tune connections per process
+- Increase the idle timeout so sessions stay open longer
+- Reduce max processes to 1 so all users share one process
+- Convert the app into a scheduled static report
+E: Each R process is single-threaded, so capacity scales with processes and connections per process (and with async code).
+
+@topic Pharmaverse Packages
+
+=== E single
+Q: What is the pharmaverse?
+* A curated collection of open-source R packages for clinical reporting
+- A commercial add-on that lets SAS call R for clinical reporting
+- A database of CDISC standards maintained by the CDISC organisation
+- A single R package that covers every clinical programming task
+E: Pharma companies develop the packages together to cover the path from raw data to submission outputs.
+
+=== M single
+Q: What is `{admiral}` primarily used for?
+* Deriving ADaM datasets with modular, tested derivation functions
+- Mapping raw EDC data into SDTM domains using reusable algorithms
+- Producing tables, listings and figures for clinical study reports
+- Writing define.xml and reviewer guides from dataset metadata
+E: admiral (ADaM in R Asset Library) provides derivations such as `derive_vars_merged()` and `derive_param_computed()`.
+
+=== M single
+Q: What does `{xportr}` help you do?
+* Apply spec metadata to datasets and write compliant XPT files
+- Draw Kaplan–Meier plots with risk tables for survival analyses
+- Import SAS datasets and catalogues into R with their formats
+- Manage package versions across projects in a validated setup
+E: xportr checks and applies the specification before `xportr_write()` creates the transport file.
+
+=== A single
+Q: What is the role of `{metacore}`?
+* It holds dataset and variable specifications in a standard R object
+- It computes core summary statistics such as means, medians and quartiles
+- It manages the permissions of the core programming team
+- It is a faster replacement for the base R data.frame class
+E: Specification-driven programming with metacore, metatools and xportr keeps datasets aligned with their metadata.
+
+=== M single
+Q: Which packages are used to create clinical tables (TLFs) in R?
+* rtables/tern, Tplyr and gtsummary
+- admiral, metatools, metacore and xportr
+- haven, readxl and readr
+- renv, pak and remotes
+E: admiral and xportr build datasets, while rtables, tern, Tplyr and gtsummary turn them into tables.
+
+=== A single
+Q: What is `{sdtm.oak}` designed for?
+* Programming SDTM domains from raw EDC data with reusable mappings
+- Converting finished ADaM datasets back into SDTM domains for submission
+- Validating R packages for use in regulated environments
+- Generating patient narratives from adverse event data
+E: sdtm.oak addresses the raw-to-SDTM step with algorithm-based mappings.
+
+=== A single
+Q: What does `{logrx}` provide?
+* Execution logs of R scripts (session, packages, warnings) for traceability
+- Logarithmic transformations that handle zeros and negative values safely
+- A log of Git commits that is attached automatically to each output
+- Login and user management for Shiny apps that are deployed in regulated settings
+E: Logs support auditability in regulated environments.
+
+@topic CDISC Standards
+
+=== E single
+Q: What is the difference between SDTM and ADaM?
+* SDTM tabulates collected data; ADaM holds analysis-ready data derived from it
+- ADaM holds the collected data; SDTM holds the analysis-ready derived data
+- They are two names for the same CDISC standard, used in different regions of the world
+- SDTM is used only for safety data, and ADaM only for efficacy data
+E: SDTM is what was collected, in a standard shape. ADaM is what the analysis needs, with traceability back to SDTM.
+
+=== E single
+Q: What is ADSL?
+* The subject-level analysis dataset, one record per subject
+- The adverse events analysis dataset, one record per event
+- A laboratory analysis dataset, one record per test and visit
+- The define.xml file that describes all analysis datasets
+E: ADSL holds subject-level variables (treatment, populations, dates) that other ADaM datasets merge in.
+
+=== E single
+Q: What does USUBJID identify?
+* A subject uniquely across all studies in a submission
+- A subject uniquely within a single investigational site
+- A unique visit of a subject within a study
+- A unique adverse event record for a subject
+E: It is the key used to join subject data across domains and datasets.
+
+=== M single
+Q: In an ADaM Basic Data Structure (BDS) dataset, how is CHG typically derived?
+* AVAL − BASE
+- AVAL ÷ BASE × 100
+- BASE − AVAL
+- AVAL − the previous visit's AVAL
+E: PCHG is the percentage change: (AVAL − BASE) / BASE × 100.
+
+=== M single
+Q: What is define.xml?
+* Machine-readable metadata describing submitted datasets and variables
+- A CDISC-compliant dataset containing the trial's design information
+- An XML export of the SAS log produced when the datasets were created
+- The study protocol, converted to XML for electronic submission
+E: Reviewers use define.xml to understand and navigate the submission data.
+
+=== M single
+Q: What does the ADaM flag TRTEMFL = "Y" indicate?
+* A treatment-emergent adverse event
+- A treatment-related adverse event, as judged by the investigator
+- A serious adverse event that required expedited reporting
+- A subject who completed the planned treatment period
+E: Treatment-emergent is a time-based definition (e.g. starting on or after the first dose), not a causality judgement.
+
+@topic Validated Environments & QC
+
+=== M single
+Q: What does a "validated" R environment mean in a GxP context?
+* Risk-based, documented evidence that the controlled R/package versions work as intended
+- Every CRAN package is validated automatically, because CRAN runs checks on every release
+- The analysis code has been peer reviewed once by a senior programmer
+- R has been installed on a company laptop by the IT department
+E: Validation covers the environment (versions, installation, qualification), not only your script.
+
+=== A single
+Q: What is `{riskmetric}` used for?
+* Computing metrics that inform an R package risk assessment
+- Calculating relative risks and odds ratios in clinical trials
+- Scanning code for security vulnerabilities before deployment
+- Measuring the response times of deployed Shiny apps
+E: The R Validation Hub created riskmetric to support evidence-based package selection.
+
+=== M single
+Q: What is `{diffdf}` typically used for in QC?
+* Comparing two data frames and reporting their differences
+- Computing the differences between consecutive visits
+- Showing Git diffs of R scripts inside the R console
+- Merging two data frames while keeping all their columns
+E: diffdf plays a similar role to SAS PROC COMPARE: it summarises discrepancies between the production and QC datasets.
+
+@topic Pharmaverse Packages
+
+=== A single
+Q: In admiral, how would you add the first exposure datetime from EX to ADSL?
+* `derive_vars_merged()` with `filter_add`, `order = exprs(EXSTDTM)` and `mode = "first"`
+- `left_join(adsl, ex, by = "USUBJID")` followed by `distinct(USUBJID, .keep_all = TRUE)`
+- `derive_param_computed()` on EX, with `by_vars = exprs(USUBJID)` and the first dose as a parameter
+- `xportr_order()` on ADSL, which sorts the exposure records and keeps the first one
+E: admiral's merge helpers make the selection rule (filter, order, first/last) explicit and reviewable, mirroring the specification.
+
+@topic CDISC Standards
+
+=== A single
+Q: Which ADaM variables trace an analysis record back to its SDTM source record?
+* SRCDOM, SRCVAR and SRCSEQ
+- PARAMCD, PARAM and PARCAT1
+- AVISIT, AVISITN and ADY
+- TRTP, TRTA and TRTPN
+E: Traceability variables identify the source domain, variable and sequence number behind a derived value.
+
+=== A single
+Q: An AE start date is partial ("2023-05"). What is the standard ADaM approach?
+* Impute per the specification (e.g. first of the month) and set the flag ASTDTF
+- Drop the record from the analysis, since partial dates are not allowed in ADaM
+- Set the date to missing in ADaM and exclude it from all time-based derivations
+- Replace it with the date of the nearest visit, without adding any flag
+E: Imputations must be rule-based and flagged, so that reviewers can see which values were derived.
+
+@topic Posit Platform
+
+=== A single
+Q: A project pins its repository to a Package Manager snapshot date and uses renv. A colleague runs `renv::restore()` a year later. What happens?
+* The exact versions in `renv.lock` are installed from the snapshot repository
+- The latest versions of every package are installed, ignoring the lockfile
+- It fails, because CRAN removes old package versions after a year
+- Only the base and recommended packages are installed
+E: Lockfile plus snapshot repository equals reproducible installs, even long after the original work.

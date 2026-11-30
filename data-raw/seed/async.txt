@@ -1,0 +1,666 @@
+%category async
+%prefix ASY
+
+@topic Written Communication
+
+=== E single
+Q: Which request is the most actionable for a reviewer in another time zone?
+* "Please review PR #42 (ADAE flags) by Thu 12:00 UTC, focusing on TRTEMFL; tests pass."
+- "Hi! Could you have a look at my PR at some point when you get a chance? Thanks a lot!"
+- "ping me when you're online, I need to talk to you about something related to a PR"
+- "URGENT!!! Review needed ASAP on my branch, the deadline is very close, please help!!!"
+E: Self-contained requests give the context, the ask, the focus and the deadline, so the reader can act without a follow-up round trip.
+
+=== E single
+Q: Which habit best suits asynchronous messaging?
+* Write self-contained messages with context, the question and the deadline
+- Send each thought as a separate short message, so the reader can reply to each
+- Start with a quick "Hi" and wait for a reply before explaining the question
+- Keep chat open all day and expect replies within a few minutes
+E: Every round trip across time zones can cost a day, so front-load everything the reader needs.
+
+=== E single
+Q: You have a technical question that others on the team might also have. Where should you ask it?
+* In the team's public channel or as an issue, where others can find it later
+- In a private message to the most senior person, who is the most likely to know
+- In next week's team meeting, where everyone can discuss it together
+- In an email to the whole department, so that nobody misses it
+E: Public, searchable answers scale and avoid one person becoming a bottleneck.
+
+=== E single
+Q: When asking for help with an R problem asynchronously, what is the single most useful thing to include?
+* A minimal reproducible example: small data, code, the error, session info
+- A screenshot of your whole screen, so helpers see exactly what you see
+- A description of how long you have been stuck and what you need it for
+- Your entire 2,000-line script, so that nothing relevant is left out
+E: A reprex lets helpers run the problem immediately, and often you solve it yourself while making one.
+
+=== M sjt
+Q: You are blocked on a question for a colleague who is 6 hours ahead and already offline. What do you do?
+[1] Send one message with context, the question, what you tried and your deadline, then work on something else
+[0.5] Ask for a quick call tomorrow morning so you can explain everything properly, rather than writing a long message
+[0.25] Send "Hi, are you there?" now, and explain the question once they reply so they aren't overwhelmed
+[0] Pause the task until they are back online, since you can't continue without their answer anyway
+E: Good async practice is one complete message plus a productive fallback. Calls without context waste the overlap time.
+
+=== M sjt
+Q: A deliverable due Friday will probably slip because you found a data issue on Tuesday. What do you do?
+[1] Flag it now in the tracker or channel with the cause, impact, options and a revised estimate
+[0.5] Raise it at Thursday's team meeting, where it can be discussed with everyone present at once
+[0.25] Work late to try to catch up, and only mention the issue if you really cannot make the date
+[0] Wait until Friday to see how far you get, since estimates often turn out better than expected
+E: Bad news travels best early and in writing. Stakeholders in other time zones need time to adapt.
+
+=== M multi
+Q: You hand work over at the end of your day to a colleague who will continue it in their time zone. What belongs in the handoff note? Select all that apply.
+* The current status: what's done and what's verified
+* The next steps and open questions, in priority order
+* Where the code, branch and data are and how to run them
+* Known risks, gotchas or partially finished changes
+- A list of every file you opened today
+- Nothing; they can read the commit log
+E: A good handoff lets the next person continue without waiting for you to come online.
+
+=== M sjt
+Q: You open a 600-line pull request, and the reviewer is in another time zone. What is the best approach?
+[1] Write a description (purpose, changes, how to test, risky areas) and split the PR if you can
+[0.5] Ask the reviewer for a call to walk through the changes together, since the diff is large
+[0.25] Add only a clear title, since a well-written diff should speak for itself without prose
+[0] Merge it yourself after your own thorough testing, since the reviewer is offline and time is short
+E: Reviewers should understand why and where to look without you. Smaller PRs get faster and better reviews.
+
+=== M sjt
+Q: You are reviewing a teammate's PR asynchronously. Which approach is the most effective?
+[1] Comment on specific lines, mark blocking vs optional ("nit:") points and suggest fixes
+[0.5] Leave one summary comment saying it needs some work, and offer to discuss the details later on
+[0.25] Rewrite the problematic parts yourself and push them to their branch, to save them some time
+[0] Approve with "LGTM" straight away, so that you don't block them while they are offline
+E: Clear, actionable, prioritised feedback reduces the number of review rounds, and each round can cost a day across time zones.
+
+@topic Decisions & Documentation
+
+=== M sjt
+Q: An important design decision was made in a call that half the team could not attend. What do you do next?
+[1] Write a short decision record (what, why, alternatives, owner) and link it from the ticket
+[0.5] Tell the people who missed the call when they ask, so they get the full context first-hand
+[0.25] Send a private summary to your lead, who can decide whether the wider team needs to know
+[0] Do nothing, since the people who attended will remember and can pass it on as needed
+E: Decisions that are not written down get re-litigated. Written records make them durable and searchable.
+
+=== M single
+Q: What is the main benefit of a "write-first" culture for a distributed team?
+* A durable, searchable record that works across time zones and saves repeated questions
+- It removes the need for any meetings, since every topic is handled in writing instead
+- It mainly makes individual contributors slower, in exchange for better compliance records
+- It is mainly a legal requirement, so that every decision can be audited later on
+E: Writing scales: one good document answers the same question for everyone, at any hour.
+
+=== M single
+Q: Why should task status live in a shared tracker (Jira, GitHub Issues, etc.) rather than in personal notes?
+* Everyone can see who is doing what without status meetings
+- Trackers are required by Git to link commits to tasks
+- Personal notes are not allowed under most company policies
+- Trackers close tasks automatically when their deadline passes
+E: Shared visibility is what makes "async by default" work.
+
+=== M multi
+Q: Which of these make a bug report or issue actionable? Select all that apply.
+* Steps to reproduce, with the expected and the actual behaviour
+* Environment details (package versions, R version, data cut)
+* A minimal reproducible example or the exact inputs
+- Your opinion on who caused the bug
+- "It doesn't work" as the title
+E: Actionable issues can be picked up by anyone, in any time zone, without a clarification round trip.
+
+=== M single
+Q: What does it mean to assign a DRI (Directly Responsible Individual) to an async decision?
+* One named person drives the decision to a conclusion by a date
+- The most senior person in the team makes every decision
+- Decisions are made by a majority vote of everyone who took part
+- Whoever raised the topic must also implement the outcome
+E: Async discussions without an owner drift. A DRI and a deadline close the loop.
+
+=== A sjt
+Q: You join a distributed team and find the onboarding documentation badly out of date. What do you do?
+[1] Fix the docs as you learn, in small reviewable changes, flagging unsure points to the owners
+[0.5] Keep your own detailed private notes, so that you have an accurate reference until the docs are updated
+[0.25] Mention in the next team meeting that the docs are out of date, so that the owners can prioritise it
+[0] Leave it alone, since documentation belongs to the people who wrote it and you are still new
+E: Newcomers are best placed to spot gaps, and improving shared docs compounds for everyone after you.
+
+=== A sjt
+Q: A ticket's requirement is ambiguous, and the stakeholder is 10 hours away. What is the best action?
+[1] Note your interpretation in the ticket, ask the specific question and proceed in an easy-to-change way
+[0.5] Wait for the stakeholder's answer before starting, so that no work is wasted on a wrong interpretation
+[0.25] Pick the most likely interpretation and carry on, and explain it if someone asks about it later
+[0] Fully implement both interpretations in parallel, so that whichever one they meant is ready
+E: Stating assumptions in writing keeps work moving and makes corrections cheap.
+
+@topic Coordination & Time Zones
+
+=== M single
+Q: What is a healthy response-time norm for a distributed team?
+* Agreed norms (e.g. reply within one working day) plus a separate urgent path
+- Everyone replies within five minutes during working hours, without exception
+- No explicit norms, so that people can reply whenever suits them best
+- Email only, checked once a week to protect focus time for everyone
+E: Explicit norms reduce anxiety and interruptions, and an urgent channel covers real emergencies.
+
+=== M sjt
+Q: A production report job failed, and the output is due to the client in 2 hours. What do you do?
+[1] Use the agreed urgent path (call or page on-call), then document the incident and fix in the ticket
+[0.5] Send a detailed email to the owner, so they have all the facts as soon as they read their inbox
+[0.25] Post in the general channel so that whoever is online can pick it up when they notice it
+[0] Wait for tomorrow's stand-up, where the whole team can discuss what went wrong together
+E: Async by default does not mean async for everything. Real emergencies need a synchronous escalation path.
+
+=== M multi
+Q: When is a synchronous meeting better than async communication? Select all that apply.
+* Complex, highly ambiguous problems that need rapid back-and-forth
+* Sensitive interpersonal topics or conflict
+* Kick-offs and brainstorming, where fast iteration helps
+- Routine status updates
+- Announcements that need no discussion
+E: Use meetings for high-bandwidth interaction and async for information transfer.
+
+=== A sjt
+Q: A PR comment thread has reached 15 back-and-forth comments without agreement. What is the best next step?
+[1] Propose a short call to settle it, then summarise the outcome in the thread
+[0.5] Escalate to your manager immediately, so that someone with authority makes the call
+[0.25] Keep replying in the thread with more detail until the other person accepts your view
+[0] Merge the PR anyway, since the discussion is only delaying the rest of the work
+E: Long threads signal that async has stopped converging. A short sync conversation, documented afterwards, is the efficient fix.
+
+=== A sjt
+Q: Your team spans UTC−5 to UTC+5:30. How should the weekly sync be scheduled?
+[1] Use the overlap window, rotate inconvenient slots fairly, and share notes and recordings
+[0.5] Always hold it at headquarters' preferred time, since most of the leadership is there
+[0.25] Hold it at 02:00 UTC, so that nobody has an advantage and everyone shares the pain
+[0] Cancel all team meetings permanently and replace them with written updates only
+E: Fairness and good notes keep everyone included, even when they cannot attend live.
+
+=== A multi
+Q: Which practices make meetings friendly to asynchronous teammates? Select all that apply.
+* Share the agenda and pre-reads in advance
+* Record the decisions and action items, each with an owner and a due date
+* Allow written input before the meeting from people who cannot attend
+- Invite everyone "just in case"
+- Make decisions verbally without writing them down
+E: Meetings should produce artefacts that people outside the room can act on.
+
+=== A sjt
+Q: Your numbers differ from a teammate's. The results go to the client tomorrow, and your teammate is asleep. What do you do?
+[1] Send a blame-free message with the evidence, flag the risk to the lead and propose next steps
+[0.5] Wait until your teammate wakes up and discuss it with them first, before involving anyone else
+[0.25] Quietly change their code so that it matches your numbers, to save them time in the morning
+[0] Leave it, since it is their deliverable and they will have checked their own numbers already
+E: Surface the risk early, with evidence, to the right people, and keep the tone factual.
+
+=== M single
+Q: How should you communicate an estimate asynchronously?
+* As a range with your confidence and assumptions, updated when they change
+- As a single exact date, never revised, so that others can rely on it
+- Verbally in a call only, so that it is not treated as a commitment
+- Only once the work is finished, so that the estimate is always correct
+E: Ranges and assumptions let others plan, and updates prevent surprises.
+
+@topic Focus & Ownership
+
+=== M sjt
+Q: During a 2-hour deep-work block, a non-urgent message arrives. What is the best practice?
+[1] Keep focusing: your status shows focus time, you batch messages later, and urgent issues have a path
+[0.5] Reply briefly right away so the sender isn't left waiting, then try to get back into the deep-work block
+[0.25] Turn off all notifications for the rest of the day, without setting a status, to avoid any interruptions
+[0] Drop your current work and start on the request immediately, since responsiveness matters most
+E: Async norms protect focus. Clear status and an urgent path make that safe.
+
+=== A sjt
+Q: You go on vacation next week. What is the best handover?
+[1] Write a handover (status, open items, contacts), reassign tickets and name a backup in your OOO
+[0.5] Set an out-of-office message that says when you'll be back, so people know to wait for your reply
+[0.25] Tell one colleague verbally what is in progress, so they can answer any urgent questions
+[0] Nothing special, since you can catch up on everything when you are back from vacation
+E: Work should continue without you, and nobody should need to reach you on holiday.
+
+=== E single
+Q: When is a short recorded screen walkthrough (a few minutes) most useful?
+* To show UI behaviour or walk distant reviewers through a complex change
+- As a full replacement for written documentation, which nobody reads
+- For sharing passwords and credentials with new team members securely
+- For daily status updates, instead of updating the shared tracker
+E: Short recordings add context that is hard to write, but they complement searchable text rather than replacing it.
+
+@topic Decisions & Documentation
+
+=== A sjt
+Q: You are the DRI for a decision with input from five people in three time zones, and feedback is split. What do you do?
+[1] Summarise the options in writing, set a deadline, decide, record why and invite "disagree and commit"
+[0.5] Keep the discussion open until everyone agrees, since a consensus decision will be easier to implement
+[0.25] Hold a meeting at a time only two of the five can attend and decide there, to avoid further delay
+[0] Make the decision quietly on your own and move on, since you are the owner of the decision anyway
+E: Async decisions need an owner, a deadline and a written rationale. Consensus is nice but not required.
+
+=== A sjt
+Q: A stakeholder keeps sending change requests to you by direct message, bypassing the tracker, and requests get lost. What is the best response?
+[1] Log this request in the tracker yourself, link it for them and agree an intake process with your lead
+[0.5] Make the changes quickly as they come in, and keep going as before so that the stakeholder stays happy
+[0.25] Refuse to act on anything sent by direct message until they learn to use the tracker properly
+[0] Ignore the messages, since requests that do not come through the tracker do not count
+E: Redirect kindly and make the right path the easy path. The work then becomes visible to the whole team.
+
+@topic Coordination & Time Zones
+
+=== A multi
+Q: Which signals suggest that an async thread should move to a short synchronous conversation? Select all that apply.
+* Repeated misunderstandings despite clear writing
+* The tone is becoming tense or personal
+* Many participants are talking past each other without converging
+- A simple yes/no question
+- A routine status update
+E: Switch channels when async stops converging, then write up the outcome for everyone else.
+
+=== A single
+Q: Which measures best indicate a healthy asynchronous code review flow?
+* Time to first review and review cycle time
+- The number of review comments left on each pull request
+- Lines of code written per developer per day, team-wide
+- Hours each developer spends online in chat and email
+E: Flow metrics show whether work waits on people, which is the main cost of async collaboration.
+
+%source QuantSkill v2.2 seed
+
+@topic Troubleshooting & Self-Unblocking
+
+=== E- single
+Q: Your script stops with an error. What should you do first?
+* Read the full error and traceback, and note what changed since it last worked
+- Ask in the team channel straight away, since someone has probably seen it before
+- Restart R and reinstall the packages, since most errors come from the environment
+- Book a call with a senior colleague so that they can look at your screen
+E: The message usually names the failing function and often the cause. "What changed?" narrows the search before you involve anyone else.
+
+=== E order
+Q: Put these troubleshooting steps in a sensible order.
+1. Read the full error message or log
+2. Reproduce the problem reliably
+3. Cut it down to the smallest input and code that still fail
+4. Form one hypothesis and test it
+5. Fix it, verify the fix and write down what you learned
+E: Changing several things at once, or fixing before you can reproduce, makes it impossible to know what worked.
+
+=== E+ single
+Q: A program that worked last week fails today. What is the most productive first question?
+* What changed since it last worked: code, data, packages or setup?
+- Who else on the team has touched this code in the last few weeks?
+- Which parts of the code are the oldest and most likely to be fragile?
+- Would it be faster to rewrite the whole script from scratch today?
+E: Most regressions come from a change: a new data cut, a package update, a merged branch or a new server image. Compare the working and failing states.
+
+=== M- single
+Q: A long pipeline fails somewhere in the middle. Which technique narrows down the cause fastest?
+* Check the intermediate result halfway, then keep halving the search space
+- Read every line of the pipeline from the top, looking for anything suspicious
+- Add print statements after every single line and run the whole pipeline again
+- Rerun the pipeline several times to see whether the error changes on its own
+E: Bisection finds the failing step in a few checks rather than dozens. The same idea works across commits with `git bisect`.
+
+=== M single
+Q: A derivation was correct 40 commits ago and is wrong now. Which Git command finds the commit that broke it?
+* `git bisect`
+- `git blame`
+- `git stash`
+- `git reflog`
+E: `git bisect` does a binary search over the history: about six test runs for 40 commits. `git blame` then shows who changed the lines, which helps you ask the right person.
+
+=== M single
+Q: Your log shows this warning. What is the best response?
+```r
+Warning message:
+In mean.default(x) : argument is not numeric or logical: returning NA
+```
+* Treat it as a likely bug: find out why a non-numeric value reached `mean()`
+- Suppress it with `suppressWarnings()`, since the code still runs to the end
+- Ignore it, since warnings never change the results of an analysis
+- Convert the whole data frame with `as.numeric()` before calling `mean()`
+E: Warnings often signal silent data problems. In regulated work, every remaining warning should be understood and documented.
+
+=== M single
+Q: A scheduled job fails only sometimes, with no code change. What helps most to diagnose it?
+* Log the inputs, seed, versions and timing of each run, then compare
+- Rerun it until it passes, and deliver the output of the run that passed
+- Add a retry loop so that the job tries again automatically up to ten times
+- Ask for a call with the platform team to watch the next run live together
+E: Intermittent failures come from something that varies: data, randomness, time, resources or concurrency. Recording what varies turns it into a reproducible problem.
+
+=== M+ single
+Q: Your code runs in your interactive session but fails in a fresh session and in CI. What is the most likely cause?
+* It relies on hidden state, such as an object, option or loaded package
+- CI servers run an older operating system that cannot run modern R code
+- Fresh sessions have less memory, so larger objects cannot be created there
+- The code has a syntax error that the interactive console fixes silently
+E: Restart often and run scripts from a clean session (or with `reprex::reprex()`), so that hidden dependencies are found before anyone else hits them.
+
+=== A- single
+Q: An error is raised deep inside nested function calls. Which R tools show where it happened and let you inspect it?
+* `traceback()` or `rlang::last_trace()`, then `browser()` or `debugonce()`
+- `print()` on each argument, then `str()` on the result of every function
+- `sessionInfo()` and `Sys.time()`, then `gc()` to clear the memory
+- `tryCatch()` around the whole script, then `quit()` to end it cleanly
+E: The trace shows the chain of calls. The debugger stops inside the failing function so that you can inspect its arguments and variables.
+
+=== A single
+Q: How long should you struggle alone with a problem before asking for help?
+* For a time box set by the urgency, then ask, sharing what you found
+- Until you have solved it, since asking for help shows a lack of skill
+- Not at all: ask at once, since others will know the answer faster
+- Until the end of the day, then raise it at the next stand-up meeting
+E: A time box avoids both extremes. Your notes from it (what you tried and ruled out) become the core of a good help request.
+
+@topic Help Requests & Reprex
+
+=== E single
+Q: What is a reprex?
+* A minimal, self-contained example that others can run to see the problem
+- A recorded screen video that shows the error happening on your machine
+- A full copy of the project folder, zipped and shared so others can run everything
+- A summary of the problem written for managers, without any code
+E: "Reproducible example": the smallest code and data that show the problem, runnable by anyone in a clean session.
+
+=== E single
+Q: Which first message gets you help fastest?
+* One message with the goal, the exact error, a reprex and what you tried
+- "Hi, are you there?", then the question once the other person answers
+- "Quick question!" as a separate message, to get the person's attention
+- "Can we hop on a call?", so that you can explain it live on screen
+E: Put everything in the first message ("no hello"), so that helpers can answer whenever they are online, without a round trip.
+
+=== E+ single
+Q: How should you share an error message in a chat or an issue?
+* As text in a code block, copied exactly
+- As a photo of the screen taken with a phone
+- As a short paraphrase in your own words
+- As a cropped screenshot of the last line only
+E: Text can be searched, copied and run. Paraphrases and crops lose the details that identify the cause.
+
+=== M- single
+Q: Why include `sessionInfo()` (or the package versions) in a help request?
+* Many problems depend on the R, OS or package version
+- It proves that you have a valid licence for the packages you use
+- It lets the helper connect to your session and run code remotely
+- It lists the datasets in your environment, so the helper can load them
+E: A bug fixed in the latest version, or introduced by it, is a common answer. Versions save a round trip.
+
+=== M multi
+Q: Which of these belong in a good reprex? Select all that apply.
+* The `library()` calls for the packages used
+* Small inline data, for example from `dput(head(x))` or `tibble::tribble()`
+* The shortest code that still triggers the error
+- `setwd("C:/Users/me/project")` and `rm(list = ls())` at the top
+- A path to the full dataset on your network drive
+E: A reprex must run on someone else's machine, in a clean session. `reprex::reprex()` checks that, and renders the code with its output for pasting.
+
+=== M single
+Q: A colleague's reprex starts like this. What is the problem?
+```r
+adsl <- haven::read_sas("//server/study123/adam/adsl.sas7bdat")
+```
+* Others can't read the path, and the data may be confidential
+- Nothing, as long as the helper works at the same company and has access to the server
+- `read_sas()` is slow, so the reprex will take too long to run for the helper
+- Paths with forward slashes do not work on Windows, so the code will fail there
+E: Replace it with a few rows of made-up data that show the same problem. The helper should not need any access to run it.
+
+=== M single
+Q: Your problem involves patient-level clinical data. How do you build a reprex?
+* Use synthetic or public test data (such as pharmaverseadam) with the same structure
+- Share a few real subjects' records, since a small extract is not a privacy concern for anyone
+- Replace the USUBJID values with random numbers, but keep all the other variables
+- Describe the data in words instead of sharing any data or code with the helper
+E: Pseudonymised data are still personal data. Packages such as pharmaversesdtm and pharmaverseadam provide realistic CDISC test datasets.
+
+=== M single
+Q: While you cut your problem down to a reprex, the error disappears. What does that tell you?
+* The cause is in something you removed; add pieces back until the error returns
+- The error was random, so the original script will probably work if you rerun it
+- Reprexes can't reproduce real errors, so you should share the full script instead
+- The problem is in the helper's environment, so you can stop investigating it
+E: This is why making a reprex so often solves the problem before you even send it.
+
+=== M single
+Q: You ask how to take the last three characters of a file name, but your real goal is the file extension. What is this pattern called, and what avoids it?
+* The XY problem; state your goal as well as your attempted solution
+- The rubber duck problem; explain the issue out loud before asking anyone
+- The bus factor; make sure at least two people can answer the question
+- Scope creep; limit your question to exactly one technical detail
+E: Helpers may know a better route (`tools::file_ext()`), but only if they know what you are trying to achieve.
+
+=== M- single
+Q: Which title for a help request in the team channel is the most useful?
+* "ADAE: TRTEMFL missing for 12 subjects after admiral upgrade (reprex inside)"
+- "Help needed urgently with my ADaM program, please have a look when you can!"
+- "Quick question about admiral, does anyone have five minutes to spare today?"
+- "Problem with my code again, same as last week, not sure what is going on"
+E: A specific title lets the right person recognise the problem, and makes the thread findable later.
+
+=== M+ single
+Q: Why state the expected result, and not only the actual result, in a bug report?
+* Helpers cannot know what is "wrong" unless you say what you expected
+- Expected results are needed so that the helper can fill in the test template
+- It lets the helper check whether you have read the documentation of the function
+- It shows the manager that the bug is urgent and must be fixed first
+E: Often the code does exactly what it was told. Stating the gap between expected and actual sometimes reveals a misunderstanding rather than a bug.
+
+=== M+ single
+Q: How can "rubber duck debugging" help you in asynchronous work?
+* Drafting the full help request, since explaining it often reveals the answer
+- Sending the question to several channels at once, to get an answer faster
+- Describing only the symptom, so that helpers are not biased by your own theory of the cause
+- Posting the question and then stepping away until someone answers it for you
+E: Writing out the goal, the steps and the evidence forces you to check each assumption. Many questions are solved before they are sent.
+
+=== M single
+Q: How do you make a minimal reproducible example for a SAS problem?
+* A DATA step with DATALINES holding a few made-up records, plus the failing step
+- A copy of the full production library, zipped, so that the helper sees all the data
+- The complete log of the production run, so that the helper sees every message
+- A screenshot of the results window, showing the wrong numbers in the output
+E: Add the SAS version and the relevant options. Like an R reprex, it must run anywhere without access to your study folders.
+
+=== A- single
+Q: You solved your own question an hour after posting it. What should you do?
+* Post the solution in the thread and mark it as resolved
+- Delete the question, since nobody needs to see it anymore
+- Leave the thread as it is, since people will see that it went quiet
+- Send a private message to everyone who read the question
+E: Closing the loop saves helpers' time and leaves a searchable answer for the next person with the same error.
+
+=== A single
+Q: You report a bug to an open-source pharmaverse package. What makes it most likely to be fixed quickly?
+* A reprex, versions, expected vs actual behaviour, and a check for duplicates
+- A detailed account of the deadline pressure that your team is under this week
+- A request that the maintainers join a call to look at your project's code
+- A link to your company's internal ticket, which has the full background
+E: Maintainers are volunteers or colleagues from other companies. An issue they can reproduce in a minute is the one that gets fixed.
+
+@topic Error Mapping & Triage
+
+=== E single
+Q: You see this error while deriving ADAE. What is the most likely cause?
+```r
+Error in `filter()`:
+Caused by error:
+! object 'SAFFL' not found
+```
+* SAFFL is not a column at that point, e.g. ADSL was not merged in yet
+- The SAFFL values are all missing, so `filter()` cannot evaluate the condition
+- The `filter()` function is masked by another package that was loaded later
+- SAFFL is a character column, and `filter()` only works with logical columns
+E: "Object not found" inside a dplyr verb means the name is neither a column nor an object. Check `names()` of the data at that step.
+
+=== E+ single
+Q: What does this error usually mean?
+```r
+Error in adsl %>% filter(SAFFL == "Y") : could not find function "%>%"
+```
+* The pipe comes from a package (magrittr or dplyr) that is not loaded
+- The code uses a pipe, which R no longer supports in version 4.1 and later
+- The data frame is empty, so the pipe has nothing to pass on to `filter()`
+- The pipe must be written `|>` on Windows and `%>%` on Linux only
+E: Load the package, or use the native pipe `|>`, which needs no package.
+
+=== M single
+Q: What does this error tell you?
+```r
+Error in df$USUBJID : object of type 'closure' is not subsettable
+```
+* `df` was never created, so R found the function `stats::df()` instead
+- USUBJID is a character column, and `$` only works with numeric columns in R
+- The data frame is too large, so R refuses to subset it with `$`
+- `$` cannot be used inside functions; use `[[` instead everywhere
+E: A "closure" is a function. The error usually means that the data object is missing and its name matches a function (`df`, `data`, `t`).
+
+=== M single
+Q: Why does this code fail?
+```r
+library(dplyr)
+library(MASS)
+adsl |> select(USUBJID, AGE)
+#> Error in select(adsl, USUBJID, AGE) : unused arguments (USUBJID, AGE)
+```
+* MASS was loaded after dplyr, so `MASS::select()` masks `dplyr::select()`
+- The columns do not exist in ADSL, so `select()` reports them as unused
+- The native pipe `|>` cannot be combined with dplyr verbs such as `select()`
+- `select()` needs the column names as strings: `select("USUBJID", "AGE")`
+E: The last package loaded wins. Call `dplyr::select()` explicitly, or use the conflicted package to turn silent conflicts into errors.
+
+=== M single
+Q: An app works locally, but the Connect deployment log shows `there is no package called 'admiral'`. What is the most likely cause?
+* The deployment's manifest or lockfile does not include the package
+- admiral cannot run on servers, only in the desktop version of the RStudio IDE
+- The package name must be written in capital letters on the server
+- Connect only installs packages that are part of base R by default
+E: Connect installs what the manifest lists. Update the lockfile (for example `renv::snapshot()`), regenerate the manifest and redeploy.
+
+=== M+ single
+Q: What makes an entry in a team's "error map" (known-errors page) useful?
+* The exact message, likely causes, how to confirm each one and the fix
+- A screenshot of the error, with the name of the person who first saw it
+- A general description such as "admiral problems", grouped by month
+- The full log of the run in which the error first appeared, unedited
+E: Searchable exact text plus a cause-to-check mapping lets anyone self-serve at any hour, without asking for a call.
+
+=== A- sjt
+Q: The same Connect deployment error has come to you by direct message five times this month. What is the best response?
+[1] Add it to the error map, answer publicly with the link, and fix the cause
+[0.5] Keep answering each direct message quickly, since people appreciate personal help
+[0.25] Pin a message in the channel saying "please search before asking"
+[0] Stop answering direct messages, so that people learn to solve it themselves
+E: Repeated questions are a signal: document once, make the answer findable, and remove the cause if possible.
+
+=== A single
+Q: A SAS program and its R port give different subject counts after a merge. The SAS log shows "MERGE statement has more than one data set with repeats of BY values". What is the best next step?
+* Check key uniqueness in both inputs; SAS paired the duplicates row by row
+- Trust the SAS count, since SAS is the validated reference implementation
+- Trust the R count, since R joins are always more correct than SAS merges
+- Add `distinct()` to the R code until the counts match the SAS output
+E: The log note maps directly to the cause. Neither version is right until the specification says how duplicate keys should be handled.
+
+=== A single
+Q: A Shiny app on Connect fails with "cannot open the connection", but works locally. What is the most likely cause?
+* It reads a file by a local path that isn't in the deployed bundle
+- Connect blocks all file reading, so apps must load data from a database
+- The file is too large to open, so Connect stops the app to save memory
+- The app's R version is older on Connect, which cannot read CSV files
+E: Use project-relative paths, include the file in the deployment or read it from a shared location that the server can reach.
+
+=== A+ single
+Q: The error is raised at line 200 of a package function you did not write. What is the most effective way to map it to your own code?
+* Find your last call in the traceback and check what you passed to it
+- Read the package's source code from line 1 until you understand line 200
+- Reinstall the package, since errors inside packages usually mean a broken install
+- Report a bug to the maintainers, since the error is raised in their code
+E: Most errors inside packages are caused by unexpected inputs: a wrong type, a missing column or an NA. Start at the boundary between your code and theirs.
+
+@topic Async-First Escalation
+
+=== E+ single
+Q: What should come first in an asynchronous message that needs a decision?
+* The ask and the deadline, then the context
+- A detailed history of the problem, in time order
+- An apology for the length of the message that follows
+- A list of everyone who has been involved so far
+E: "Bottom line up front": readers in other time zones can act on the first two lines and read the details if they need them.
+
+=== M sjt
+Q: A colleague messages you: "it's broken, can we jump on a call?" You are busy but could help. What is the best response?
+[1] Ask for the error text, what they ran and what changed, and offer a call if still stuck
+[0.5] Accept the call right away, since that is the fastest way for them and builds goodwill
+[0.25] Ignore the message until they send more details on their own initiative
+[0] Reply publicly that the message is useless and that they should do better
+E: A kind, specific request for information teaches the pattern and often solves the problem without a call.
+
+=== M sjt
+Q: You are stuck on a Connect deployment error, and the platform owner is 8 hours ahead. What do you do?
+[1] Post one message with the log excerpt, what you tried and your deadline, then switch task
+[0.5] Wait until the owner's morning, then ask them for a quick call so you can look at it together
+[0.25] Send "hi, are you around?" now, and explain the problem once they reply tomorrow
+[0] Keep redeploying with random changes until something happens to work
+E: One complete message uses the time-zone gap: the owner can answer before you are back online.
+
+=== M+ multi
+Q: Which elements make a "blocked" status update actionable without a meeting? Select all that apply.
+* What is blocked and why, in one sentence
+* A link to the evidence (issue, reprex or log)
+* Who needs to decide or act, and by when
+* What you will work on in the meantime
+- A request for a call, with the details to follow
+- An apology for the delay to the whole team
+E: A good update lets the person who can unblock you act straight away, and shows the team that work continues.
+
+=== A- single
+Q: When is asking for a call the right first step, rather than an async message?
+* A production incident with a deadline in hours, through the agreed urgent path
+- Any question that would take more than two paragraphs to write down clearly and completely
+- Whenever the other person is more senior, since their time is more valuable
+- Whenever you have been stuck for more than five minutes on a problem
+E: Async by default does not mean async for everything. Real emergencies and tense or ambiguous discussions justify a call, which is then written up.
+
+=== A- single
+Q: After async messages stalled, you agree a 15-minute call about a failing QC comparison. What makes the call short and useful?
+* Share the diff, what you ruled out and the decision needed, before the call
+- Keep the details for the call itself, so that nobody is biased by reading them first
+- Invite the whole team, so that everybody hears the discussion at the same time
+- Record the call instead of writing any notes, so nothing needs to be summarised
+E: Preparation turns the call into a decision, and a short written summary afterwards keeps everyone else informed.
+
+=== A+ sjt
+Q: A stakeholder asks for a call about every question you send them in writing. What is the best approach?
+[1] Ask what your messages lack, adapt them, and agree when calls are worthwhile
+[0.5] Accept every call request, since the stakeholder's preference always comes first
+[0.25] Stop sending written questions and only raise topics in scheduled meetings
+[0] Escalate to your manager that the stakeholder refuses to work asynchronously
+E: Calls for everything often mean the messages are hard to act on (too long, no clear ask). Fix that first, then agree norms together.
+
+%category async
+%source QuantSkill v2.3 seed
+%prefix ASY
+
+@topic Decisions & Documentation
+
+=== M sjt
+G: ps:ambiguity
+Q: The study's output plan (version 3, from last year) says outputs are delivered as RTF. An email from the study lead last week says "send PDFs this time". What do you do?
+[1] Confirm in the ticket that the email replaces the plan here, and ask for the plan to be updated
+[0.5] Deliver PDFs, since the email is newer, and mention the plan in a footnote of your delivery note
+[0.25] Deliver both RTF and PDF files, so that whichever rule applies in the end, the delivery is covered
+[0] Deliver RTF, since the output plan is the controlled document and emails do not count
+E: The newer instruction probably wins, but a one-line written confirmation (and an updated plan) protects the delivery and the next person. Doubling the outputs doubles the QC without settling anything.
+
+=== M- sjt
+G: ps:ambiguity
+Q: A new task says only "Same as last time for the DMC outputs, please". You did not do the last delivery. What is the best first step?
+[1] Find the previous delivery (ticket, folder, run log), then confirm key assumptions in writing
+[0.5] Ask the requester for a short call to walk through exactly what they meant by "last time"
+[0.25] Rerun last time's programs on the new data cut straight away, without checking anything
+[0] Wait for the requester to send a complete specification before starting any work
+E: "Last time" is usually findable. Looking first and then asking a specific written question ("the 12 outputs from the March cut, same populations?") is faster for both sides than a call.

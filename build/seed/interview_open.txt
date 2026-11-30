@@ -1,0 +1,74 @@
+%category async
+%prefix ASYO
+
+@topic Written Communication
+
+=== E open
+Q: Walk us through how you ask a colleague in another time zone for help when you're blocked.
+A: A strong answer describes a single, self-contained message: context, the specific question, what was already tried (ideally a reprex), options being considered and the deadline. It also covers a fallback plan so work continues meanwhile, and choosing a public channel when others could benefit.
+
+=== M open
+Q: What makes a pull request easy to review asynchronously? Give an example from your own work.
+A: Small, focused scope; a description with purpose, summary of changes, how to test and the expected outputs or screenshots; links to tickets and specs; highlighting risky areas; self-review before requesting review; responding to comments promptly and resolving threads with a summary.
+
+=== A open
+Q: Describe a time when async communication broke down in your team. What happened, and what did you change?
+A: Look for an honest diagnosis (missing context, unclear owner, decisions not recorded, endless threads), a concrete remedy (decision log, DRI, response norms, switching to a short sync call and documenting the outcome) and evidence that the change stuck.
+
+@topic Coordination & Time Zones
+
+=== E open
+Q: What do you include in an end-of-day handoff note to a colleague who continues your work?
+A: Status (done and verified), next steps in priority order, open questions, where the code, branch and data are and how to run them, known risks or partial changes, and how or when to reach you or a backup.
+
+=== M open
+Q: How do you decide whether something needs a meeting or can be handled asynchronously?
+A: Async for information transfer, status, reviews and well-scoped decisions. Sync for high ambiguity, rapid iteration, conflict or sensitive topics, and kick-offs. Either way, outcomes are documented (decision, owner, date) so absentees can act.
+
+=== A open
+Q: You lead a team across UTC−5 and UTC+5:30. How would you set up team norms so work flows without constant meetings?
+A: Explicit response-time norms and an urgent escalation path; a shared tracker as the single source of truth; written decision records with DRIs; PR and review SLAs; rotating or overlap-window syncs with agendas, notes and recordings; documented handoffs; protected focus time; periodic retros to adjust.
+
+@topic Decisions & Documentation
+
+=== M open
+Q: How do you make sure decisions made in calls are not lost?
+A: A written decision record (what, why, alternatives, owner, date) in a shared, searchable place, linked from the relevant ticket or PR and announced in the team channel, with follow-up actions assigned.
+
+=== A open
+Q: How would you improve a team's documentation that nobody reads or maintains?
+A: Identify the audiences and tasks (onboarding, how-to, reference, decisions); keep docs close to the code (README, vignettes, ADRs); make updates part of the definition of done and of PR review; assign owners; prune stale content; measure usage or questions asked; make docs discoverable from the tools people already use.
+
+%category tools
+%prefix TLSO
+%status starter
+
+@topic Posit Platform
+
+=== E open
+Q: Describe how you would deploy a Shiny app or Quarto report to Posit Connect and share it with a restricted group.
+A: Pin the environment (renv), deploy with rsconnect (push-button or `deployApp()`/manifest for Git-backed deployment), set environment variables for secrets, configure access (specific users or groups), set runtime or schedule settings, and verify logs after deployment.
+
+=== M open
+Q: How do you make sure a project produces the same results on your machine, on Workbench and on Connect?
+A: renv lockfile with Package Manager snapshot repositories, same R version, project-relative paths (here), secrets via environment variables, CI or render checks, manifest-based deployment, recording sessionInfo or logs (e.g. logrx).
+
+@topic Pharmaverse Packages
+
+=== M open
+Q: Explain how you would derive an ADaM dataset with pharmaverse packages, from specification to XPT.
+A: Read the specification into metacore; derive variables with admiral (merges, dates, flags, parameters) plus metatools for checks; apply metadata with xportr (type, length, label, order, format); write XPT v5; QC by independent programming compared with diffdf; log execution.
+
+=== A open
+Q: A colleague wants to use a new open-source package in a validated environment. What process would you follow?
+A: Risk assessment (riskmetric and the R Validation Hub approach: maintenance, testing, documentation, adoption), intended-use justification, version pinning, installation qualification in the controlled environment, additional tests where risk is higher, documentation and approval, and re-assessment on upgrade.
+
+@topic CDISC Standards
+
+=== E open
+Q: Explain the flow from collected data to analysis results in CDISC terms.
+A: Raw or EDC data is mapped to SDTM (standard tabulation), ADaM datasets (ADSL, BDS, OCCDS) are derived from SDTM with traceability, TLFs are produced from ADaM, and define.xml plus reviewer guides document the metadata.
+
+=== M open
+Q: How do you verify that a TRTEMFL derivation is correct?
+A: Check the specification (start on or after first dose, worsening rules, window after last dose), handle partial or missing dates with imputation flags, compare against an independent QC derivation, and review edge cases (pre-dose events, missing dates, events on the dosing day).

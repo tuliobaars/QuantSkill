@@ -1,0 +1,361 @@
+%category tools
+%prefix TLS
+%status starter
+
+@topic Posit Platform
+
+=== E single
+Q: What is Posit Workbench?
+* A server-based IDE environment (RStudio, VS Code, Jupyter) on company infrastructure
+- A publishing platform that hosts Shiny apps, Quarto reports, Plumber APIs and scheduled jobs
+- A package repository that mirrors CRAN with dated snapshots for each project
+- A Git hosting service with pull requests, code review and CI pipelines
+E: Workbench is where you develop, Connect is where you publish and Package Manager is where packages come from.
+
+=== E single
+Q: What is Posit Connect primarily used for?
+* Publishing apps, reports, APIs and scheduled jobs with access control
+- Writing and debugging R code in a browser-based IDE on the server
+- Hosting Git repositories and reviewing pull requests from the team
+- Running legacy SAS programs next to R code in one environment
+E: Connect hosts content with authentication, scheduling, email distribution and runtime settings.
+
+=== M single
+Q: What does Posit Package Manager provide for reproducibility?
+* CRAN and internal repositories with dated snapshots to pin installs
+- Automatic unit testing of every package before it can be installed by users
+- A project library manager that replaces renv and its lockfile
+- Encryption of internal package source code for compliance
+E: Snapshot URLs, combined with renv, make package installs repeatable across machines and time.
+
+=== M single
+Q: How does Connect learn which packages a deployed Shiny app needs?
+* From the deployment's manifest, which records package versions and sources
+- It scans the app at runtime and installs the latest version of each package
+- You upload your personal R library folder together with the app's code
+- It relies on whatever packages are installed system-wide on the server
+E: The manifest (like `renv.lock`) is what makes server installs match your development environment. Git-backed deployment relies on a committed manifest.json.
+
+=== M single
+Q: An app on Connect needs a database password. Where should it be set?
+* In the content's environment variables (Vars), read with `Sys.getenv()`
+- Hard-coded in app.R, which is only readable by the publisher on Connect
+- In the README, so that other maintainers know how to connect
+- In `renv.lock`, which Connect reads while deploying the app
+E: Connect stores environment variables encrypted and out of your source code.
+
+=== M single
+Q: How do you produce a Quarto report that refreshes every Monday and emails stakeholders?
+* Publish it with source to Connect, then set a schedule and email
+- Leave RStudio running with a loop that renders the report weekly
+- Email the .qmd file to stakeholders so they can render it themselves
+- Call `Sys.sleep(604800)` at the end of the report and re-render
+E: Publishing with source lets Connect re-render the report on the server on a schedule.
+
+=== A single
+Q: A Shiny app on Connect queues users at peak times. Which runtime settings address this?
+* Raise max processes and tune connections per process
+- Increase the idle timeout so sessions stay open longer
+- Reduce max processes to 1 so all users share one process
+- Convert the app into a scheduled static report
+E: Each R process is single-threaded, so capacity scales with processes and connections per process (and with async code).
+
+@topic Pharmaverse Packages
+
+=== E single
+Q: What is the pharmaverse?
+* A curated collection of open-source R packages for clinical reporting
+- A commercial add-on that lets SAS call R for clinical reporting
+- A database of CDISC standards maintained by the CDISC organisation
+- A single R package that covers every clinical programming task
+E: Pharma companies develop the packages together to cover the path from raw data to submission outputs.
+
+=== M single
+Q: What is `{admiral}` primarily used for?
+* Deriving ADaM datasets with modular, tested derivation functions
+- Mapping raw EDC data into SDTM domains using reusable algorithms
+- Producing tables, listings and figures for clinical study reports
+- Writing define.xml and reviewer guides from dataset metadata
+E: admiral (ADaM in R Asset Library) provides derivations such as `derive_vars_merged()` and `derive_param_computed()`.
+
+=== M single
+Q: What does `{xportr}` help you do?
+* Apply spec metadata to datasets and write compliant XPT files
+- Draw Kaplan–Meier plots with risk tables for survival analyses
+- Import SAS datasets and catalogues into R with their formats
+- Manage package versions across projects in a validated setup
+E: xportr checks and applies the specification before `xportr_write()` creates the transport file.
+
+=== A single
+Q: What is the role of `{metacore}`?
+* It holds dataset and variable specifications in a standard R object
+- It computes core summary statistics such as means, medians and quartiles
+- It manages the permissions of the core programming team
+- It is a faster replacement for the base R data.frame class
+E: Specification-driven programming with metacore, metatools and xportr keeps datasets aligned with their metadata.
+
+=== M single
+Q: Which packages are used to create clinical tables (TLFs) in R?
+* rtables/tern, Tplyr and gtsummary
+- admiral, metatools, metacore and xportr
+- haven, readxl and readr
+- renv, pak and remotes
+E: admiral and xportr build datasets, while rtables, tern, Tplyr and gtsummary turn them into tables.
+
+=== A single
+Q: What is `{sdtm.oak}` designed for?
+* Programming SDTM domains from raw EDC data with reusable mappings
+- Converting finished ADaM datasets back into SDTM domains for submission
+- Validating R packages for use in regulated environments
+- Generating patient narratives from adverse event data
+E: sdtm.oak addresses the raw-to-SDTM step with algorithm-based mappings.
+
+=== A single
+Q: What does `{logrx}` provide?
+* Execution logs of R scripts (session, packages, warnings) for traceability
+- Logarithmic transformations that handle zeros and negative values safely
+- A log of Git commits that is attached automatically to each output
+- Login and user management for Shiny apps that are deployed in regulated settings
+E: Logs support auditability in regulated environments.
+
+@topic CDISC Standards
+
+=== E single
+Q: What is the difference between SDTM and ADaM?
+* SDTM tabulates collected data; ADaM holds analysis-ready data derived from it
+- ADaM holds the collected data; SDTM holds the analysis-ready derived data
+- They are two names for the same CDISC standard, used in different regions of the world
+- SDTM is used only for safety data, and ADaM only for efficacy data
+E: SDTM is what was collected, in a standard shape. ADaM is what the analysis needs, with traceability back to SDTM.
+
+=== E single
+Q: What is ADSL?
+* The subject-level analysis dataset, one record per subject
+- The adverse events analysis dataset, one record per event
+- A laboratory analysis dataset, one record per test and visit
+- The define.xml file that describes all analysis datasets
+E: ADSL holds subject-level variables (treatment, populations, dates) that other ADaM datasets merge in.
+
+=== E single
+Q: What does USUBJID identify?
+* A subject uniquely across all studies in a submission
+- A subject uniquely within a single investigational site
+- A unique visit of a subject within a study
+- A unique adverse event record for a subject
+E: It is the key used to join subject data across domains and datasets.
+
+=== M single
+Q: In an ADaM Basic Data Structure (BDS) dataset, how is CHG typically derived?
+* AVAL − BASE
+- AVAL ÷ BASE × 100
+- BASE − AVAL
+- AVAL − the previous visit's AVAL
+E: PCHG is the percentage change: (AVAL − BASE) / BASE × 100.
+
+=== M single
+Q: What is define.xml?
+* Machine-readable metadata describing submitted datasets and variables
+- A CDISC-compliant dataset containing the trial's design information
+- An XML export of the SAS log produced when the datasets were created
+- The study protocol, converted to XML for electronic submission
+E: Reviewers use define.xml to understand and navigate the submission data.
+
+=== M single
+Q: What does the ADaM flag TRTEMFL = "Y" indicate?
+* A treatment-emergent adverse event
+- A treatment-related adverse event, as judged by the investigator
+- A serious adverse event that required expedited reporting
+- A subject who completed the planned treatment period
+E: Treatment-emergent is a time-based definition (e.g. starting on or after the first dose), not a causality judgement.
+
+@topic Validated Environments & QC
+
+=== M single
+Q: What does a "validated" R environment mean in a GxP context?
+* Risk-based, documented evidence that the controlled R/package versions work as intended
+- Every CRAN package is validated automatically, because CRAN runs checks on every release
+- The analysis code has been peer reviewed once by a senior programmer
+- R has been installed on a company laptop by the IT department
+E: Validation covers the environment (versions, installation, qualification), not only your script.
+
+=== A single
+Q: What is `{riskmetric}` used for?
+* Computing metrics that inform an R package risk assessment
+- Calculating relative risks and odds ratios in clinical trials
+- Scanning code for security vulnerabilities before deployment
+- Measuring the response times of deployed Shiny apps
+E: The R Validation Hub created riskmetric to support evidence-based package selection.
+
+=== M single
+Q: What is `{diffdf}` typically used for in QC?
+* Comparing two data frames and reporting their differences
+- Computing the differences between consecutive visits
+- Showing Git diffs of R scripts inside the R console
+- Merging two data frames while keeping all their columns
+E: diffdf plays a similar role to SAS PROC COMPARE: it summarises discrepancies between the production and QC datasets.
+
+@topic Pharmaverse Packages
+
+=== A single
+Q: In admiral, how would you add the first exposure datetime from EX to ADSL?
+* `derive_vars_merged()` with `filter_add`, `order = exprs(EXSTDTM)` and `mode = "first"`
+- `left_join(adsl, ex, by = "USUBJID")` followed by `distinct(USUBJID, .keep_all = TRUE)`
+- `derive_param_computed()` on EX, with `by_vars = exprs(USUBJID)` and the first dose as a parameter
+- `xportr_order()` on ADSL, which sorts the exposure records and keeps the first one
+E: admiral's merge helpers make the selection rule (filter, order, first/last) explicit and reviewable, mirroring the specification.
+
+@topic CDISC Standards
+
+=== A single
+Q: Which ADaM variables trace an analysis record back to its SDTM source record?
+* SRCDOM, SRCVAR and SRCSEQ
+- PARAMCD, PARAM and PARCAT1
+- AVISIT, AVISITN and ADY
+- TRTP, TRTA and TRTPN
+E: Traceability variables identify the source domain, variable and sequence number behind a derived value.
+
+=== A single
+Q: An AE start date is partial ("2023-05"). What is the standard ADaM approach?
+* Impute per the specification (e.g. first of the month) and set the flag ASTDTF
+- Drop the record from the analysis, since partial dates are not allowed in ADaM
+- Set the date to missing in ADaM and exclude it from all time-based derivations
+- Replace it with the date of the nearest visit, without adding any flag
+E: Imputations must be rule-based and flagged, so that reviewers can see which values were derived.
+
+@topic Posit Platform
+
+=== A single
+Q: A project pins its repository to a Package Manager snapshot date and uses renv. A colleague runs `renv::restore()` a year later. What happens?
+* The exact versions in `renv.lock` are installed from the snapshot repository
+- The latest versions of every package are installed, ignoring the lockfile
+- It fails, because CRAN removes old package versions after a year
+- Only the base and recommended packages are installed
+E: Lockfile plus snapshot repository equals reproducible installs, even long after the original work.
+
+%category tools
+%source QuantSkill v2.3 seed
+%prefix TLS
+
+@topic Quarto & Reporting
+
+=== E single
+Q: Which command renders a Quarto document to the output formats listed in its YAML header?
+* `quarto render report.qmd`
+- `quarto preview report.qmd`, which also writes every format to disk
+- `quarto publish report.qmd`, which renders it only on the server
+- `quarto create report.qmd`
+E: `quarto render` writes the outputs. `preview` serves a live-reloading copy while you edit, and `publish` renders and uploads to a target such as Connect.
+
+=== M single
+Q: What does `execute: freeze: auto` in a Quarto project's `_quarto.yml` do?
+* Reruns a document's code only when its source has changed; otherwise reuses stored results
+- Freezes the package versions used by the project, like an `renv.lock` file does for R packages
+- Stops any code from running during a render, so only the Markdown text is rebuilt
+- Locks the rendered HTML so that nobody can edit it after it has been published
+E: Frozen results live in `_freeze/` and are committed with the project, so a site can be rebuilt (for example in CI) without rerunning every computation.
+
+=== M+ single
+G: ps:errors
+Q: Rendering a Quarto report to PDF in a new Workbench session stops with this message. What is the right fix?
+```text
+ERROR: No TeX installation was detected.
+Please run 'quarto install tinytex' to install TinyTex.
+```
+* Install a TeX distribution (e.g. `quarto install tinytex`, or ask the admin)
+- Reinstall the rmarkdown package, which contains the PDF engine that Quarto uses
+- Change the file extension from `.qmd` to `.Rmd`, which renders PDFs without TeX
+- Add `keep-tex: true` to the YAML header so that Quarto writes the TeX file itself
+E: PDF output through LaTeX needs a TeX engine on the machine that renders. On a shared server, ask for a managed installation, or choose an output format that does not need TeX (HTML, or Typst in recent Quarto versions).
+
+=== M single
+Q: A parameterised Quarto report declares `params: study: "ABC-101"`. How do you render it for study ABC-202 without editing the file?
+* `quarto render report.qmd -P study:ABC-202`
+- `quarto render report.qmd --study ABC-202`, since every parameter becomes a command-line flag
+- Set `Sys.setenv(study = "ABC-202")` before rendering, since parameters are read from the environment
+- Copy the file to `report-ABC-202.qmd`, since Quarto takes the parameter from the file name
+E: `-P name:value` sets a parameter at render time (`quarto::quarto_render(execute_params = list(...))` from R), so one document serves every study.
+
+@topic Containers & Environments
+
+=== E+ single
+Q: What does a Docker image fix that an `renv.lock` file alone does not?
+* The operating system, system libraries and the R version, as well as the R packages
+- Nothing: an `renv.lock` file already records the operating system and system libraries
+- Only the R packages, since Docker cannot include an R installation in the image
+- The data sets, since images always include a copy of the study data for reproducibility
+E: renv pins R package versions; it records the R version but does not install R, and it knows nothing about system libraries such as libxml2 or a TeX installation. An image captures the whole stack.
+
+=== M single
+Q: Why build on `rocker/r-ver:4.3.2` rather than `rocker/r-ver:latest`?
+* `latest` moves, so a rebuild next year could give a different R and operating system
+- `latest` images are not allowed on Posit Connect, which requires a numbered tag for every image
+- Numbered images are smaller, since they do not include any system libraries
+- `latest` images are rebuilt nightly and lose any packages you installed in them
+E: A pinned tag (better still, a digest) makes the base of the image reproducible. Together with a lockfile and a Package Manager snapshot, the whole environment can be rebuilt.
+
+=== M+ single
+G: ps:errors
+Q: `renv::restore()` on a Linux server stops while installing `xml2` from source with this output. What is the most likely fix?
+```text
+configure: error: libxml-2.0 was not found. Try installing:
+ * deb: libxml2-dev (Debian, Ubuntu, etc)
+```
+* Install the missing system library (e.g. `libxml2-dev`), or use a binary package repository
+- Downgrade `xml2` in `renv.lock` to a version that does not need any system libraries
+- Delete `xml2` from the lockfile, since renv installs it again automatically when it is loaded
+- Run `renv::restore()` again with `rebuild = TRUE`, which downloads the missing library itself
+E: Source packages with compiled code need system headers. The message names the package to install. Linux binaries from Package Manager (a repository URL that names the distribution) avoid compiling altogether.
+
+=== A- single
+Q: How does Posit Package Manager serve precompiled (binary) R packages to a Linux server?
+* The repository URL names the distribution (e.g. `.../__linux__/jammy/2024-05-01`)
+- Binaries are served automatically to any machine that sets `options(pkgType = "binary")`
+- Package Manager compiles each package on the user's server during `install.packages()`
+- Linux binaries need a paid add-on that replaces `install.packages()` with its own function
+E: CRAN itself ships binaries only for Windows and macOS. A distribution-specific Package Manager URL, optionally with a snapshot date, gives fast and reproducible Linux installs.
+
+@topic Posit Platform
+
+=== M+ single
+G: ps:ambiguity
+Q: The team wiki says to publish apps with `rsconnect::deployApp()` from your laptop. Last month the Connect administrator announced that production content must now be deployed from Git. What do you do?
+* Follow the newer announcement, and update the wiki (or flag it to its owner)
+- Follow the wiki, since it is the team's documented procedure until someone changes it
+- Deploy both ways, so that the app is available whichever rule is enforced later
+- Ask the whole team in a meeting which of the two rules they would rather use
+E: When two instructions conflict, check which is newer and who owns the decision, then fix the stale source so that the next person is not misled.
+
+@topic Pharmaverse Packages
+
+=== M single
+Q: What is `{teal}` used for?
+* Building modular Shiny apps to explore clinical trial data, such as CDISC data sets
+- Converting SAS programs into R code that uses the pharmaverse packages
+- Writing SAS transport files with the variable lengths and labels taken from a specification
+- Scheduling batch jobs that rerun the study outputs on a shared server
+E: teal provides data filtering, reproducible code display and ready-made analysis modules (many from `{teal.modules.clinical}`) on top of Shiny.
+
+=== M single
+Q: How is a table built with `{rtables}`?
+* A layout is declared (`basic_table()`, `split_cols_by()`, `analyze()`), then `build_table()` applies it
+- The data are summarised with dplyr first, and `rtables()` prints the summary data frame with borders
+- The table is drawn in a spreadsheet template, and rtables fills the cells from the data set
+- Each cell is written by hand with `rcell()`, and the rows are then bound together with `rbind()`
+E: Separating the layout from the data makes tables reusable across studies and data cuts, and the result keeps the structure needed for paginated RTF or PDF output.
+
+=== A- single
+Q: What does `{Tplyr}` emphasise when it builds summary tables?
+* Layers of summaries with metadata that trace each number back to the records behind it
+- Direct export of the table to define.xml, together with the analysis results metadata
+- Automatic selection of the statistical test for each row, based on the type of variable
+- A point-and-click interface that writes the table program for the user
+E: Tplyr's metadata lets a reviewer ask "which subjects make up this count?", which supports QC and traceability.
+
+=== M single
+G: ps:errors
+Q: `admiral::derive_vars_merged()` stops with an error saying that the additional data set contains duplicate records with respect to `STUDYID` and `USUBJID`. What does it mean?
+* Several records per subject qualify for the merge, so admiral cannot pick one without a rule
+- The main data set has duplicate subjects, which must be removed from ADSL before any merge
+- The two data sets have different lengths for USUBJID, so admiral treats the values as duplicates
+- STUDYID is missing from the additional data set, so every record looks like a duplicate
+E: Add a `filter_add` or an `order` with `mode = "first"` or `"last"` that matches the specification, so that exactly one record per subject is selected. admiral fails loudly rather than guessing.

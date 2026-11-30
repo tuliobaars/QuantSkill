@@ -1,0 +1,144 @@
+%category async
+%prefix ASYO
+
+@topic Written Communication
+
+=== E open
+Q: Walk us through how you ask a colleague in another time zone for help when you're blocked.
+A: A strong answer describes a single, self-contained message: context, the specific question, what was already tried (ideally a reprex), options being considered and the deadline. It also covers a fallback plan so work continues meanwhile, and choosing a public channel when others could benefit.
+
+=== M open
+Q: What makes a pull request easy to review asynchronously? Give an example from your own work.
+A: Small, focused scope; a description with purpose, summary of changes, how to test and the expected outputs or screenshots; links to tickets and specs; highlighting risky areas; self-review before requesting review; responding to comments promptly and resolving threads with a summary.
+
+=== A open
+Q: Describe a time when async communication broke down in your team. What happened, and what did you change?
+A: Look for an honest diagnosis (missing context, unclear owner, decisions not recorded, endless threads), a concrete remedy (decision log, DRI, response norms, switching to a short sync call and documenting the outcome) and evidence that the change stuck.
+
+@topic Coordination & Time Zones
+
+=== E open
+Q: What do you include in an end-of-day handoff note to a colleague who continues your work?
+A: Status (done and verified), next steps in priority order, open questions, where the code, branch and data are and how to run them, known risks or partial changes, and how or when to reach you or a backup.
+
+=== M open
+Q: How do you decide whether something needs a meeting or can be handled asynchronously?
+A: Async for information transfer, status, reviews and well-scoped decisions. Sync for high ambiguity, rapid iteration, conflict or sensitive topics, and kick-offs. Either way, outcomes are documented (decision, owner, date) so absentees can act.
+
+=== A open
+Q: You lead a team across UTC−5 and UTC+5:30. How would you set up team norms so work flows without constant meetings?
+A: Explicit response-time norms and an urgent escalation path; a shared tracker as the single source of truth; written decision records with DRIs; PR and review SLAs; rotating or overlap-window syncs with agendas, notes and recordings; documented handoffs; protected focus time; periodic retros to adjust.
+
+@topic Decisions & Documentation
+
+=== M open
+Q: How do you make sure decisions made in calls are not lost?
+A: A written decision record (what, why, alternatives, owner, date) in a shared, searchable place, linked from the relevant ticket or PR and announced in the team channel, with follow-up actions assigned.
+
+=== A open
+Q: How would you improve a team's documentation that nobody reads or maintains?
+A: Identify the audiences and tasks (onboarding, how-to, reference, decisions); keep docs close to the code (README, vignettes, ADRs); make updates part of the definition of done and of PR review; assign owners; prune stale content; measure usage or questions asked; make docs discoverable from the tools people already use.
+
+%category tools
+%prefix TLSO
+%status starter
+
+@topic Posit Platform
+
+=== E open
+Q: Describe how you would deploy a Shiny app or Quarto report to Posit Connect and share it with a restricted group.
+A: Pin the environment (renv), deploy with rsconnect (push-button or `deployApp()`/manifest for Git-backed deployment), set environment variables for secrets, configure access (specific users or groups), set runtime or schedule settings, and verify logs after deployment.
+
+=== M open
+Q: How do you make sure a project produces the same results on your machine, on Workbench and on Connect?
+A: renv lockfile with Package Manager snapshot repositories, same R version, project-relative paths (here), secrets via environment variables, CI or render checks, manifest-based deployment, recording sessionInfo or logs (e.g. logrx).
+
+@topic Pharmaverse Packages
+
+=== M open
+Q: Explain how you would derive an ADaM dataset with pharmaverse packages, from specification to XPT.
+A: Read the specification into metacore; derive variables with admiral (merges, dates, flags, parameters) plus metatools for checks; apply metadata with xportr (type, length, label, order, format); write XPT v5; QC by independent programming compared with diffdf; log execution.
+
+=== A open
+Q: A colleague wants to use a new open-source package in a validated environment. What process would you follow?
+A: Risk assessment (riskmetric and the R Validation Hub approach: maintenance, testing, documentation, adoption), intended-use justification, version pinning, installation qualification in the controlled environment, additional tests where risk is higher, documentation and approval, and re-assessment on upgrade.
+
+@topic CDISC Standards
+
+=== E open
+Q: Explain the flow from collected data to analysis results in CDISC terms.
+A: Raw or EDC data is mapped to SDTM (standard tabulation), ADaM datasets (ADSL, BDS, OCCDS) are derived from SDTM with traceability, TLFs are produced from ADaM, and define.xml plus reviewer guides document the metadata.
+
+=== M open
+Q: How do you verify that a TRTEMFL derivation is correct?
+A: Check the specification (start on or after first dose, worsening rules, window after last dose), handle partial or missing dates with imputation flags, compare against an independent QC derivation, and review edge cases (pre-dose events, missing dates, events on the dosing day).
+
+%category async
+%prefix ASYO
+%source QuantSkill v2.2 seed
+
+@topic Troubleshooting & Self-Unblocking
+
+=== E open
+Q: A script that worked yesterday fails today. Walk us through what you do before you ask anyone for help.
+A: Read the full error and traceback; check what changed (code, data cut, package versions, environment, server image) and compare with the last working state (Git history, lockfile); reproduce in a clean session; cut the problem down (bisect the pipeline or the commits); form and test one hypothesis at a time; search the exact message in the team's error map, documentation and issue trackers; time-box the effort, then write a help request that includes what was found and ruled out.
+
+=== M open
+Q: Tell us about an error whose real cause was far from where the message pointed. How did you map it back?
+A: A strong answer names a concrete case (for example a join duplicating records upstream that surfaced as a failed check later, a masked function, a locale or time zone difference, a package update), describes using the traceback, intermediate outputs, bisection or a reprex to move from symptom to cause, and ends with a lasting fix: a test, an input check with a clear message, or an entry in the team's error map.
+
+=== A open
+Q: How do you decide when to stop troubleshooting alone and ask for help, and what do you send?
+A: A time box set by urgency and by the cost of being stuck versus the cost of interrupting others; earlier escalation when a deadline or a production system is at risk. The request: goal, exact error as text, reprex or steps with synthetic data, expected vs actual, environment and versions, what was tried and ruled out, the specific question and the deadline, posted in a public, searchable channel. Afterwards, close the loop with the solution.
+
+@topic Help Requests & Reprex
+
+=== E open
+Q: Here is a message a colleague sent: "my ADSL program doesn't work, can we do a quick call?" What would you reply, and what would a better first message have looked like?
+A: A kind reply asking for the exact error text, what they ran, what changed and the deadline, with a link to the help-request template and an offer to call if that does not unblock them. A better first message: a specific title, the goal, the error copied as text, a minimal reprex or the steps to reproduce, expected vs actual results, versions, what was tried, and the specific question.
+
+=== M open
+Q: How do you build a reproducible example when the problem involves confidential patient-level data?
+A: Never share real patient data, even pseudonymised; recreate the structure with a few synthetic rows (tribble, dput of a made-up subset, DATALINES in SAS) or use public test data (pharmaversesdtm, pharmaverseadam); keep only the columns and rows that trigger the issue; remove paths, credentials and study identifiers; check it runs in a clean session (reprex::reprex()); include versions.
+
+=== A open
+Q: How would you teach a new team to write good help requests and reprexes without making people feel criticised?
+A: Model it yourself; provide a short template and examples of good requests; respond to weak requests kindly with specific questions rather than judgement; celebrate good examples publicly; pair on making a first reprex; explain the benefit to the asker (faster answers, often self-solved); make the norm explicit in team agreements; review after a few weeks.
+
+@topic Error Mapping & Triage
+
+=== M open
+Q: How would you set up and maintain a team "error map" or known-issues knowledge base?
+A: One searchable place (wiki or repo) with entries keyed by the exact error text, the context in which it appears, likely causes with how to confirm each, the fix or workaround, links to issues and the date or versions affected; an owner and a lightweight review; adding an entry becomes part of closing a support thread; link it from the help channel and onboarding; prune outdated entries; use recurring entries to prioritise root-cause fixes.
+
+=== A open
+Q: A validation run produces 30 warnings and 3 errors across several programs. How do you triage and communicate the work asynchronously?
+A: Group the messages by type and first occurrence; fix the first error in each program before anything downstream; map each warning to a cause and decide whether it is a bug, an expected and documented condition, or noise to remove; prioritise by impact on outputs and deadlines; track the items in the ticket or tracker with owners; post a concise written status (what is blocked, decisions needed, ETA) rather than calling a meeting; update the error map with new patterns.
+
+@topic Async-First Escalation
+
+=== M open
+Q: Describe how you handle a discussion that is not converging in writing, without defaulting to calls for everything.
+A: Recognise the signals (repeated misunderstandings, growing tension, many participants talking past each other); first try to restructure in writing (summarise positions, list the options and the decision needed, name a decision owner and deadline); if still stuck, propose a short call with an agenda and pre-reads; afterwards post a written summary of the decision and actions in the original thread so that absent people can follow.
+
+=== A open
+Q: Your team complains that "everything turns into a meeting". What would you change?
+A: Diagnose why (unclear asks, missing context, no decision owner, slow replies, low trust); agree explicit norms (response times, urgent path, when a call is justified); provide templates for help requests, status updates and decision records; make the tracker the source of truth; use public channels and an error map; model the behaviour as a lead; protect focus time; review the change after a few weeks with data such as meeting hours and time to first response.
+
+@topic Decisions & Documentation
+
+=== E open
+Q: Where do you write down a decision so that a colleague in another time zone can find it next month?
+A: In a shared, searchable place linked to the work: the ticket or pull request, a decision log or ADR in the repository, or the team wiki, not only in chat or a meeting. A good record has the decision, the reason, the alternatives considered, the owner and the date, and it is announced briefly in the team channel with a link.
+
+@topic Error Mapping & Triage
+
+=== E open
+Q: You get an error message you have never seen before. What do you do in the first ten minutes?
+A: Read the whole message and traceback or log from the first error; identify which function, step or file raised it; check what changed recently; copy the exact text and search the team's error map, the package documentation and issue trackers; check the inputs at the failing step (names, types, missing values); try the smallest example that reproduces it; note what you learn so that it can become a help request or an error-map entry.
+
+@topic Async-First Escalation
+
+=== E open
+Q: How do you ask for help without asking for a call?
+A: One self-contained written message in a public, searchable channel: the goal, the exact error or problem, a reprex or steps to reproduce, what was tried and ruled out, the specific question and the deadline. Then continue with other work. Suggest a call only if the written exchange stops converging or the matter is urgent or sensitive, and write up the outcome afterwards.

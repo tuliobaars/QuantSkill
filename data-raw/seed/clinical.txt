@@ -1,0 +1,805 @@
+%category clinical
+%source QuantSkill v2.2 seed
+%prefix CTR
+
+@topic Trial Design
+
+=== E- single
+Q: Why do many trials include a placebo control group?
+* To separate the drug's effect from the natural course of the disease, placebo effects and observer bias
+- To reduce the number of subjects needed, since subjects on placebo need fewer visits
+- To make sure that every subject receives some active treatment at some point in the trial
+- To give the investigators a group with a known and fixed outcome for comparison
+E: Without a concurrent control, improvement over time cannot be attributed to the treatment.
+
+=== E single
+Q: What defines a crossover trial?
+* Each subject receives the treatments in sequence, acting as their own control
+- Subjects who do not respond may switch to the other arm at any time during the trial
+- Two trials are run at the same time, and their results are crossed over and pooled
+- Each site receives a different treatment, and sites swap treatments halfway
+E: Within-subject comparisons reduce variability, so fewer subjects are needed. The design needs a stable condition and a washout.
+
+=== E+ single
+Q: What is the main methodological risk of a crossover design?
+* Carryover: the first treatment's effect persists into the next period
+- Contamination: subjects in one arm share their study drug with the other arm
+- Clustering: subjects at the same site respond more alike than other subjects
+- Allocation bias: the sites choose the sequence for each subject
+E: An adequate washout period (several half-lives of the drug) and a check of period and sequence effects address carryover.
+
+=== M- single
+Q: What does a 2 x 2 factorial design allow you to do?
+* Evaluate two interventions in one trial, each against its absence
+- Compare two doses of one drug in two populations
+- Randomise subjects twice, once at screening and again at the end of treatment
+- Test one intervention with a two-sided and a one-sided test at the same time
+E: Factorial designs are efficient when the effects are roughly additive. A strong interaction complicates the interpretation.
+
+=== M single
+Q: In a cluster-randomised trial, why does the sample size need to be larger than in an individually randomised trial?
+* Outcomes within a cluster are correlated, so each subject adds less independent information
+- Clusters always have more dropouts, so more subjects must be enrolled to replace them
+- Cluster trials must be analysed with non-parametric tests, which have lower power
+- Regulators require a larger safety database for any trial that randomises clusters
+E: The design effect, 1 + (m − 1) × ICC for clusters of size m, inflates the sample size. It must be used in the design and in the analysis.
+
+=== M single
+Q: A single targeted drug is tested in several tumour types that share the same mutation, under one master protocol. What is this design called?
+* A basket trial
+- An umbrella trial
+- A crossover trial
+- A cluster trial
+E: A basket trial tests one drug across diseases that share a marker. An umbrella trial tests several drugs within one disease, and a platform trial adds and drops arms over time.
+
+=== M+ single
+Q: All subjects receive the drug open-label, and responders are then randomised to continue it or switch to placebo. What is this design?
+* A randomised withdrawal design
+- A parallel-group superiority design
+- A crossover design with a washout
+- A single-arm design with historical controls
+E: Randomised withdrawal enriches for responders and measures loss of effect after withdrawal. The results apply to responders, not to all patients.
+
+=== M single
+Q: What must be true of an adaptive design, for example one with a sample size re-estimation at an interim analysis?
+* The adaptation rules are pre-specified, so that the type I error stays controlled
+- The adaptations are chosen after the interim data are seen, to maximise power
+- The interim results are shared with the investigators, so that they can adapt enrolment
+- The design is used only in Phase I, since regulators do not accept it later on
+E: Unplanned changes driven by unblinded data can inflate the false positive rate and make the results hard to interpret.
+
+=== A- single
+Q: In a non-inferiority trial of response rates, the margin is −10 percentage points. The 95% CI for the difference (new − control) is −4 to +3. What can you conclude?
+* Non-inferiority is shown, but superiority is not
+- Superiority is shown, since the upper limit is above zero
+- Neither is shown, since the interval includes zero
+- Non-inferiority is not shown, since the lower limit is below zero
+E: Non-inferiority needs the lower limit above the margin (−4 > −10). Superiority needs the whole interval above zero.
+
+=== A single
+Q: How is a non-inferiority margin usually justified?
+* From the historical effect of the active control over placebo, keeping a fraction of it, plus clinical judgement
+- By choosing the largest difference that still gives enough power with the planned sample size
+- From the observed difference between the two arms at a blinded interim analysis
+- As 10% of the control response rate, which is the standard regulatory convention
+E: The margin must be no larger than the control's proven effect (M1) and often keeps a clinically chosen fraction of it (M2). A margin chosen for feasibility is not defensible.
+
+@topic Randomisation & Blinding
+
+=== E single
+Q: What is the main purpose of randomisation?
+* To balance known and unknown prognostic factors between the groups
+- To ensure that each group has the same number of subjects at each site at all times
+- To let investigators assign the sickest patients to the most promising treatment
+- To stop subjects from guessing their treatment
+E: Randomisation protects against selection bias and confounding, and it is the basis for the statistical inference. Blinding is a separate safeguard.
+
+=== E+ single
+Q: What does allocation concealment protect against?
+* Selection bias, because nobody can know the next assignment before a subject is enrolled
+- Assessment bias, because outcome assessors cannot know the treatment after enrolment
+- Attrition bias, because subjects cannot know their treatment and leave the study
+- Reporting bias, because the sponsor cannot see results before database lock
+E: Concealment applies up to the moment of assignment. Blinding applies after it. An interactive response system (IRT) provides concealment.
+
+=== M single
+Q: An open-label trial uses permuted blocks of a fixed size of 4, and the sites know the block size. What is the risk?
+* Staff can predict the last assignments in a block and influence who is enrolled next
+- The treatment groups will end up unbalanced in size by the end of the trial
+- The randomisation list cannot be stratified by site or any other factor
+- The blocks make the statistical analysis invalid unless they are included as a factor
+E: Use randomly varying block sizes and do not disclose them. The risk is greatest when the treatment is visible.
+
+=== M single
+Q: Why do trials stratify randomisation by a few key prognostic factors?
+* To keep the arms balanced on factors that strongly affect the outcome
+- To make sure that every site enrols the same number of subjects into each of the strata
+- To make subgroup analyses for those factors confirmatory without multiplicity control
+- To avoid adjusting for those factors in the analysis
+E: Stratify on a small number of strong factors, and include them in the analysis model. Too many strata create sparse cells, where minimisation can help.
+
+=== M single
+Q: The test drug is a tablet and the comparator is an injection. How can the trial stay double-blind?
+* A double-dummy design: one active treatment plus a placebo of the other
+- Give each subject both active treatments and compare the outcomes within each subject
+- Keep the investigators blinded, but tell the subjects which treatment they receive
+- Make both treatments into injections without checking the effect of the new formulation
+E: With double-dummy, every subject takes a tablet and an injection, so nobody can tell the arms apart.
+
+=== M+ single
+Q: An investigator needs to know a subject's treatment because of a medical emergency. What should happen?
+* The investigator unblinds that one subject through the agreed system and documents it
+- The sponsor's study team unblinds the whole study, so that the subject can be treated safely
+- The investigator treats the event without unblinding, since unblinding is never allowed
+- The data monitoring committee decides whether the subject's treatment can be revealed
+E: Emergency unblinding is limited to the one subject and to what patient care needs. It is recorded and reported, and the rest of the study stays blinded.
+
+=== A- single
+Q: Who should normally see unblinded comparative results at an interim analysis of a blinded Phase III trial?
+* An independent data monitoring committee and its independent statistician
+- The sponsor's study team, so that it can start planning the next trial in good time
+- The principal investigators, so that they can inform the subjects at their own sites
+- Nobody, since interim analyses must be done blinded to treatment
+E: Keeping interim results away from the people running the trial protects its integrity. The committee recommends whether to continue, modify or stop.
+
+=== A single
+Q: Programmers must write analysis programs before unblinding. What is the standard practice?
+* Develop and test the programs with dummy treatment codes, then run them with the real codes after lock
+- Use the real treatment codes, but only let the programmers see them, not the statisticians
+- Wait until database lock and unblinding before starting any programming at all
+- Use the real codes from the interim analysis, since the codes will not change later
+E: Dummy randomisation lets the programs be fully tested without breaking the blind. The real randomisation is merged in after lock under a controlled process.
+
+@topic Endpoints & Estimands
+
+=== E single
+Q: What makes an endpoint the primary endpoint of a trial?
+* It answers the primary objective and drives the sample size
+- It is the endpoint that is measured most often during the trial
+- It is the endpoint with the smallest p-value in the final analysis
+- It is the endpoint that regulators list in their guidance for every indication
+E: The primary endpoint is pre-specified in the protocol. Choosing the "primary" endpoint after seeing the data is outcome switching.
+
+=== M- single
+Q: What is a surrogate endpoint?
+* A biomarker used in place of a clinical outcome that it should predict
+- A secondary endpoint used when the primary fails
+- An endpoint measured by a surrogate (such as a caregiver) instead of by the patient
+- An endpoint that is imputed for subjects with missing primary endpoint data
+E: Examples are blood pressure, HbA1c and tumour response. A surrogate needs evidence that treatment effects on it predict effects on the clinical outcome.
+
+=== M single
+Q: What is a common pitfall of composite endpoints, such as "death, myocardial infarction or hospitalisation"?
+* The result may be driven by its most frequent, least important part
+- Composite endpoints cannot be analysed with any of the time-to-event methods
+- Each component must be tested at its own separate alpha level of 0.05
+- Regulators do not accept composite endpoints in confirmatory trials
+E: Report each component as well as the composite, so that readers can see what drives the effect.
+
+=== M multi
+Q: Which attributes define an estimand according to ICH E9(R1)? Select all that apply.
+* The population and the treatment conditions being compared
+* The variable (endpoint) for each subject
+* How intercurrent events are handled
+* The population-level summary, such as a difference in means
+- The statistical software used for the analysis
+- The number of sites that take part in the trial
+E: An estimand states precisely what is being estimated, before choosing how to estimate it.
+
+=== M+ single
+Q: In a diabetes trial, some subjects take rescue medication. HbA1c values after rescue are used as observed, whatever happened. Which intercurrent event strategy is this?
+* Treatment policy
+- Hypothetical
+- Composite
+- While on treatment
+E: Treatment policy uses the outcome regardless of the intercurrent event. It needs follow-up data after the event, which affects how the trial is run.
+
+=== A- single
+Q: The estimand targets the HbA1c that would have been seen if rescue medication had not been available. Which strategy is this?
+* Hypothetical
+- Treatment policy
+- Principal stratum
+- Composite
+E: A hypothetical strategy needs assumptions, usually through imputation or models, about the unobserved outcomes.
+
+=== A single
+Q: Subjects who stop treatment because of an adverse event are counted as non-responders in the endpoint. Which strategy is this?
+* Composite
+- Hypothetical
+- Treatment policy
+- While on treatment
+E: A composite strategy makes the intercurrent event part of the variable itself, so it is no longer missing data.
+
+@topic Statistics & Analysis Sets
+
+=== E single
+Q: What does the intention-to-treat (ITT) principle mean?
+* Subjects are analysed in the group they were randomised to, whatever treatment they actually received
+- Only subjects who completed treatment as planned are included in the analysis
+- Subjects are analysed according to the treatment that they actually received
+- Subjects are analysed according to the treatment the investigator intended to give
+E: ITT keeps the benefit of randomisation. The full analysis set applies it in practice with a few justified exclusions.
+
+=== E+ single
+Q: Why is the per-protocol set especially important in a non-inferiority trial?
+* Deviations tend to make arms look alike, which favours non-inferiority
+- It is the only analysis set that regulators accept for any non-inferiority trial
+- It always has more subjects than the full analysis set in non-inferiority trials
+- It removes the need to justify the margin
+E: In superiority trials, ITT is conservative. In non-inferiority trials, it may not be, so both sets should support the conclusion.
+
+=== M multi
+Q: Which changes increase the required sample size of a trial, with everything else kept the same? Select all that apply.
+* A smaller treatment effect to detect
+* A larger variability of the endpoint
+* A higher target power
+* A lower significance level (alpha)
+- A larger treatment effect to detect
+E: An expected dropout rate also increases the number you must enrol.
+
+=== M single
+Q: A trial tests three secondary endpoints in a fixed order, each at alpha = 0.05, and stops at the first non-significant one. Why does this control the type I error?
+* Each test is only done if every previous one was significant
+- Each endpoint gets a third of the alpha, as in a Bonferroni correction of the tests
+- Secondary endpoints never need a correction for multiplicity in a confirmatory trial
+- Stopping at the first non-significant endpoint halves the overall error rate
+E: Fixed-sequence (hierarchical) testing spends the full alpha in order. The order must be pre-specified and should reflect clinical importance.
+
+=== M single
+Q: What does a p-value of 0.03 mean?
+* With no true effect, results at least this extreme would occur 3% of the time
+- There is a 3% probability that the null hypothesis of no difference is true
+- There is a 97% probability that the treatment works in the target population
+- The effect is clinically important, since the p-value is below 0.05
+E: A p-value says nothing about the size or clinical importance of an effect. Report it with an estimate and a confidence interval.
+
+=== M single
+Q: A trial reports a hazard ratio of 0.75 (95% CI 0.62 to 0.91) for death. What is the correct interpretation?
+* At any time, the treatment arm's risk of death is about 25% lower
+- 25% fewer subjects died in the treatment arm by the end of the trial's follow-up
+- Subjects in the treatment arm lived 25% longer on average than those in the control arm
+- The treatment prevented death in 75% of the subjects who took it
+E: The hazard ratio compares instantaneous event rates, assuming they are proportional over time. It is not a ratio of proportions or of survival times.
+
+=== M+ single
+Q: A group sequential design uses O'Brien–Fleming boundaries. What is their characteristic?
+* Very strict boundaries at early looks, close to the nominal level at the final analysis
+- The same boundary at every look, so that each analysis is equally likely to stop the trial
+- Loose boundaries at early looks, so that effective drugs are approved sooner
+- Boundaries that apply only to futility and never to efficacy
+E: Early stopping needs overwhelming evidence, and little alpha is spent before the final analysis.
+
+=== A- single
+Q: Under which missing-data assumption does a mixed model for repeated measures (MMRM) give valid inference without imputation?
+* Missing at random (MAR): missingness may depend on observed data but not on the unobserved values
+- Missing completely at random (MCAR) only, which rules out any dependence on observed data
+- Missing not at random (MNAR): missingness depends on the unobserved values themselves
+- Any mechanism, since likelihood methods are not affected by missing data
+E: MAR cannot be verified from the data, so it is paired with sensitivity analyses under MNAR assumptions.
+
+=== A single
+Q: What does a tipping point analysis show?
+* How much worse missing outcomes must be to change the conclusion
+- The visit at which most of the subjects discontinue the study treatment
+- The dose at which the benefit of the treatment is outweighed by its risks
+- The sample size at which the trial would have become significant
+E: If the tipping point is clinically implausible, the conclusion is robust to the missing-data assumptions.
+
+=== A single
+Q: A forest plot of 20 subgroups shows one with an effect in the opposite direction. What is the best interpretation?
+* With 20 subgroups, an extreme result is expected by chance alone
+- The treatment is harmful in that subgroup, so the label should exclude those patients
+- The overall result is invalid, since it is not consistent across all of the subgroups
+- The subgroup must have been randomised incorrectly at the sites that enrolled it
+E: Subgroup findings are usually exploratory. Credible ones are pre-specified, few, biologically plausible and supported by an interaction test and other data.
+
+@topic Trial Conduct & Safety
+
+=== E single
+Q: When must informed consent be obtained?
+* Before any study-specific procedure, including screening
+- Before randomisation, but only after the screening tests are done
+- Within 24 hours after the first dose of the study drug
+- Only when the subject experiences a serious adverse event
+E: Consent is a process, not just a signature. It is repeated when new information may affect the willingness to continue.
+
+=== M- single
+Q: What is the role of an independent data monitoring committee (IDMC)?
+* To review accumulating safety and efficacy data and recommend whether the trial continues, changes or stops
+- To monitor the sites and verify the CRF data against the source documents at each visit
+- To write the statistical analysis plan and approve the database lock for the sponsor
+- To handle all regulatory submissions for the trial on the sponsor's behalf
+E: The committee is independent of the sponsor's study team and works under a charter that sets out its stopping guidelines.
+
+=== M single
+Q: Why should the statistical analysis plan be finalised before database lock and unblinding?
+* So that analysis choices cannot be influenced by the results
+- Because regulators need the final plan before the first subject is enrolled
+- Because the database cannot be locked until the analysis programs exist
+- So that it can be published with the protocol
+E: Post-hoc choices (populations, covariates, imputations) can bias results. Later changes need a documented rationale and must be made before unblinding.
+
+=== M single
+Q: What is an important protocol deviation?
+* One that may significantly affect key data or subject safety or rights
+- Any deviation that the site did not report to the sponsor within 24 hours of it
+- A deviation that happens at more than one of the sites taking part in the trial
+- A deviation that the sponsor approved in advance as a protocol waiver for a subject
+E: Important deviations are summarised in the CSR and may lead to exclusion from the per-protocol set, according to pre-specified rules.
+
+=== M+ single
+Q: What characterises risk-based monitoring?
+* Monitoring effort is focused on the data and processes that are critical to subject safety and reliable results
+- Every data point is checked against the source documents at every site visit
+- Sites with few subjects are not monitored, since their risk to the results is low
+- Monitoring starts only after a serious breach has been detected at one of the sites
+E: It combines centralised statistical checks with targeted on-site activities, as encouraged by ICH E6.
+
+=== A- single
+Q: For an applicable clinical trial under US law, what does good practice on ClinicalTrials.gov look like?
+* Register before enrolment starts; post results within 12 months of primary completion
+- Register the trial after database lock, and post results only if the drug is approved
+- Register only Phase III trials, and post results within 5 years of the end of the trial
+- Post the full clinical study report on the website within 30 days of database lock
+E: US law requires registration within 21 days of enrolling the first participant, and ICMJE journals require it before enrolment. Results reporting has its own deadlines, with limited delays allowed for unapproved products.
+
+@topic Clinical Reporting
+
+=== E single
+Q: What are TLFs in clinical reporting?
+* Tables, listings and figures summarising the trial data
+- Trial-level files that the sponsor archives in the trial master file at the end
+- Templates for the letters sent to the sites after each monitoring visit
+- Time-lapse forms used at the sites to record the timing of each dose
+E: TLFs are produced from ADaM datasets according to the SAP and the table shells.
+
+=== M single
+Q: What are TLF shells (mock tables)?
+* Layouts of each planned output with dummy values, agreed with the statisticians before the data exist
+- Programs that produce every output automatically from the SDTM datasets
+- Final outputs with the real data, but with the names of the treatments hidden
+- Templates for the CSR text that describe each of the planned outputs
+E: Shells let programmers start early and let statisticians confirm the content, order, denominators and footnotes.
+
+=== M single
+Q: What is the purpose of a dry run before database lock?
+* To test programs and outputs on current data and find issues early
+- To produce the final outputs early, so that the CSR can be written before the lock
+- To check whether the primary endpoint will be significant before the database lock
+- To train new programmers on the study with real, unblinded data
+E: Dry runs (on blinded or dummy-randomised data) reveal unexpected data patterns, missing derivations and performance issues while there is still time to fix them.
+
+=== M+ single
+Q: A safety table shows percentages per treatment arm. What should the denominator (the "big N" in the column header) normally be?
+* The number of subjects in that arm of the table's analysis population
+- The number of subjects with at least one adverse event in that arm
+- The total number of adverse events that were reported in that arm
+- The number of subjects randomised to the arm, whatever population the table uses
+E: Denominators must match the population stated in the title. Inconsistent denominators are a common QC finding.
+
+%category clinical
+%prefix CTRO
+
+@topic Trial Design
+
+=== M open
+Q: How would you choose between a parallel-group and a crossover design for a new trial?
+A: Crossover needs a chronic, stable condition, a treatment with reversible effect, short-acting drugs allowing washout, and outcomes measurable in each period; it gives within-subject comparisons with fewer subjects. Risks: carryover, period effects, dropouts losing both periods. Parallel designs suit curative treatments, long follow-up, progressive disease and outcomes such as mortality. A strong answer mentions washout based on half-life and the analysis model for crossovers.
+
+=== A open
+Q: A team proposes a non-inferiority trial. What questions would you ask before agreeing?
+A: Is there a reliable historical effect of the active control versus placebo (assay sensitivity, constancy assumption)? How is the margin justified (M1, M2, clinical judgement)? Is the control used at its proven dose and in a similar population? How will protocol deviations and missing data be handled (per-protocol and ITT sets both supportive)? Is there a secondary benefit (safety, convenience) that justifies accepting some loss of efficacy? What is the estimand?
+
+@topic Randomisation & Blinding
+
+=== M open
+Q: Describe how you keep a study blinded while programming the analyses before database lock.
+A: Program on dummy or scrambled randomisation; keep the real randomisation in restricted systems with access control; separate the unblinded team (for example the independent DMC statistician) from the study team; avoid outputs that could reveal treatment indirectly (PK concentrations, lab markers of drug effect); document access; after lock, merge the real codes under a controlled, documented process and re-run the validated programs.
+
+@topic Endpoints & Estimands
+
+=== M open
+Q: Explain the estimand framework to a programmer new to clinical trials, with an example.
+A: An estimand defines precisely the treatment effect of interest: population, treatment conditions, variable, handling of intercurrent events (treatment policy, hypothetical, composite, while on treatment, principal stratum) and population-level summary. Example: HbA1c change at week 26 in all randomised subjects, regardless of rescue medication (treatment policy), summarised as the difference in means. It matters to programmers because it decides which data are collected after intercurrent events, which records are used, how missing data are imputed and which flags ADaM needs.
+
+=== A open
+Q: How do intercurrent events affect the datasets and programs you build?
+A: The intercurrent events must be identified and dated in the data (ADSL or BDS variables for discontinuation, rescue, death); the strategy decides whether post-event values are used, set to missing, replaced by imputation or turned into a composite outcome; analysis flags and DTYPE records implement the rules; imputation models (for example reference-based multiple imputation) need specific inputs; sensitivity analyses need alternative flags. Traceability and define.xml documentation are essential.
+
+@topic Statistics & Analysis Sets
+
+=== M open
+Q: What information does a statistician need to calculate a sample size, and how does each input affect it?
+A: The primary endpoint and analysis method, the effect size to detect (smaller effect → larger sample), variability or control event rate (more variability → larger), alpha and sidedness (lower alpha → larger), power (higher → larger), the allocation ratio, dropout or non-evaluable rate, the number of interim analyses and multiplicity adjustments, and for time-to-event endpoints the number of events, accrual and follow-up.
+
+=== A open
+Q: How would you handle a request to add a new analysis after the results are unblinded?
+A: Clarify the question and the motivation; label it clearly as post-hoc or exploratory in outputs and the CSR; do not change the pre-specified primary analysis; document the request, the rationale and who approved it; apply the same QC standards; be careful about multiplicity and selective reporting; communicate the limitations in writing.
+
+@topic Trial Conduct & Safety
+
+=== E open
+Q: Describe the path of clinical data from the site to the analysis datasets, and the quality checks along the way.
+A: Source documents at site → eCRF entry in EDC with edit checks → data management review and queries → medical coding (MedDRA, WHODrug) → external data (central lab, ECG, PK) reconciled → SAE reconciliation between safety and clinical databases → SDTM mapping with conformance checks → ADaM derivations with independent QC → database lock → unblinding → TLFs with QC. Monitoring (risk-based and central) supports quality throughout.
+
+@topic Trial Design
+
+=== E open
+Q: What is the difference between a superiority, a non-inferiority and an equivalence trial?
+A: Superiority aims to show the new treatment is better than the control; non-inferiority aims to show it is not worse by more than a pre-defined margin; equivalence aims to show the difference lies within a margin on both sides (as in bioequivalence). The hypotheses, the confidence interval used for the conclusion, the sample size and the choice of analysis sets differ between them.
+
+@topic Randomisation & Blinding
+
+=== E open
+Q: Why are randomised controlled trials blinded where possible, and who can be blinded?
+A: Blinding prevents knowledge of treatment from influencing behaviour, care, outcome assessment, reporting and analysis. Participants, investigators and site staff, outcome assessors, the sponsor's study team, data managers, statisticians and programmers can all be blinded. When full blinding is impossible (for example surgery versus drug), blinded outcome assessment and objective endpoints reduce bias.
+
+=== A open
+Q: Stratified randomisation used three factors, and at the end of the trial the strata recorded in the IRT system differ from the values in the CRF for some subjects. How do you handle this in the analysis?
+A: Identify and quantify the mismatches; follow the SAP (often the strata as randomised, from the IRT, are used in the primary analysis to respect the randomisation, with a sensitivity analysis using the CRF values); do not "correct" the randomisation strata after the fact; document the discrepancies in the CSR and the reviewer's guide; and keep both versions explicit in ADSL (the stratum as randomised and the stratum as verified) with clear labels.
+
+@topic Endpoints & Estimands
+
+=== E open
+Q: What is the difference between a primary, a secondary and an exploratory endpoint?
+A: The primary endpoint answers the main objective, drives the sample size and supports the main claim; secondary endpoints support it or address further objectives and may support claims if type I error is controlled (for example by hierarchical testing); exploratory endpoints generate hypotheses and do not support claims. All are pre-specified in the protocol and SAP.
+
+@topic Statistics & Analysis Sets
+
+=== E open
+Q: Describe the usual analysis sets of a randomised trial and what each is used for.
+A: Full analysis set or ITT (all randomised subjects, as randomised; primary efficacy analysis), per-protocol set (subjects without important protocol deviations; supportive, key in non-inferiority trials), safety set (all subjects who received at least one dose, analysed as treated) and, where relevant, PK or other special sets. Definitions are pre-specified and the flags are in ADSL.
+
+@topic Trial Conduct & Safety
+
+=== M open
+Q: What happens at database lock, and what must be done before it?
+A: Before lock: all data entered and cleaned, queries resolved, medical coding completed, external data reconciled, SAE reconciliation done, protocol deviations classified, analysis sets agreed in a blinded review, the SAP final, and approvals obtained. At lock: write access is removed and the lock is documented; for blinded trials, unblinding follows under a controlled process. Any later change requires a documented unlock procedure.
+
+=== A open
+Q: During a blinded trial, the DMC recommends a protocol change. What does the sponsor's study team see, and how is the integrity of the trial protected?
+A: The study team usually receives only the recommendation (continue, modify, stop) and the minimum information needed to act, not the comparative unblinded results; an independent statistical group prepares the DMC reports; access to unblinded data is restricted and logged; the change goes through a protocol amendment with ethics and regulatory review; the SAP documents how the change affects the analysis (for example a sample size change or a dropped arm) and sensitivity analyses address its impact.
+
+@topic Clinical Reporting
+
+=== E open
+Q: What is in a clinical study report (CSR), and where do the programmed outputs go?
+A: A CSR following ICH E3: synopsis, introduction, objectives, investigational plan, study subjects, efficacy and safety evaluations, discussion and conclusions, with in-text tables, section 14 tables and figures, and appendices including the patient data listings (16.2). Programmed TLFs feed sections 14 and 16 and the in-text tables, so they must match the SAP, shells and datasets exactly.
+
+=== M open
+Q: How do you make sure that a set of 300 TLFs is consistent before delivery?
+A: Independent QC (double programming or code review per risk), consistency checks across outputs (population counts and denominators, totals, the same parameters and visits), automated checks of titles, footnotes, populations and page numbering against the TLF index, comparison with the previous dry run, review by statisticians and medical writers, a tracked issue log, and a final rerun of everything from locked data with clean logs.
+
+=== A open
+Q: A medical writer finds that a number in an in-text table does not match the corresponding section 14 table. How do you investigate and prevent it from happening again?
+A: Trace both numbers to their programs, datasets and run dates; check whether one was produced from an earlier data cut or by a different population or rounding rule; fix the root cause and re-run; assess whether other outputs are affected; communicate in writing with the writer and statistician. Prevention: generate in-text tables from the same datasets and programs as section 14, a single controlled run, automated cross-output checks and clear version labels on outputs.
+
+%source QuantSkill v2.3 seed
+%prefix CTR
+
+@topic Survival Trial Design
+
+=== E single
+Q: Why is the size of a time-to-event trial driven by the number of events rather than the number of patients?
+* The power of the log-rank test depends on how many events are observed
+- Regulators require a fixed number of events, whatever the expected effect size
+- Censored patients are removed from the analysis, so only events count as data
+- Patients without an event cannot be randomised in a time-to-event trial
+E: The number of patients and the follow-up time are then planned so that the required events occur within a reasonable time.
+
+=== E+ single
+Q: Under an exponential model, the median survival in the control arm is 12 months. What is the monthly hazard?
+* About 0.058 (ln 2 / 12)
+- About 0.083 (1 / 12)
+- About 0.029 (ln 2 / 24)
+- 0.5, since half the patients have died by 12 months
+E: With a constant hazard (lambda), S(t) = exp(−lambda × t), so the median is ln 2 / lambda and lambda = 0.693 / 12.
+
+=== M- single
+Q: How is the median survival read from a Kaplan–Meier curve?
+* The first time at which the estimated survival drops to 0.5 or below
+- The average of all the observed event and censoring times
+- The time at which half of the patients in the study have been censored
+- The survival probability at the middle of the follow-up period
+E: If the curve never reaches 0.5, the median is not estimable ("not reached"), which is common in trials with good prognosis.
+
+=== M single
+Q: What does the Kaplan–Meier estimator assume about censoring?
+* Censoring is independent of the risk of the event (non-informative)
+- Censoring happens at the same calendar time for every patient in a group
+- No more than 10% of patients in each arm are censored
+- Censored patients had the event just after they were censored
+E: If patients who are getting worse leave the study early, the estimate is biased upwards.
+
+=== M single
+Q: Using the Schoenfeld formula with 1:1 allocation, what happens to the required number of events if the log hazard ratio to detect is halved?
+* It is multiplied by about 4
+- It is multiplied by about 2
+- It stays the same, since the formula depends only on alpha and power
+- It is halved, since a smaller effect needs fewer events
+E: Events = 4 × (z for 1 − alpha/2 + z for 1 − beta)² / (ln HR)², so the number of events grows with the inverse square of the log hazard ratio.
+
+=== M+ single
+Q: Roughly how many events are needed to detect a hazard ratio of 0.75 with a two-sided alpha of 0.05 and 90% power, with 1:1 allocation (Schoenfeld)?
+* About 510
+- About 130
+- About 260
+- About 1,000
+E: 4 × (1.96 + 1.28)² / (ln 0.75)² ≈ 4 × 10.5 / 0.083 ≈ 508. The Freedman formula gives a similar number (about 515).
+
+=== M single
+Q: The number of events is fixed by the design. What happens to the number of patients needed if follow-up is made longer?
+* Fewer patients, since each has a higher chance of an observed event
+- More patients are needed, since longer trials always have more dropouts
+- The number of patients does not depend on follow-up at all
+- It doubles, since the events must be observed in the first half of follow-up
+E: N = events / P(event observed), and that probability depends on accrual time, follow-up and the hazards.
+
+=== A- single
+Q: A common shortcut inflates the sample size by 1 / (1 − r) for a loss-to-follow-up rate r. What is its main weakness in survival trials?
+* It is crude and usually conservative: lost patients still add follow-up; model loss as a hazard
+- It underestimates the sample size badly, since lost patients are counted as events in the analysis
+- It only works when no patient is lost to follow-up in the first year
+- It ignores the accrual period, which always increases the events needed
+E: Methods that model the loss-to-follow-up hazard (for example Lakatos's Markov approach) give sample sizes that match simulated power more closely.
+
+=== A single
+Q: An immunotherapy is expected to show no effect for the first 4 months, then a clear benefit. What does this mean for the design?
+* Hazards are not proportional, so log-rank power drops; consider weighted tests, RMST or simulation
+- Nothing, since the log-rank test is valid and the most powerful test whatever the shape of the hazards
+- The trial should use overall response rate instead, since survival cannot be analysed
+- The first 4 months of follow-up should be excluded from the analysis for both arms
+E: Delayed effects are common with immunotherapies. Methods such as a weighted log-rank test, restricted mean survival time or Markov-chain sample size calculations handle non-proportional hazards.
+
+=== A single
+Q: What is the restricted mean survival time (RMST) up to 24 months?
+* The area under the survival curve from 0 to 24 months (mean event-free time in that window)
+- The median survival time among those patients who were still alive and at risk at 24 months
+- The survival probability at 24 months, read from the Kaplan–Meier curve
+- The mean survival of patients who had the event before 24 months
+E: The difference in RMST between arms is interpretable (for example "2.1 months longer on average") without assuming proportional hazards.
+
+=== A single
+Q: In an adjuvant cancer trial, a fraction of patients is expected to be cured. Why is standard proportional hazards planning problematic?
+* The survival curves plateau, so a cure (mixture) model describes the data and the power better
+- Cured patients must be excluded from the trial, which standard planning cannot handle
+- Cure rates can only be analysed with logistic regression, never with any of the survival methods
+- Proportional hazards always hold when a cure is possible, so no change is needed
+E: Ignoring a cure fraction can give a badly wrong sample size. Cure models separate the effect on the cure rate from the effect on survival among those not cured.
+
+=== A+ single
+Q: In the control arm, 20% of patients are expected to start the experimental drug (drop-in) and 10% of patients on the experimental arm to stop it. What does the classic (Lachin–Foulkes) dilution adjustment do to the sample size?
+* Multiplies it by 1 / (1 − 0.2 − 0.1)², about 2.0
+- Multiplies it by 1 / (1 − 0.3), about 1.4
+- Adds 30% more patients to each arm, about 1.3
+- Leaves it unchanged, since intention-to-treat ignores drop-ins
+E: Non-compliance dilutes the effect, and the sample size grows with the inverse square of the effect. The simple adjustment is conservative; modelling it (for example with a Markov approach) is more precise.
+
+=== A+ single
+Q: In a trial where death from other causes prevents the event of interest (a competing risk), what is wrong with reporting 1 − Kaplan–Meier as the cumulative incidence?
+* It overestimates incidence by censoring competing events; use the cumulative incidence function
+- It underestimates the incidence, since competing events are counted as events of interest instead
+- Nothing, since Kaplan–Meier and the cumulative incidence function always agree
+- It is only wrong when the competing event is more common than the event of interest
+E: Censoring assumes the patient could still have the event later. After a competing event that is impossible, so the Aalen–Johansen estimator (and Fine–Gray models for covariates) are used.
+
+@topic Biomarkers & Surrogate Endpoints
+
+=== E single
+Q: What is the difference between a prognostic and a predictive biomarker?
+* Prognostic: linked to outcome whatever the treatment; predictive: who benefits from a given treatment
+- Prognostic: measured before treatment starts; predictive: measured only after treatment has started
+- Prognostic: used in Phase I only; predictive: used in Phase III only
+- Prognostic: measured in blood; predictive: measured in tissue samples only
+E: A marker can be both. Predictiveness is a treatment-by-marker interaction, which needs randomised data to show.
+
+=== E+ single
+Q: What do sensitivity and specificity of a diagnostic test measure?
+* Sensitivity: positives among those with the condition; specificity: negatives among those without
+- Sensitivity: positives among all tested; specificity: negatives among all tested
+- Sensitivity: how small a change the assay can detect; specificity: how stable it is over time
+- Sensitivity: the chance a positive result is right; specificity: the chance a negative result is right
+E: The chance that a positive (or negative) result is right is the predictive value, which also depends on prevalence.
+
+=== M- single
+Q: What characterises an enrichment (targeted) design, as used for trastuzumab in HER2-positive breast cancer?
+* Only biomarker-positive patients are enrolled and randomised
+- All patients are enrolled, and the biomarker is measured only after the trial ends
+- Biomarker-negative patients receive the new drug and positive patients receive control
+- Patients choose their own treatment based on their biomarker result
+E: Enrichment is efficient when biology strongly suggests no benefit in marker-negative patients, but it cannot show that directly.
+
+=== M single
+Q: In a biomarker-stratified design, what is randomised?
+* Both marker-positive and marker-negative patients, with the marker as a stratification factor
+- Only biomarker-positive patients, with the biomarker-negative patients followed up in a registry
+- The biomarker assay used, with patients randomised to one of two laboratories
+- The cut-off of the biomarker, with each site choosing its own threshold
+E: This design can estimate the effect in each subgroup and the treatment-by-marker interaction.
+
+=== M single
+Q: Which analysis provides the evidence that a biomarker is predictive of benefit from a new drug?
+* A significant treatment-by-biomarker interaction in a randomised comparison
+- A strong correlation between the biomarker and the outcome in the treated arm only
+- A higher response rate in biomarker-positive patients in a single-arm trial
+- A lower biomarker level at the end of treatment than at baseline
+E: Single-arm or within-arm associations cannot separate prognostic from predictive effects.
+
+=== M+ single
+Q: A confirmatory trial tests the treatment effect both in all patients and in the biomarker-positive subgroup. What must the analysis plan address?
+* Multiplicity: split alpha or combine the tests (e.g. using their correlation)
+- Nothing, since the subgroup is part of the overall population and so it needs no adjustment
+- The subgroup must be analysed with a one-sided test at 10%, to keep power
+- Only the subgroup can be tested, since testing both would double the sample size
+E: Procedures that use the correlation between the overall and subgroup statistics (such as Dunnett-type methods) recover some power compared with a simple Bonferroni split.
+
+=== M single
+Q: A pharmacodynamic biomarker shows that the drug hits its target. Why is that not enough to make it a surrogate endpoint?
+* A surrogate must also predict the effect on the clinical outcome; target engagement does not show that
+- A pharmacodynamic marker can never be measured reliably enough for regulatory use
+- Surrogate endpoints must be measured in every patient at every single visit of the trial, without gaps
+- Surrogates must be measured after the clinical outcome has occurred
+E: Hitting the target does not guarantee that the disease course changes, for example when other causal pathways exist.
+
+=== A- single
+Q: A team chooses the cut-point of a continuous biomarker by testing every possible threshold and picking the one with the smallest p-value. What is the main problem?
+* The cut-point and its effect are over-optimistic and need independent validation or resampling
+- The smallest p-value always falls at the median of the biomarker, so the whole search is pointless
+- Continuous biomarkers cannot be split into subgroups in any circumstances
+- The procedure is fine, since every threshold uses all of the trial data
+E: Pre-specifying the cut-point, using bootstrap or Bayesian methods, or adaptive threshold designs guard against this selection bias.
+
+=== A single
+Q: What do the Prentice criteria require for a surrogate endpoint S of a true endpoint T?
+* Among other conditions, S fully captures the treatment's effect on T
+- A correlation of at least 0.8 between S and T in the control arm of one adequately sized trial
+- That S is measured earlier than T and is cheaper to collect in every patient
+- That the treatment effect on S is statistically significant in two trials
+E: Correlation is necessary but not sufficient. The full-capture condition is stringent, which is why measures such as the proportion of treatment effect explained are also used.
+
+=== A+ single
+Q: In the meta-analytic approach to validating a surrogate (for example PFS for OS), what is the trial-level association?
+* How well effects on the surrogate predict effects on the true endpoint across trials
+- How strongly each individual patient's surrogate value correlates with their own true endpoint
+- The proportion of trials in which both endpoints were statistically significant
+- The average time between the surrogate event and the true endpoint event
+E: Individual-level association (patients) and trial-level association (treatment effects) are both needed. A strong individual correlation alone can still fail at trial level.
+
+=== M single
+Q: A biomarker is measured at several visits per patient. Which analysis approach fits its time course?
+* A linear mixed-effects model with random effects per subject
+- A separate t-test at each visit, reported without adjustment
+- A chi-squared test of the values pooled across all visits
+- Ordinary least squares treating every measurement as independent
+E: Mixed models handle the correlation within patients and unbalanced visit schedules, and joint models can link the trajectory to a time-to-event outcome.
+
+@topic Trial Design
+
+=== E+ single
+Q: What is the difference between an explanatory and a pragmatic trial?
+* Explanatory: efficacy under ideal conditions; pragmatic: effectiveness in routine care
+- Explanatory: always placebo-controlled; pragmatic: never uses a control group
+- Explanatory: run in Phase I; pragmatic: run in Phase IV only
+- Explanatory: analysed by intention to treat only; pragmatic: analysed per protocol only
+E: Most trials sit somewhere in between. Tools such as PRECIS-2 make the choices explicit for each design domain.
+
+=== M single
+Q: What is the PRECIS-2 tool used for?
+* Rating how pragmatic or explanatory a trial's design is, domain by domain
+- Scoring the risk of bias of a published trial for a systematic review
+- Checking that a trial report contains every item that medical journals require before publication
+- Calculating the sample size of cluster-randomised trials
+E: It uses a five-point scale from very explanatory to very pragmatic for nine design domains, so that the design matches the research question.
+
+=== M single
+Q: Why do small trials often prefer restricted randomisation (blocks or minimisation) to simple randomisation?
+* Chance imbalances in group sizes and key prognostic factors are likelier in small trials
+- Simple randomisation is not accepted by regulators for any confirmatory trial of a new medicine
+- Restricted randomisation removes the need for allocation concealment
+- Simple randomisation cannot be used with more than two treatment arms
+E: The loss of precision from unequal group sizes is usually modest; the bigger worries are imbalance in prognostic factors and in subgroups.
+
+@topic Statistics & Analysis Sets
+
+=== M+ single
+Q: Why is significance testing of baseline characteristics between randomised arms discouraged (for example by CONSORT)?
+* With proper randomisation any differences are chance, so the test answers a known question
+- Baseline tests always have too little power to find differences that matter
+- Baseline characteristics are confidential and cannot be compared between arms
+- Significant baseline differences would invalidate the whole trial, so they are never reported
+E: Report baseline characteristics descriptively and handle strong prognostic factors through pre-specified adjustment.
+
+@topic Trial Conduct & Safety
+
+=== M single
+Q: What is the main purpose of a pilot or feasibility study before a definitive trial?
+* To test whether the trial can be done (recruitment, retention, procedures, data)
+- To estimate the treatment effect precisely and test it for significance
+- To replace the definitive trial when the pilot result is significant
+- To obtain regulatory approval for the new treatment early
+E: Feasibility results (such as recruitment rates) inform the main trial. Effect estimates from small pilots are too imprecise to base a sample size on alone.
+
+=== M+ single
+Q: What is the best way to deal with missing outcome data in a trial?
+* Prevent it, for example by continuing follow-up after treatment stops
+- Impute all missing values with the last observation carried forward, as a standard rule
+- Exclude patients with any missing value from every analysis
+- Increase the sample size so that missing data no longer matter
+E: No analysis method fully recovers missing information. Keeping participants in follow-up, with minimal burden, is worth far more than any imputation.
+
+@topic Clinical Reporting
+
+=== E single
+Q: What is CONSORT?
+* A reporting guideline for randomised trials, with a checklist and a flow diagram
+- A regulatory standard for the structure of clinical study reports
+- A consortium of sponsors that shares trial data for meta-analyses
+- A data standard for exchanging trial datasets with regulators
+E: SPIRIT is the equivalent guideline for trial protocols, and ICH E3 defines the clinical study report.
+
+=== M+ multi
+Q: Which domains does the Cochrane risk-of-bias tool for randomised trials (RoB 2) assess? Select all that apply.
+* Bias arising from the randomisation process
+* Bias due to missing outcome data
+* Bias in measurement of the outcome
+* Bias in selection of the reported result
+- Bias due to the funding source of the trial
+- Bias due to the number of sites in the trial
+E: The fifth domain is bias due to deviations from the intended interventions. Funding is considered separately from RoB 2.
+
+%category clinical
+%prefix CTRO
+
+@topic Survival Trial Design
+
+=== E open
+Q: Explain censoring in a time-to-event analysis and why it must not be ignored.
+A: Censoring means the event was not observed for a patient by the end of follow-up (administrative end, loss to follow-up, withdrawal); the patient is known to be event-free up to that time. Dropping censored patients or treating them as events biases results; methods such as Kaplan–Meier and the log-rank test use the partial information under the assumption that censoring is non-informative. In ADTTE, CNSR and the censoring rules in the SAP define it.
+
+=== M open
+Q: Walk us through planning the sample size of a two-arm trial with overall survival as the primary endpoint.
+A: Specify the hazard ratio to detect (from the control median and the clinically relevant improvement), alpha, power and allocation; compute the required events (Schoenfeld or Freedman); choose accrual rate and pattern, accrual and follow-up duration; compute the probability of an event per patient (for example under an exponential model) and hence the number of patients; adjust for loss to follow-up and non-compliance (preferably by modelling them); consider interim analyses (information fractions and spending functions); check assumptions such as proportional hazards, cure fractions and delayed effects, with simulation where needed.
+
+=== A open
+Q: The Kaplan–Meier curves in your trial cross. How do you analyse and report the treatment effect?
+A: Recognise that proportional hazards fail, so a single hazard ratio is misleading; report the curves with numbers at risk; use pre-specified methods for non-proportional hazards (restricted mean survival time difference, milestone survival, weighted log-rank tests such as Fleming–Harrington, piecewise hazard ratios or time-varying effects) as the SAP allows; explore reasons (delayed effect, subgroups, crossover); avoid post-hoc choice of the most favourable method; interpret clinically.
+
+@topic Biomarkers & Surrogate Endpoints
+
+=== E open
+Q: What is a biomarker, and how are biomarkers used in drug development?
+A: A measurable characteristic that indicates a normal or pathogenic process or a response to treatment. Uses: diagnostic (who has the disease), prognostic (likely outcome), predictive (who benefits from a treatment), pharmacodynamic or target engagement (does the drug act), safety markers, and surrogate endpoints (replacing clinical outcomes when validated). Each use needs a validated assay and appropriate evidence.
+
+=== M open
+Q: How would you choose between an enrichment design and a biomarker-stratified design for a targeted therapy?
+A: Enrichment when there is strong biological and early clinical evidence that marker-negative patients do not benefit, the assay is validated and prevalence makes recruitment feasible; it is efficient but cannot show lack of benefit in marker-negatives. Stratified (all-comers with stratification) when the marker's predictive value is uncertain; it can estimate effects in both subgroups and the interaction, needs multiplicity control for overall and subgroup tests, and more patients. Adaptive designs can refine the population or cut-point during the trial.
+
+=== A open
+Q: A sponsor proposes progression-free survival as a surrogate for overall survival in a new indication. What evidence would you ask for?
+A: Biological plausibility that PFS lies on the causal pathway; individual-level association between PFS and OS; trial-level association between treatment effects on PFS and OS across several randomised trials (meta-analytic R², surrogate threshold effect) in the same disease setting and similar mechanisms of action; consideration of post-progression therapies that dilute OS effects; consistency of assessment (blinded central review); regulatory precedent (for example FDA's surrogate endpoint table and accelerated versus traditional approval).
+
+%category clinical
+%source QuantSkill v2.3 seed
+%prefix CTR
+
+@topic Endpoints & Estimands
+
+=== M single
+G: ps:ambiguity
+Q: The SAP says "participants who discontinue treatment are non-responders", but it does not cover participants who stay on treatment and miss the week 24 visit. What do you do?
+* Ask the statistician, proposing a rule in line with the estimand
+- Treat them as responders, since they did not discontinue treatment
+- Treat them as non-responders too, without documenting the decision
+- Exclude them from the analysis, since they have no week 24 value
+E: Discontinuation is an intercurrent event, but a missed visit is missing data; the SAP rule does not automatically cover it. The handling must follow the estimand and be pre-specified before unblinding.
+
+@topic Survival Trial Design
+
+=== M+ single
+G: ps:troubleshooting
+Q: Your Kaplan–Meier median PFS for the control arm is 14.2 months, but the publication the team compares with reports 9.8 months for the same regimen. What do you check first?
+* Whether the event, censoring and time-origin definitions match the publication's
+- Whether the Kaplan–Meier function in your software version has a known bug
+- Whether the publication rounded the median to one decimal place in the abstract and tables
+- Whether more participants in your trial were randomised in the second year
+E: Differences in what counts as an event (for example deaths without progression), censoring rules for missed assessments or new therapy, and the start date change medians a lot. Compare definitions before suspecting code or populations.

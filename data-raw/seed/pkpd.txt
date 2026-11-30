@@ -1,0 +1,547 @@
+%category pkpd
+%source QuantSkill v2.2 seed
+%prefix PKP
+
+@topic PK Fundamentals
+
+=== E- single
+Q: What is the difference between pharmacokinetics (PK) and pharmacodynamics (PD)?
+* PK is what the body does to the drug; PD is what the drug does to the body
+- PK is what the drug does to the body; PD is what the body does to the drug
+- PK covers drugs given by mouth; PD covers drugs given by injection
+- PK is measured in animals; PD is measured in humans during clinical trials
+E: PK describes absorption, distribution, metabolism and excretion (ADME). PD describes the effects, such as a biomarker response or a change in blood pressure.
+
+=== E single
+Q: What does the area under the concentration-time curve (AUC) describe?
+* The body's total exposure to the drug over time
+- The highest concentration reached after a dose
+- The time it takes to reach the highest concentration
+- The fraction of the dose that is excreted unchanged
+E: AUC is the main exposure measure for bioavailability, bioequivalence and exposure-response analyses.
+
+=== E single
+Q: What is Tmax?
+* The time after dosing when the highest concentration is observed
+- The longest time after dosing at which the drug can still be measured
+- The maximum time allowed between two doses of the drug
+- The time needed to eliminate half of the drug from the body
+E: Cmax is the highest observed concentration, and Tmax is when it occurs. Both depend on the sampling times.
+
+=== E+ single
+Q: A drug has a half-life of 12 hours and is given every day. After roughly how long is steady state reached?
+* About 2 days (4 to 5 half-lives)
+- About 12 hours (1 half-life)
+- About 1 week, whatever the half-life
+- It depends only on the size of the dose
+E: After 4 half-lives about 94% of steady state is reached, and after 5 about 97%. The dose changes the level reached, not the time needed.
+
+=== M- single
+Q: The clearance of a drug halves (for example because of kidney impairment), and its volume of distribution does not change. What happens to its half-life?
+* It doubles
+- It halves
+- It does not change
+- It increases four-fold
+E: Half-life = 0.693 × V / CL. Lower clearance also raises AUC and steady-state concentrations, which is why doses are adjusted.
+
+=== M single
+Q: A drug is given every half-life (for example every 8 hours, with a half-life of 8 hours). What is its accumulation ratio at steady state?
+* 2
+- 1
+- 1.5
+- 8
+E: Accumulation ratio = 1 / (1 − e^(−k × tau)). With tau equal to the half-life, e^(−k × tau) = 0.5, so the ratio is 1 / 0.5 = 2.
+
+=== M single
+Q: How is the absolute bioavailability (F) of an oral formulation calculated?
+* (AUC oral / dose oral) divided by (AUC IV / dose IV), in the same subjects
+- Cmax oral divided by Cmax IV, at the same dose
+- AUC oral divided by the oral dose, multiplied by 100
+- (dose oral / AUC oral) divided by (dose IV / AUC IV)
+E: The intravenous dose reaches the circulation completely, so the dose-normalised AUC ratio gives the fraction of the oral dose that reaches the circulation unchanged.
+
+=== M+ single
+Q: A drug's apparent volume of distribution is 500 L in a 70 kg adult. What does this tell you?
+* The drug is extensively distributed into, or bound in, the tissues
+- The drug stays almost entirely in the blood plasma
+- The measurement is wrong, since no volume can exceed body water
+- The drug is eliminated mainly by the kidneys in urine
+E: The volume of distribution is an apparent, proportionality constant between the amount in the body and the plasma concentration, not a physical space.
+
+=== A- single
+Q: A drug shows saturable (Michaelis–Menten) elimination. What happens when the dose is doubled?
+* AUC more than doubles, and the apparent half-life gets longer
+- AUC exactly doubles, and the half-life stays the same
+- AUC less than doubles, because absorption saturates
+- AUC stays the same, because elimination speeds up
+E: Once elimination is saturated, clearance falls as concentrations rise. Phenytoin is the classic example, and small dose changes can cause large exposure changes.
+
+=== A- single
+Q: Which formula gives the loading dose that reaches a target concentration straight away?
+* Target concentration × volume of distribution / F
+- Target concentration × clearance / F
+- Maintenance dose × number of half-lives to steady state
+- Target concentration × half-life / volume of distribution
+E: The loading dose fills the volume of distribution. The maintenance dose rate depends on clearance: CL × target concentration / F.
+
+=== A single
+Q: A patient switches from 100 mg every 24 hours to 50 mg every 12 hours. Assuming linear PK, what changes at steady state?
+* The average concentration stays the same, and peak-to-trough fluctuation decreases
+- The average concentration doubles, and peak-to-trough fluctuation stays the same
+- The average concentration halves, and peak-to-trough fluctuation increases
+- Nothing changes, since the total daily dose is the same
+E: The average steady-state concentration is F × dose / (CL × tau), which depends on the dose rate. Smaller, more frequent doses smooth out the peaks and troughs.
+
+=== A+ single
+Q: A monoclonal antibody shows faster clearance at low doses than at high doses. What is the most likely explanation?
+* Target-mediated disposition: target binding saturates at higher doses
+- The antibody is metabolised by CYP enzymes, which saturate at the higher doses
+- Renal filtration of the antibody increases at low doses
+- Anti-drug antibodies only form at high doses and slow clearance
+E: At low doses, binding to the target adds a clearance pathway. Once the target is saturated, linear (non-specific) clearance dominates.
+
+@topic Non-Compartmental Analysis
+
+=== E+ single
+Q: How is AUC from time zero to the last measurable concentration (AUClast) usually calculated in NCA?
+* With the trapezoidal rule over the observed concentrations
+- By fitting a one-compartment model to the concentrations
+- By multiplying Cmax by the time of the last sample
+- By taking the mean of all concentrations times the dosing interval
+E: NCA makes no assumption about the number of compartments. The area is summed piece by piece between the sampling times.
+
+=== M single
+Q: What does the "linear-up log-down" method do?
+* Uses linear trapezoids while concentrations rise and log trapezoids as they fall
+- Fits a straight line to the rising concentrations and a log curve to the whole profile
+- Uses linear interpolation for AUClast and log extrapolation for Cmax
+- Plots the rising phase on a linear axis and the falling phase on a log axis
+E: Concentrations usually decline exponentially, so the log trapezoid is more accurate on the way down. The linear trapezoid overestimates that area.
+
+=== M single
+Q: How is AUC extrapolated to infinity (AUCinf) calculated?
+* AUClast + Clast / lambda z
+- AUClast × lambda z / Clast
+- AUClast + Cmax / lambda z
+- AUClast × 2, when the last sample is at 24 hours
+E: Lambda z is the terminal elimination rate constant, estimated from the log-linear terminal phase. Clast is the last measurable concentration.
+
+=== M single
+Q: How is the terminal rate constant lambda z usually estimated?
+* Log-linear regression on three or more terminal-phase points
+- Linear regression on all concentrations, including the pre-dose value
+- The slope between Cmax and the last measurable concentration on a log scale
+- The slope of the two highest concentrations of the profile
+E: The fit is checked with the adjusted R² and the time span covered. The points chosen should be documented.
+
+=== M+ single
+Q: For one subject, 35% of AUCinf is extrapolated beyond the last sample. How is this usually handled?
+* AUCinf and the parameters based on it are flagged as unreliable
+- AUCinf is reported as normal, since extrapolation is part of the NCA method
+- The subject is removed from all the PK analyses of the study
+- The last concentration is repeated until the extrapolation is below 20%
+E: A common rule flags AUCinf when more than 20% is extrapolated. Reporting the percentage helps reviewers judge the reliability.
+
+=== M single
+Q: Which times should be used for the NCA of each subject's profile?
+* The actual sampling times relative to the dose
+- The nominal (planned) sampling times from the protocol
+- The times when the samples were analysed in the laboratory
+- The average actual time of each nominal time point
+E: Actual times give the most accurate parameters. Nominal times are used to group concentrations in summary tables and plots.
+
+=== M+ single
+Q: What is a common NCA convention for concentrations below the limit of quantification (BLQ)?
+* 0 before the first measurable value; missing after the last one
+- Replace all BLQ values with half the limit of quantification, at every time point
+- Set all BLQ values to missing, including the pre-dose samples of each profile
+- Replace all BLQ values with the limit of quantification itself
+E: Conventions must be pre-specified. BLQ values between measurable ones also need a rule, and they are often treated as missing.
+
+=== A- single
+Q: At steady state, how is the average concentration over a dosing interval (Cavg) calculated from NCA?
+* AUC over the dosing interval (AUCtau) divided by tau
+- The mean of Cmax and Cmin in the dosing interval
+- AUClast after the first dose divided by the number of samples
+- The median of all concentrations measured in the interval
+E: Cavg,ss = AUCtau / tau. With linear PK, AUCtau at steady state equals AUCinf after a single dose.
+
+=== A single
+Q: Why is Tmax usually summarised with the median and range rather than the mean and standard deviation?
+* It can only take the sampling times, so it is discrete and skewed
+- The mean of Tmax cannot be calculated when some of the profiles are incomplete
+- Regulators do not allow means for parameters measured in hours
+- Tmax is always log-normally distributed, so the median equals the geometric mean
+E: The value depends on the sampling schedule, so the median and range describe it more honestly.
+
+=== A single
+Q: Why are AUC and Cmax usually summarised with geometric means and geometric CV%?
+* They tend to be log-normally distributed, with multiplicative (not additive) variability
+- Geometric means are always larger, which gives more conservative summaries
+- Arithmetic means cannot be calculated for parameters with units
+- Regulators require geometric means for every parameter in a PK table
+E: Log-transformed PK parameters are close to normal. Geometric statistics match the log scale that bioequivalence and dose-proportionality analyses use.
+
+=== A+ single
+Q: How is the geometric coefficient of variation (CV%) calculated from the standard deviation s of the log-transformed values?
+* 100 × sqrt(exp(s²) − 1)
+- 100 × s / geometric mean
+- 100 × exp(s) − 100
+- 100 × s² / (1 + s²)
+E: The formula comes from the log-normal distribution. Using the arithmetic CV formula on log-scale values is a common programming error.
+
+@topic Bioequivalence & Dose Proportionality
+
+=== E single
+Q: What is the standard criterion for average bioequivalence?
+* The 90% CI of the test/reference ratio lies within 80.00–125.00%
+- The 95% CI of the test/reference difference of AUC includes 0
+- The p-value comparing test with reference is above 0.05 for both AUC and Cmax
+- The mean AUC of test is within 20% of the mean AUC of reference
+E: The analysis uses log-transformed parameters. The limits are symmetrical on the log scale: 0.80 and 1/0.80 = 1.25.
+
+=== M- single
+Q: Why are bioequivalence analyses done on log-transformed AUC and Cmax?
+* Effects are multiplicative, so the log scale gives ratios
+- The log scale makes every study pass the bioequivalence limits
+- Log values have no units, so no conversion is needed
+- It removes the need for a crossover design
+E: The difference of the log means, back-transformed, is the geometric mean ratio and its confidence interval.
+
+=== M single
+Q: Why does average bioequivalence use a 90% (not a 95%) confidence interval?
+* It equals two one-sided tests, each at the 5% level
+- Regulators allow a weaker statistical standard for generic medicines
+- 95% intervals cannot be calculated on the log scale
+- The 90% level was chosen so that small studies pass
+E: The two one-sided tests (TOST) procedure tests "too low" and "too high" separately, each at 5%.
+
+=== M single
+Q: What is the typical design of a bioequivalence study for an immediate-release tablet?
+* A randomised two-period, two-sequence crossover with a washout
+- A parallel-group trial in patients, with a clinical efficacy outcome as the primary endpoint
+- A single-arm study in which all subjects receive the test formulation only
+- A dose-escalation study with three subjects per cohort and sentinel dosing
+E: Each subject gets both formulations, so the comparison is within-subject. Parallel designs are used for drugs with very long half-lives.
+
+=== M+ single
+Q: A bioequivalence study gives a geometric mean ratio for AUC of 0.95, with a 90% CI of 0.78 to 1.05. What is the conclusion?
+* Not shown: the lower limit is below 0.80
+- Bioequivalence is shown, since the point estimate is close to 1
+- Bioequivalence is shown, since the interval includes 1
+- The test is significantly worse, since the ratio is below 1
+E: The whole interval must lie within 0.80–1.25. A wide interval often means high variability or too few subjects.
+
+=== A- single
+Q: How do regulators handle bioequivalence for highly variable drugs (within-subject CV of 30% or more)?
+* Replicate designs with reference-scaled limits, under set conditions
+- The limits are widened to 70–143% for every parameter, without conditions
+- A parallel design with at least 500 subjects per arm
+- The study only needs to show equal means, without a confidence interval
+E: FDA uses reference-scaled average bioequivalence, and EMA allows widened limits for Cmax only. Both need replicate designs to estimate the reference variability.
+
+=== A single
+Q: For a narrow therapeutic index drug, what limits does EMA apply to AUC in bioequivalence?
+* 90.00–111.11%
+- 80.00–125.00%
+- 70.00–143.00%
+- 95.00–105.00%
+E: Small changes in exposure matter for these drugs, so the acceptance range is tighter. FDA has its own, scaled approach.
+
+=== A single
+Q: How is dose proportionality often assessed with the power model?
+* Regress ln(AUC) on ln(dose); a slope close to 1 means proportionality
+- Compare the AUC at each dose level with a t-test against the lowest dose level
+- Check that Cmax doubles exactly whenever the dose doubles
+- Fit a linear model of AUC on dose and test that the intercept is 0
+E: The confidence interval for the slope is compared with pre-defined limits that depend on the dose range studied.
+
+@topic Population PK & Modelling
+
+=== M- single
+Q: What does a population PK model estimate?
+* Typical parameters, between-subject and residual variability, and covariate effects
+- A separate set of parameters for each subject, with no link between the subjects
+- Only the mean concentration at each nominal time point
+- The exact concentration of every future patient at every time
+E: Non-linear mixed-effects models use all subjects' data together, so they work with sparse sampling in patient trials.
+
+=== M single
+Q: What is a key practical advantage of population PK analysis in Phase II and III trials?
+* It can use sparse samples (a few per patient) collected during routine study visits
+- It needs intensive sampling in every patient, which gives more precise results
+- It removes the need to record the dosing times of the patients
+- It can only be used in healthy volunteers, where the data are cleaner
+E: Sparse data from many patients let the model describe variability and covariate effects in the target population.
+
+=== M single
+Q: In a NONMEM-style analysis dataset, how is a dosing record usually identified?
+* EVID = 1, with the dose amount in AMT and MDV = 1
+- EVID = 0, with the dose in DV and MDV = 0
+- CMT = 0, with the dose in TIME
+- DV = 0, with the dose in a free-text comment
+E: EVID = 0 marks observations (DV holds the concentration). Consistent event coding is essential, and CDISC's ADPPK guide standardises these datasets.
+
+=== M+ single
+Q: Which allometric exponents are commonly used to scale clearance and volume by body weight?
+* 0.75 for clearance and 1 for volume
+- 1 for clearance and 0.75 for volume
+- 0.5 for both clearance and volume
+- 2 for clearance and 1 for volume
+E: For example, CL = CLstd × (WT / 70)^0.75. The exponents can be fixed or estimated, depending on the data.
+
+=== A- single
+Q: A covariate adds one parameter to a nested population PK model. Which drop in the objective function value (OFV) is significant at p < 0.05?
+* More than 3.84
+- More than 1.00
+- More than 10.83
+- Any drop at all
+E: The OFV is −2 log-likelihood, and the difference is approximately chi-squared with 1 degree of freedom. 3.84 is the 95th percentile (6.63 for p < 0.01).
+
+=== A single
+Q: What is a visual predictive check (VPC)?
+* Observed percentiles compared with percentiles of model simulations
+- A plot of each subject's observed concentrations against the individual predictions
+- A check that the dataset has no missing dosing records before modelling
+- A review of the model code by a second modeller, line by line
+E: If the observed percentiles fall within the simulated intervals, the model reproduces both the central tendency and the variability.
+
+=== A single
+Q: A population PK model shows 45% shrinkage for the random effect on clearance. What does this mean for diagnostics?
+* Plots of individual ETAs against covariates become unreliable
+- The model cannot be used for any simulations of new dosing regimens
+- Clearance varies by 45% between the subjects in the population
+- 45% of the subjects must be removed from the dataset before refitting
+E: With high shrinkage, individual estimates pull towards the population value, hiding covariate relationships. Sparse data are the usual cause.
+
+=== A+ single
+Q: The model finds that creatinine clearance affects drug clearance. What should decide whether the label recommends a dose adjustment?
+* How large the exposure change is relative to exposure-response
+- Statistical significance of the covariate in the model, whatever the size of its effect
+- Whether the covariate reduced the OFV by more than 10 points
+- Whether the covariate was tested in the forward or backward step
+E: A statistically significant covariate may have no clinical relevance. Simulated exposures by subgroup, set against exposure-response, support the decision.
+
+@topic Pharmacodynamics & Exposure-Response
+
+=== M- single
+Q: In the Emax model, E = E0 + Emax × C / (EC50 + C), what is EC50?
+* The concentration that gives half of the maximum effect
+- The effect at a concentration of 50 units
+- The concentration at which 50% of all subjects respond
+- The maximum effect divided by 50
+E: EC50 measures potency, and Emax measures efficacy. The sigmoid version adds a Hill coefficient for steepness.
+
+=== M single
+Q: In a sigmoid Emax model, what does a large Hill coefficient indicate?
+* A steep concentration-effect curve, close to an on/off response
+- A flat curve, where the effect rises slowly over a wide concentration range
+- A drug with a very long half-life
+- A large maximum effect compared with placebo
+E: With a steep curve, small concentration changes around EC50 cause large changes in effect.
+
+=== M+ single
+Q: Effect plotted against plasma concentration forms a counter-clockwise loop (hysteresis). What is the usual explanation?
+* The effect lags behind the plasma concentration
+- Tolerance develops, so the effect decreases over time at the same concentration
+- The assay for the concentrations is not valid at low concentrations
+- The drug has a shorter half-life than the sampling interval
+E: Effect-compartment or indirect-response models describe the delay. A clockwise loop suggests tolerance instead.
+
+=== A- single
+Q: What does a clockwise hysteresis loop in an effect-versus-concentration plot suggest?
+* Tolerance: less effect at the same concentration later on
+- A delay between the plasma concentrations and the effect site
+- An active metabolite that builds up over time and adds to the effect
+- Perfect correlation between the concentration and the effect
+E: The same concentration gives a higher effect on the rising limb than on the falling limb.
+
+=== A single
+Q: In an oncology trial of a monoclonal antibody, patients with higher exposure survive longer. Why is caution needed before concluding that a higher dose helps?
+* Sicker patients often clear the antibody faster (confounding)
+- Higher exposure always causes more toxicity, which hides any benefit
+- Exposure-response analyses are only valid in healthy volunteer studies
+- Survival cannot be used as an endpoint in any exposure-response analysis
+E: Disease burden and cachexia increase clearance and worsen prognosis. Multi-dose randomised data or careful adjustment are needed to separate the effects.
+
+=== A single
+Q: Under ICH E14 and its Q&As, what can concentration-QTc modelling of early-phase data do?
+* Replace a thorough QT study, if quality conditions are met
+- Replace all ECG monitoring in Phase III for every new drug in development
+- Show efficacy, since QTc is a validated surrogate for clinical benefit
+- Only describe QTc after approval, in Phase IV studies
+E: High-quality ECGs and exposures above the therapeutic range (or a positive control strategy) are needed to rule out a relevant effect.
+
+@topic PK Data & Reporting
+
+=== E single
+Q: Which SDTM domains hold PK concentrations and PK parameters?
+* PC holds the concentrations; PP holds the derived parameters
+- PK holds the concentrations; PD holds the derived parameters
+- LB holds the concentrations; VS holds the derived parameters
+- EX holds the concentrations; PC holds the derived parameters
+E: RELREC can link each PP parameter to the PC concentrations used to calculate it.
+
+=== E+ single
+Q: Concentrations below the limit of quantification were set to 0 for the arithmetic mean. Why can these zeros not be used for a geometric mean?
+* The logarithm of 0 is undefined
+- Geometric means ignore values below 1
+- Zeros make the geometric mean negative
+- Geometric means only use the first and last values
+E: Tables usually report the number of BLQ values at each time point and follow the SAP's rule for each statistic.
+
+=== M single
+Q: Which R package is widely used for non-compartmental analysis (NCA)?
+* PKNCA
+- admiral
+- rtables
+- xportr
+E: PKNCA calculates NCA parameters with documented rules for BLQ values, lambda z selection and intervals. admiral derives ADaM datasets, including ADPC.
+
+=== M single
+Q: A 2-hour sample is drawn at 2 h 40 min. How should this be handled?
+* Use the actual time in the NCA, and flag the time deviation
+- Use the nominal time of 2 hours in the NCA, since the deviation is small
+- Remove the sample from all analyses, since it was taken outside the plan
+- Average it with the 3-hour sample to create an on-time value
+E: Actual times give correct parameters. Large deviations are listed, and the SAP may exclude them from summaries by nominal time.
+
+=== M+ single
+Q: Why are PK parameters often dose-normalised (for example AUC/dose) in a multiple-dose-level study?
+* To compare exposure across doses and check proportionality
+- To remove the between-subject variability from the PK parameters
+- Because regulators do not accept AUC values without units of dose
+- To turn the parameters into a measure of bioavailability
+E: If dose-normalised AUC is similar across doses, exposure increases proportionally with dose.
+
+%category pkpd
+%prefix PKPO
+
+@topic Non-Compartmental Analysis
+
+=== E open
+Q: Explain the main NCA parameters to a new team member and how each is derived.
+A: Cmax and Tmax (observed highest concentration and its time), AUClast (trapezoidal rule to the last measurable concentration, often linear-up log-down), lambda z (log-linear regression on the terminal phase, at least three points, excluding Cmax, checked by adjusted R²), half-life (0.693 / lambda z), AUCinf (AUClast + Clast / lambda z, with % extrapolated), CL/F (dose / AUCinf) and Vz/F (CL/F / lambda z); at steady state AUCtau, Cmin or Ctrough, Cavg and the accumulation ratio. A strong answer mentions actual vs nominal times and BLQ rules.
+
+=== M open
+Q: How would you QC an NCA output produced by another programmer or by software such as PKNCA or Phoenix?
+A: Independent calculation of key parameters for a sample of profiles (or all), checking the rules in the SAP: BLQ handling, actual times, lambda z selection and its acceptance criteria, % extrapolated limits, exclusions and their reasons; comparing listings of parameters and flags; reviewing individual plots for odd profiles (double peaks, missing samples, pre-dose concentrations); confirming units and dose normalisation; tracing parameters back to PC records.
+
+@topic Bioequivalence & Dose Proportionality
+
+=== M open
+Q: Describe the statistical analysis of a standard two-way crossover bioequivalence study.
+A: Log-transform AUC and Cmax; fit a linear (mixed) model with sequence, period and treatment as fixed effects and subject within sequence as random (or fixed) effect; estimate the difference in log means and its 90% CI; back-transform to the geometric mean ratio and CI; compare with 80.00–125.00%. Report within-subject CV. Discuss handling of dropouts, pre-dose concentrations above 5% of Cmax, outliers, and highly variable or narrow therapeutic index drugs.
+
+@topic Population PK & Modelling
+
+=== A open
+Q: How would you build a population PK analysis dataset from SDTM, and what are the common pitfalls?
+A: Combine dosing (EX) and concentration (PC) records into one time-ordered dataset per subject with ID, TIME (actual time since first dose), AMT, DV (often log-transformed), EVID, MDV, CMT and covariates (weight, age, sex, renal and hepatic function, co-medications) with time-varying handling; BLQ flags and M3-style information; dose times and missing doses. Pitfalls: wrong time zones or dates, duplicated records, doses missing before samples, unit inconsistencies, wrong ordering of simultaneous dose and sample, undocumented exclusions. Follow the CDISC ADPPK guidance and keep traceability.
+
+=== M open
+Q: Explain to a clinical team what a population PK model tells them and what it does not.
+A: It describes typical exposure, how much it varies between patients, and which factors (weight, renal function, interacting drugs) change it; it supports dose recommendations and simulations of untested scenarios. It does not by itself prove that exposure differences matter clinically (that needs exposure-response), it depends on model assumptions and data quality, and extrapolation beyond the studied range is uncertain.
+
+@topic Pharmacodynamics & Exposure-Response
+
+=== A open
+Q: How would you use exposure-response analysis to support the dose of a new drug, and what can go wrong?
+A: Choose exposure metrics (AUC, Cmin, Cavg) linked to mechanism; model efficacy and safety endpoints against exposure (Emax, logistic, time-to-event); use data across several doses to separate exposure from confounders; simulate the benefit-risk of candidate doses and subgroups. Pitfalls: confounding by disease severity (especially for antibodies), exposure measured after the outcome, narrow exposure ranges from a single dose, ignoring time-varying exposure, and overfitting.
+
+@topic PK Data & Reporting
+
+=== E open
+Q: What goes into a PK concentration summary table, and which rules must be agreed with the pharmacokineticist?
+A: Summaries by treatment or dose and nominal time: n, number BLQ, arithmetic mean, SD, CV%, geometric mean, geometric CV%, median, min, max. Rules: BLQ handling for each statistic (0 for arithmetic means, excluded for geometric means), which samples are excluded (time deviations, vomiting, protocol deviations), rounding and significant figures, units, and how pre-dose samples are shown. Consistency with the PK population definition and with figures of mean profiles (linear and log scale).
+
+@topic PK Fundamentals
+
+=== E open
+Q: Explain clearance, volume of distribution and half-life, and how they relate.
+A: Clearance (CL) is the volume of plasma cleared of drug per unit time and determines exposure (AUC = F × dose / CL) and steady-state levels; volume of distribution (V) relates the amount in the body to the plasma concentration and reflects how widely the drug distributes; half-life follows from both: t½ = 0.693 × V / CL. Half-life sets the time to steady state and the dosing interval; CL sets the dose rate needed for a target exposure.
+
+=== M open
+Q: A drug has a half-life of 36 hours and is dosed once daily. What does that mean for the design of a multiple-dose study and its PK sampling?
+A: Steady state takes about 4–5 half-lives (roughly a week), so trough samples over the first week confirm it before intensive sampling; accumulation is substantial (ratio about 1 / (1 − 0.5^(24/36)), roughly 2.7), so exposure at steady state is much higher than after the first dose, which matters for safety margins; the terminal phase after the last dose needs sampling for several days to estimate lambda z; a loading dose may be considered.
+
+=== A open
+Q: How would you explain to a clinical team why a drug shows more-than-proportional exposure increases at higher doses, and what it means for dosing?
+A: Likely saturable elimination (or saturable first-pass metabolism or protein binding): as concentrations rise, clearance falls, so AUC rises more than proportionally and the half-life lengthens. Consequences: small dose increases can cause large exposure and toxicity changes, steady state takes longer, interactions and patient factors have bigger effects, and therapeutic drug monitoring or careful titration may be needed. Support with dose-normalised exposure plots and a power-model or nonlinear PK analysis.
+
+@topic Non-Compartmental Analysis
+
+=== A open
+Q: Several subjects have double peaks, sparse terminal phases or pre-dose concentrations above the limit of quantification. How do you handle these in NCA and reporting?
+A: Double peaks (enterohepatic recycling or absorption windows): report observed Cmax and Tmax, choose lambda z points from the true terminal phase only. Sparse terminal phases: apply the SAP's acceptance criteria (number of points, adjusted R², span) and exclude lambda z-based parameters when not met. Pre-dose concentrations: investigate (carryover, sampling time, sample mix-up); in crossover or multiple-dose studies follow the rules (for example pre-dose above 5% of Cmax in bioequivalence studies leads to exclusion). List all such cases and decisions.
+
+@topic Bioequivalence & Dose Proportionality
+
+=== E open
+Q: What does it mean for two formulations to be bioequivalent, and why does it matter?
+A: Their rate and extent of absorption (Cmax and AUC) are similar enough that no clinically relevant difference in efficacy or safety is expected: the 90% CI of the test/reference geometric mean ratio lies within 80.00–125.00%. It lets generic products and new formulations rely on the original clinical evidence without repeating efficacy trials.
+
+=== A open
+Q: A bioequivalence study fails on Cmax but passes on AUC. What could explain it, and what would you do next?
+A: Possible explanations: a real difference in absorption rate (dissolution), high within-subject variability with too few subjects, outliers, sampling times too sparse around Tmax, or period or sequence effects. Next steps: check the data and the analysis (sequence, period, dropouts, pre-dose concentrations), estimate the within-subject CV, consider whether reference scaling applies for a highly variable drug, review formulation and dissolution data, and if needed redesign with a replicate design or larger sample size. Post-hoc exclusion of outliers to pass is not acceptable.
+
+@topic Population PK & Modelling
+
+=== E open
+Q: What is the difference between non-compartmental analysis and population PK modelling?
+A: NCA computes parameters directly from each subject's observed concentration-time profile with few assumptions; it needs rich sampling and describes exposure in the studied conditions. Population PK fits a (compartmental) model to all subjects' data at once, estimating typical parameters, variability and covariate effects; it can use sparse data and predict exposure for new doses or populations, but it depends on model assumptions.
+
+@topic Pharmacodynamics & Exposure-Response
+
+=== E open
+Q: What is an exposure-response analysis, and what questions does it answer in drug development?
+A: It relates a measure of drug exposure (AUC, Cmax, Cmin) to an efficacy or safety outcome. It helps choose and justify doses, supports dose adjustments for subgroups with different exposure, shows whether higher exposure brings more benefit or more toxicity, and supports labelling decisions and regulatory review.
+
+=== M open
+Q: What are the main differences between a direct-effect (Emax) model and an indirect-response model for PD?
+A: A direct-effect model links the effect to the concentration at the same time (or at an effect site), with EC50 and Emax; an indirect-response model describes the drug as stimulating or inhibiting the production or loss of a response variable with its own turnover (for example a biomarker), so the effect is delayed and depends on the turnover rate. Indirect models explain delayed effects and hysteresis that direct models cannot.
+
+@topic PK Data & Reporting
+
+=== M open
+Q: How do you handle concentrations below the limit of quantification in concentration tables and figures?
+A: Follow the SAP: commonly set BLQ to 0 for arithmetic summaries before the first quantifiable concentration, treat embedded or trailing BLQ values as missing or 0 according to the rule, exclude them from geometric statistics, report the number of BLQ values per time point, flag statistics that should not be shown (for example mean below LLOQ or fewer than 3 values), and on log-scale figures omit zeros. Keep listings with the original BLQ results.
+
+=== A open
+Q: Describe the datasets and traceability you need from SDTM to the PK parameters reported in the CSR.
+A: SDTM EX (doses and times) and PC (concentrations with actual times, LLOQ, BLQ flags), ADaM ADPC (analysis-ready concentrations with actual and nominal times relative to dose, exclusion flags and reasons) and ADPP or a PP-based dataset (parameters with the rules used), RELREC or flags to show which concentrations were used for lambda z and each parameter, define.xml documenting the NCA method and software, and the PK analysis plan. Outputs should be reproducible from these datasets alone.
+
+%category pkpd
+%source QuantSkill v2.3 seed
+%prefix PKP
+
+@topic Non-Compartmental Analysis
+
+=== M single
+G: ps:errors
+Q: The NCA output has AUCinf missing for 20% of participants, while AUClast is available for everyone. What is the most likely reason?
+* Lambda z could not be estimated under the rules (too few points, poor fit)
+- AUCinf is only calculated for participants who have no BLQ values at all
+- Those participants were dosed twice, so the software refused to extrapolate
+- The concentration units differ between participants, so AUCinf was set to missing
+E: AUCinf needs lambda z to extrapolate beyond the last measurable concentration. When the terminal phase does not meet the rules (minimum number of points, adjusted R-squared, span), it is not reported, as it should be.
+
+=== M+ single
+G: ps:ambiguity
+Q: The SAP says NCA uses "actual sampling times", but some records have only nominal times because the actual time was not recorded. What do you do?
+* Check the SAP and PK plan for a fallback; if none, propose nominal times, flagged
+- Drop the records without an actual time from the NCA without telling anyone
+- Use nominal times for every record in the study, so that all of them are consistent
+- Estimate the missing actual times from the average delay at all of the other sampling times
+E: A fallback is common (nominal time when actual is missing), but it must be documented and the affected records flagged and listed, since it changes the parameters.
+
+@topic PK Data & Reporting
+
+=== A- single
+G: ps:troubleshooting
+Q: During QC, Cmax in your output differs from the bioanalytical report for three participants, and matches for all the others. What do you check first?
+* Whether those samples were reassayed, and which result the rules say to use
+- Whether your software calculates Cmax with a log-linear interpolation for them
+- Whether the three participants are in a different dose group from the others
+- Whether the bioanalytical report rounds concentrations to 3 significant figures
+E: A difference limited to a few participants points to record-level issues such as repeat analyses, reassays, sample identifications or units, not to a global method difference.

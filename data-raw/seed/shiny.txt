@@ -1,0 +1,503 @@
+%category shiny
+%prefix SHY
+
+@topic Shiny Basics
+
+=== E single
+Q: What are the two core components of every Shiny app?
+* A UI definition and a server function
+- A model object and a controller function
+- A reactive database and an HTTP API
+- An HTML template and a CSS stylesheet
+E: The UI describes the page, and the server function (run once per session) defines the reactive logic.
+
+=== E single
+Q: How do you read the current value of an input with id `n` in the server?
+* `input$n`
+- `output$n`
+- `session$n`
+- `getInput("n")`
+E: `input` is a read-only, reactive list of input values. Outputs are assigned to `output$...`.
+
+=== E single
+Q: Which pair displays a ggplot produced in the server?
+* `plotOutput("p")` in the UI, `output$p <- renderPlot(...)` in the server
+- `renderPlot("p")` in the UI, `output$p <- plotOutput(...)` in the server
+- `ggplotOutput("p")` in the UI, `output$p <- renderGG(...)` in the server
+- `uiOutput("p")` in the UI, `output$p <- renderTable(...)` in the server
+E: Each `*Output()` placeholder in the UI pairs with a `render*()` function assigned to the same id.
+
+=== E single
+Q: What type is `input$n` for `sliderInput("n", "N", min = 1, max = 100, value = 50)`?
+* Numeric
+- Character
+- Factor
+- List
+E: Sliders return numbers (or a length-2 vector for ranges). Text inputs return character strings.
+
+=== E single
+Q: How do you run a Shiny app stored in the folder `myapp/`?
+* `shiny::runApp("myapp")`
+- `source("myapp/app.R")`
+- `rmarkdown::render("myapp")`
+- `rsconnect::deployApp("myapp")`
+E: `runApp()` looks for `app.R` (or `ui.R`/`server.R`) in the folder.
+
+=== E single
+Q: What is the value of an `actionButton()` input?
+* An integer that increases by one on every click
+- TRUE while the button is pressed, FALSE otherwise
+- The button's label, as a character string
+- NULL until clicked, then TRUE for the rest of the session
+E: The actual value rarely matters. Its change is what triggers `observeEvent()` or `bindEvent()`.
+
+=== E single
+Q: What is bslib used for?
+* Bootstrap 5 theming and layouts such as `page_sidebar()` and `card()`
+- Connecting Shiny apps to SQL databases through a pooled connection
+- Unit testing Shiny apps and modules without a browser
+- Deploying apps to Posit Connect and shinyapps.io
+E: bslib provides the modern theming and layout system for Shiny and R Markdown.
+
+@topic Reactivity
+
+=== E single
+Q: What does `reactive()` create?
+* A cached expression that recomputes when its dependencies change
+- An observer that runs immediately and is used for side effects
+- A static value that is computed once when the app first starts up
+- A new input widget whose value can be set from the server
+E: Reactive expressions are lazy and cached, and they return values to other reactive consumers.
+
+=== M single
+Q: What is the key difference between `reactive()` and `observe()`?
+* `reactive()` returns a cached value lazily; `observe()` runs eagerly for effects
+- `observe()` caches a value lazily; `reactive()` runs eagerly for its side effects
+- They are identical; `observe()` is simply the older name for `reactive()`
+- `reactive()` can read only one input, while `observe()` can read several
+E: Use reactives to compute values and observers to do things (update inputs, write files, show notifications).
+
+=== M single
+Q: When should you use `eventReactive()` rather than `observeEvent()`?
+* When you need a **value** that updates only when an event fires
+- When you need a side effect, such as a notification, on each event
+- When the event comes from an action button inside a module
+- Never: they are interchangeable apart from their argument order
+E: Both ignore dependencies other than the event, but only `eventReactive()` produces a value. The modern equivalent is `bindEvent()`.
+
+=== M single
+Q: What does `isolate(input$x)` do?
+* Reads the current value without creating a reactive dependency on it
+- Makes `input$x` read-only so that observers and updates cannot change it
+- Stops the value of `input$x` from being sent to the server
+- Evaluates the expression in a separate background process
+E: Changing `input$x` later will not invalidate the surrounding reactive context.
+
+=== M single
+Q: What does `req(input$file)` do at the top of a render function?
+* Silently stops the render while the value is missing
+- Raises a visible error message in place of the output
+- Waits in a loop until the file has finished uploading
+- Marks the input as required with an asterisk in the UI
+E: `req()` prevents cascades of errors while inputs are not ready yet.
+
+=== M single
+Q: How does `validate(need(nrow(df()) > 0, "No rows match the filters"))` behave?
+* The output shows the message instead of its normal content
+- The message is written to the R console as a warning only
+- The whole app stops and shows the message in a modal dialog
+- `validate()` returns FALSE, and the render continues as normal
+E: `validate()` produces a special silent error that Shiny displays as a message in the output.
+
+=== M single
+Q: What is the difference between `reactiveVal()` and `reactiveValues()`?
+* `reactiveVal()` holds one value (`rv()`/`rv(new)`); `reactiveValues()` holds several
+- `reactiveValues()` is deprecated and should be replaced by `reactiveVal()` everywhere
+- `reactiveVal()` cannot store data frames, only scalars such as numbers and strings
+- Only `reactiveValues()` invalidates its dependants when a value is changed
+E: Both are reactive sources you can write to from observers.
+
+=== M single
+Q: When `input$n` changes, how many times is "computing" printed? (Both outputs are visible.)
+```r
+r <- reactive({ message("computing"); input$n * 2 })
+output$a <- renderText(r())
+output$b <- renderText(r() + 1)
+```
+* Once
+- Twice
+- Zero times
+- Three times
+E: Reactive expressions cache their value. Both outputs reuse the single recomputation.
+
+=== M order
+Q: Order what happens after a user changes an input.
+1. The browser sends the new input value to the server
+2. Reactive expressions and outputs that depend on it are invalidated
+3. During the flush cycle, invalidated observers and outputs re-execute, pulling fresh reactive values
+4. The new output values are sent back and rendered in the browser
+E: Shiny's push–pull model: inputs push invalidation, and outputs pull values when they re-execute.
+
+=== M single
+Q: What does the error "Operation not allowed without an active reactive context" mean?
+* A reactive was read outside a reactive consumer, e.g. in the server body
+- Two outputs in the UI share the same id, so one of them cannot be rendered
+- The browser session has disconnected from the R process
+- A module server was called without passing it an id
+E: Read reactives inside `reactive()`, `observe()` or `render*()`, or wrap the read in `isolate()`.
+
+=== A single
+Q: An observer reads `input$a` and unconditionally calls `updateNumericInput(session, "a", value = input$a + 1)`. What is the risk?
+* A feedback loop: each update changes `input$a` and re-triggers the observer
+- None: updates made inside observers are ignored by the reactive graph
+- The app fails at start-up, because inputs cannot be updated from observers
+- `input$a` becomes NULL, because the update clears the input's value
+E: Guard such updates with conditions or `isolate()`, or restructure them so that the observer is not triggered by its own output.
+
+=== A single
+Q: What does `bindEvent()` do?
+* Makes a reactive or render respond only to the given event(s)
+- Binds a JavaScript DOM event to an R callback function
+- Caches the output of a render function across sessions
+- Debounces an input so that it updates at most once per second
+E: `x |> bindEvent(input$go)` is the modern, composable alternative to `eventReactive()` and `observeEvent()`.
+
+=== A single
+Q: A plot in an inactive tab does not update until the user opens the tab. Why?
+* Hidden outputs are suspended by default (`suspendWhenHidden = TRUE`)
+- It is a known bug in `tabsetPanel()` that affects plot outputs
+- Outputs in hidden tabs are deleted and re-created each time they are shown
+- `renderPlot()` only runs once per session, when the app starts
+E: Suspending hidden outputs saves computation. Usually this is what you want.
+
+=== A single
+Q: What does `debounce(reactive(input$text), 500)` achieve?
+* It reacts only after the value has been stable for 500 ms
+- It limits the text input to a maximum of 500 characters
+- It caches the value of the reactive for 500 seconds
+- It re-runs the reactive every 500 ms while the app is open
+E: `throttle()` fires at most once per interval during changes, while `debounce()` waits for a quiet period.
+
+@topic Modules & Architecture
+
+=== M single
+Q: Why does module UI wrap ids with `ns <- NS(id)`, as in `actionButton(ns("go"), "Go")`?
+* So that several instances of a module don't collide on ids
+- So that the inputs load faster when the page is rendered
+- So that the input ids are encrypted before being sent
+- Because `actionButton()` refuses ids without a prefix
+E: Namespacing prefixes ids (e.g. `"counter1-go"`), so each module instance is isolated.
+
+=== M single
+Q: Inside the module's server function, how do you read the button created with `ns("go")` in the module UI?
+* `input$go`
+- `input[[ns("go")]]`
+- ``input$`counter1-go` ``
+- `session$ns$go`
+E: `moduleServer()` gives you a namespaced `input`, so you use the un-prefixed id.
+
+=== A single
+Q: In a module server, `output$ui <- renderUI(textInput("name", "Name"))` renders correctly, but `input$name` is always NULL in that module. Why?
+* Server-side UI ids must be namespaced with `session$ns("name")`
+- `renderUI()` can only create outputs and static HTML, never new inputs
+- Text inputs are not supported inside Shiny modules
+- The value must be read with `isolate(input$name)`
+E: `renderUI()` inside modules must use `session$ns()`, otherwise the input lives in the global namespace.
+
+=== A single
+Q: What is the correct way to pass reactive data into a module so that it updates when the data changes?
+* Pass the reactive itself (`data = filtered`) and call `data()` inside
+- Pass the evaluated value (`data = filtered()`) as a module argument
+- Store the data in a global variable with `<<-` and read it in the module
+- Re-create the module with `removeUI()`/`insertUI()` on every change
+E: Passing `filtered()` evaluates it once, so the module would never see later updates.
+
+=== M single
+Q: Where should you load a large, static dataset that every user of the app needs?
+* Outside the server function, so it loads once per R process
+- Inside the server function, so each user gets a fresh copy
+- Inside every render function that needs the data
+- Inside the UI definition, so the browser caches it
+E: Code outside `server` runs once per process, and code inside `server` runs once per session.
+
+=== A single
+Q: A counter variable is defined at the top level of app.R and modified with `<<-` inside the server function. What happens with several users?
+* It is shared across all sessions in that R process
+- Each user session gets its own independent copy
+- It is reset to its initial value after every click
+- Shiny throws an error, because `<<-` is not allowed
+E: Per-session state belongs inside the server function (e.g. `reactiveVal()`).
+
+=== M single
+Q: Why is `updateSelectInput()` often preferable to re-rendering the whole input with `renderUI()`?
+* It updates the existing widget in place, keeping its state without flicker
+- `renderUI()` cannot create select inputs, only text and numeric inputs
+- `updateSelectInput()` works without a `session` object, so it is much simpler
+- There is no difference; both destroy and re-create the widget
+E: Re-rendering destroys and re-creates the DOM element and its binding. Updates are lighter and more predictable.
+
+=== M single
+Q: What does a `conditionalPanel()` condition use?
+* A JavaScript expression evaluated in the browser, e.g. `"input.show == true"`
+- An R expression evaluated on the server, e.g. `input$show == TRUE`
+- A CSS selector that matches the checked input element, such as `"#show:checked"`
+- A SQL-like clause evaluated by Shiny, e.g. `"WHERE show = 1"`
+E: The condition runs client-side (note `input.x`, not `input$x`), so it responds instantly without a server round trip.
+
+=== M single
+Q: What does `input$file` contain after a `fileInput()` upload?
+* A data frame with `name`, `size`, `type` and `datapath` columns
+- The contents of the uploaded file as a single character string
+- An open connection to the uploaded file, ready for `readLines()`
+- Only the original name of the file on the user's computer
+E: Read the uploaded file from `datapath`. The original `name` is informational only.
+
+=== M single
+Q: What does `downloadHandler()` need?
+* A `filename` and a `content` function that writes to its `file` argument
+- Only the path to an existing file on the server that should be sent to the user
+- A URL from which the browser downloads the file directly
+- A reactive that returns the data frame to be downloaded as CSV
+E: `content(file)` writes to a temporary path that Shiny then streams to the browser.
+
+@topic Performance, Async & Testing
+
+=== A single
+Q: What does `bindCache()` do?
+* Caches a result keyed on values you choose, optionally across sessions
+- Stores user inputs in the browser so that they survive a page reload
+- Caches static files such as images and CSS in the browser
+- Makes every reactive in the app lazy and cached by default
+E: Caching is effective for expensive plots and queries with repeated inputs. Choose the cache scope deliberately (app or session).
+
+=== A single
+Q: A long computation (about 30 s) in one session blocks **all** users of the same R process. What is the modern Shiny remedy?
+* Run it with `ExtendedTask` (promises with future/mirai)
+- Increase the session timeout on the server
+- Add `Sys.sleep()` calls so that other sessions get a turn
+- Move the computation into a `renderUI()` call
+E: R is single-threaded. ExtendedTask (Shiny ≥ 1.8.1) runs work in the background without blocking the event loop.
+
+=== A single
+Q: With `ExtendedTask`, how does an output get the computed value?
+* `task$invoke()` in an observer starts it; outputs read `task$result()`
+- `task$invoke()` blocks and returns the value directly to the output
+- The task writes a global variable that outputs poll every second
+- Outputs call `future::value()` inside `renderPlot()` to wait for it
+E: `invoke()` starts the work and returns immediately. `result()` is reactive and reflects running, success or error states.
+
+=== M multi
+Q: Which changes typically improve the performance of a slow Shiny app? Select all that apply.
+* Cache expensive results (`bindCache()`, memoise)
+* Load and pre-process static data once, outside the server function
+* Pre-aggregate data or query a faster backend (duckdb, arrow, a database)
+- Wrap the whole UI in a single `renderUI()`
+- Replace reactives with many observers that write globals via `<<-`
+E: Do less work, do it once, and do it in the right place. Excessive `renderUI()` and global state usually hurt.
+
+=== M single
+Q: What is `shiny::testServer()` for?
+* Testing server logic and modules without launching a browser
+- Load-testing an app by simulating many concurrent users
+- Taking screenshots of the UI and comparing them to baselines
+- Testing the JavaScript handlers that an app registers
+E: `testServer()` is fast and suits unit tests. shinytest2 covers end-to-end browser testing.
+
+=== M single
+Q: What does shinytest2 do?
+* Drives the app in a headless browser and compares snapshots
+- Checks the app's R code against a style guide
+- Measures the complexity of the app's reactive graph
+- Deploys the app to a staging server where testers check it manually
+E: shinytest2 (built on chromote) records interactions and detects regressions end to end.
+
+=== A single
+Q: What is reactlog used for?
+* Visualising the reactive graph and invalidations to debug updates
+- Logging every HTTP request that the app receives, for later auditing
+- Recording user sessions for usage analytics and heatmaps
+- Profiling the memory used by each reactive expression
+E: Enable it with `reactlog::reactlog_enable()`, then press Ctrl/Cmd+F3 in the running app.
+
+@topic JavaScript Interop & Security
+
+=== A single
+Q: What is `session$sendCustomMessage("type", data)` used for?
+* Sending data to a JS handler registered with `Shiny.addCustomMessageHandler()`
+- Sending an email notification to the user who owns the current session
+- Writing a structured, timestamped message to the server log for auditing
+- Updating an input value on the client without waiting for a server round trip
+E: Custom messages are the server-to-client channel, and `Shiny.setInputValue()` is the client-to-server channel.
+
+=== A single
+Q: Why call `Shiny.setInputValue("clicked", id, {priority: "event"})` in JavaScript?
+* So every call counts as a new event, even if the value is unchanged
+- So the value reaches the server faster than a normal input update
+- So the input is marked as required before the form can be submitted
+- So the value is excluded from bookmarks and server logs
+E: By default, Shiny ignores sets that do not change the value. Event priority is essential for clicks.
+
+=== M single
+Q: Why is `eval(parse(text = input$expr))` dangerous in a deployed app?
+* Any user can run arbitrary R code on the server
+- It is slow because the code is parsed on every call
+- It only works when the app runs on a local machine
+- It breaks reactivity because `parse()` is not reactive
+E: Never evaluate user-supplied code. Map user choices to whitelisted operations instead.
+
+%source QuantSkill v2.3 seed
+
+@topic UI, HTML & Dependencies
+
+=== E single
+Q: What does `tags$div(class = "card", tags$h3("AE summary"))` create in Shiny?
+* An HTML tag object: a div of class "card" containing an h3 heading
+- A reactive output that updates the card whenever an input changes
+- A CSS rule that styles every element with the class "card" on the page
+- A Bootstrap component that only works inside `fluidPage()`
+E: Shiny UIs are trees of htmltools tag objects. Printing one in the console shows the HTML it produces.
+
+=== E+ single
+Q: Where should an app's own `styles.css` and `app.js` files go so that the browser can load them?
+* In the app's `www/` folder, referenced by relative path (`tags$link(href = "styles.css")`)
+- In the same folder as `app.R`, where Shiny serves every file automatically to the browser
+- In `R/`, where Shiny sources them together with the helper functions
+- In the user's home directory, where the browser caches static files
+E: Shiny serves `www/` as the web root. In a package, an `htmlDependency()` is the cleaner way to ship such files.
+
+=== M single
+Q: What is `htmltools::htmlDependency()` for?
+* Declaring a CSS or JS library (name, version, files) so it is added to the page once
+- Listing the R packages that the app needs, so that Connect can install them
+- Loading another Shiny app inside the current one as a dependency
+- Making an output depend on an input, like `req()` does for the render functions of an app
+E: Dependencies attached to tags travel with them, so a component brings its CSS and JS wherever it is used.
+
+=== M+ single
+Q: Two components on a page ship different versions of a JavaScript library with the same dependency name. What does htmltools do when it renders the page?
+* It keeps a single copy, the one with the highest version
+- It loads both versions, and the one loaded last wins in the browser
+- It stops with an error, because duplicated dependencies are not allowed
+- It keeps the version of the component that appears first in the UI
+E: `resolveDependencies()` removes duplicates by name. `suppressDependencies()` removes one entirely, for example to replace Bootstrap.
+
+=== M single
+Q: What does `bslib::bs_theme(primary = "#0F766E", base_font = font_google("Inter"))` do?
+* Builds a Bootstrap theme from Sass variables for the page's colours and fonts
+- Writes a CSS file to `www/`, which must then be linked from the UI by hand
+- Changes the colours of ggplot2 plots only, not the rest of the user interface
+- Applies the theme to every Shiny app running on the same server
+E: Themes are compiled from Sass, so one variable changes every component consistently. `bs_themer()` lets you preview changes live.
+
+=== M- single
+Q: After the page has loaded, how does the browser exchange inputs and outputs with the R process?
+* Over a WebSocket connection; each browser tab has its own session
+- By reloading the whole page each time an input changes
+- Through a shared file on the server that both sides read and write
+- Through HTTP requests that the browser sends every few seconds to poll for outputs
+E: Inputs flow to R and outputs and messages flow back through the socket, which is why a dropped connection greys the page out.
+
+@topic JavaScript Interop & Security
+
+=== A- single
+Q: In a custom Shiny input binding, which method tells Shiny when to read the input's value again?
+* `subscribe`, which calls the callback when the element changes
+- `find`, which returns the elements that use the binding
+- `getValue`, which returns the current value of the element
+- `initialize`, which runs once when the element is created
+E: `getValue` says what the value is, and `subscribe` says when it changed. A binding is registered with `Shiny.inputBindings.register()`.
+
+=== A single
+Q: How does `updateTextInput()` on the server reach a custom input in the browser?
+* Via `session$sendInputMessage()`, handled by the binding's `receiveMessage`
+- Through `session$sendCustomMessage()`, handled by any registered message handler
+- By re-rendering the input with `renderUI()` and replacing it in the page
+- By writing to a reactive value that the browser polls every second
+E: Update functions send a message to one input id. The binding decides how to apply it, then usually triggers its change event.
+
+=== A single
+Q: A custom text input sends a value to the server on every key press and floods it with recomputations. What is the binding-level fix?
+* Return a debounce policy from `getRatePolicy` (and pass `true` to the callback)
+- Call `Shiny.setInputValue()` with `{priority: "event"}` on every key press instead
+- Wrap the server code that reads the input in `isolate()`
+- Replace the input with `renderUI()`, which re-renders only once per second
+E: Rate policies (debounce or throttle) keep the input responsive in the browser while sending values only when typing pauses.
+
+=== A single
+Q: A table output is rebuilt with `renderUI()` every time a filter changes, and users lose their scroll position and selections. What is a better approach?
+* Keep the element and update its contents with an update function, proxy or custom message
+- Wrap the `renderUI()` call in `isolate()`, so that it never re-renders again
+- Move the `renderUI()` call into `global.R`, so that it runs only once
+- Add `Sys.sleep()` before `renderUI()`, so that the browser has enough time to keep its state
+E: Re-rendering replaces the DOM. Updating it in place (for example with `DT::dataTableProxy()`) keeps state and is cheaper.
+
+=== A single
+Q: Which JavaScript event lets you run code once the Shiny session is ready to exchange messages?
+* `$(document).on('shiny:connected', ...)`
+- `$(document).on('shiny:disconnected', ...)`
+- `window.onload = ...`
+- `$(document).on('shiny:value', ...)`
+E: `shiny:inputchanged`, `shiny:value` and `shiny:busy` are other events that let JavaScript react to the session's life cycle.
+
+=== M+ single
+Q: The browser console shows `Uncaught TypeError: Shiny.setInputValue is not a function` when your script runs at page load. What is the likely cause?
+* The script runs before Shiny is initialised; run the code after `shiny:connected`
+- `setInputValue` was removed from Shiny and must be replaced by `Shiny.onInputChange`
+- The script must be written in TypeScript rather than plain JavaScript
+- The input id contains a dash, which `setInputValue` does not accept
+G: ps:errors
+E: Reading the console message literally ("is not a function" yet) points to timing. Waiting for the connected event, or responding to a user action, fixes it.
+
+%category shiny
+%prefix SHYO
+
+@topic UI, HTML & Dependencies
+
+=== E open
+Q: How do you add your own CSS to a Shiny app, and how do you find which CSS rule styles an element?
+A: Put the file in `www/` and link it (`tags$link(rel = "stylesheet", href = "styles.css")`) or use `includeCSS()`; in a package, ship it with `htmlDependency()`; with bslib, prefer theme variables and `bs_add_rules()`. Use the browser's developer tools (inspect element) to see the applied rules and their specificity, test changes live, and then write targeted selectors rather than `!important` everywhere.
+
+=== M open
+Q: You are building an internal package of Shiny UI components. How do you ship their CSS and JavaScript?
+A: Put assets in `inst/` and declare them with `htmltools::htmlDependency()` (name, version, src, script, stylesheet), attach them to the component tags so they travel with them, version them so that duplicates resolve to the newest, avoid global CSS leaks (namespaced classes), use bslib or Sass variables for theming, and test the components (rendered HTML snapshots, shinytest2).
+
+=== A open
+Q: Explain how you would build a custom Shiny input from an existing JavaScript widget, and the pitfalls.
+A: Create the HTML markup in R (with its dependencies), write an input binding in JavaScript (find, getValue, setValue, subscribe and unsubscribe, receiveMessage, optionally getRatePolicy and getType with a matching server-side input handler), register it, and provide an `update*` function that calls `session$sendInputMessage()`. Pitfalls: initialisation timing, memory leaks from unremoved event listeners, flooding the server without a rate policy, serialising complex values, module namespacing of ids and testing in several browsers.
+
+%category shiny
+%source QuantSkill v2.3 seed
+%prefix SHY
+
+@topic Modules & Architecture
+
+=== M single
+G: ps:troubleshooting
+Q: In a module, `input$dose` is always NULL in the module's server function, although the slider is visible in the app. What is the most likely cause?
+* The module's UI created the slider with `"dose"` instead of `ns("dose")`
+- The module server was called with `callModule()`, which cannot read slider inputs
+- Sliders only send their values after the user moves them for the first time
+- The slider's `value` argument was missing, so its value is NULL until it is set
+E: Inside a module, the server reads namespaced ids (for example `dose_panel-dose`). An id created without `ns()` lives in the global namespace, so the module never sees it.
+
+@topic Reactivity
+
+=== M single
+G: ps:errors
+Q: When the app starts, an output shows a red error "argument is of length zero" for a moment, then works once the user picks a study. What is the fix?
+* Add `req(input$study)` at the top of the render function
+- Wrap the whole render function in `try()` so that no error can ever be shown
+- Give the output a larger height, so that the error message has room to disappear
+- Move the render function into `global.R`, so that it runs before the inputs exist
+E: Render code runs as soon as the output is visible, when the select input may still be empty. `req()` stops quietly until the value is there; `validate(need(...))` shows a friendly message instead.
+
+@topic Shiny Basics
+
+=== M- single
+G: ps:ambiguity
+Q: A stakeholder asks for the dashboard to "always show the latest data". The data are refreshed by a nightly job, and the app reads them when it starts. What is the most useful clarifying question?
+* Is last night's refresh recent enough, or do you need live data during the day?
+- Which colour should the timestamp of the latest data have on the dashboard's header?
+- Can the app be rewritten in another framework that is better at handling live data?
+- Should the app be restarted by the administrator every hour, just in case it is stale?
+E: "Latest" can mean very different architectures (reload the nightly file when it changes, or query the source live). One concrete question settles which one is needed before any work is done.

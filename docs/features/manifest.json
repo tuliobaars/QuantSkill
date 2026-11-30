@@ -1,0 +1,131 @@
+{
+ "app": "QuantSkill",
+ "framework": "lumen",
+ "viewport": {
+  "width": 1440,
+  "height": 900
+ },
+ "device_scale_factor": 2,
+ "shots": [
+  {
+   "file": "01-landing.jpg",
+   "title": "Landing",
+   "caption": "Hero with the twelve skill areas orbiting the headline; glass nav, drifting colour blobs.",
+   "provenance": "live",
+   "source": "inst/html/quantskill.html (standalone build of srcjs/)",
+   "theme": "light",
+   "width": 2880,
+   "height": 1800,
+   "bytes": 398994,
+   "captured": "2026-11-11T18:05:13Z"
+  },
+  {
+   "file": "02-landing-dark.jpg",
+   "title": "Landing, dark",
+   "caption": "The same page in the true-black dark theme.",
+   "provenance": "live",
+   "source": "inst/html/quantskill.html (standalone build of srcjs/)",
+   "theme": "dark",
+   "width": 2880,
+   "height": 1800,
+   "bytes": 483786,
+   "captured": "2026-11-11T18:05:22Z"
+  },
+  {
+   "file": "03-question.jpg",
+   "title": "Adaptive question",
+   "caption": "An adaptive R question with code, answered with a confidence stake (low / mid / high).",
+   "provenance": "live",
+   "source": "inst/html/quantskill.html (standalone build of srcjs/)",
+   "theme": "light",
+   "width": 2880,
+   "height": 1800,
+   "bytes": 281638,
+   "captured": "2026-11-11T18:11:52Z"
+  },
+  {
+   "file": "04-scenario.jpg",
+   "title": "Multi-step scenario",
+   "caption": "A Git scenario: each decision is locked in before the situation moves on.",
+   "provenance": "live",
+   "source": "inst/html/quantskill.html (standalone build of srcjs/)",
+   "theme": "light",
+   "width": 2880,
+   "height": 1800,
+   "bytes": 446433,
+   "captured": "2026-11-11T18:06:37Z"
+  },
+  {
+   "file": "05-feedback.jpg",
+   "title": "Scenario debrief",
+   "caption": "Feedback after the last decision: the whole path explained, with partial credit.",
+   "provenance": "live",
+   "source": "inst/html/quantskill.html (standalone build of srcjs/)",
+   "theme": "light",
+   "width": 2880,
+   "height": 1800,
+   "bytes": 481680,
+   "captured": "2026-11-11T18:06:52Z"
+  },
+  {
+   "file": "06-results.jpg",
+   "title": "Results",
+   "caption": "Predicted vs measured on a 0-10 scale with a margin of error, per skill area.",
+   "provenance": "live",
+   "source": "inst/html/quantskill.html (standalone build of srcjs/)",
+   "theme": "light",
+   "width": 2880,
+   "height": 1800,
+   "bytes": 343515,
+   "captured": "2026-11-11T18:09:04Z"
+  },
+  {
+   "file": "07-results-areas.jpg",
+   "title": "Results by area",
+   "caption": "Area scores, problem-solving scores and the reality-check view.",
+   "provenance": "live",
+   "source": "inst/html/quantskill.html (standalone build of srcjs/)",
+   "theme": "light",
+   "width": 2880,
+   "height": 1800,
+   "bytes": 406700,
+   "captured": "2026-11-11T18:09:14Z"
+  },
+  {
+   "file": "08-team-dashboard.jpg",
+   "title": "Team dashboard",
+   "caption": "47 completed assessments from the simulated cohort: self-rating vs measured, per person and area.",
+   "provenance": "live",
+   "source": "inst/html/quantskill.html (standalone build of srcjs/)",
+   "theme": "light",
+   "width": 2880,
+   "height": 1800,
+   "bytes": 485311,
+   "captured": "2026-11-11T18:09:40Z"
+  },
+  {
+   "file": "09-interview.jpg",
+   "title": "Interview mode",
+   "caption": "Live interview: questions with expected responses and a 0-5 rubric per answer.",
+   "provenance": "live",
+   "source": "inst/html/quantskill.html (standalone build of srcjs/)",
+   "theme": "light",
+   "width": 2880,
+   "height": 1800,
+   "bytes": 280679,
+   "captured": "2026-11-11T18:10:05Z"
+  },
+  {
+   "file": "10-pdf-report.jpg",
+   "title": "PDF report",
+   "caption": "Cover of the PDF report, organised by skill category.",
+   "provenance": "live",
+   "source": "inst/html/quantskill.html (standalone build of srcjs/)",
+   "theme": "light",
+   "width": 662,
+   "height": 936,
+   "bytes": 84455,
+   "captured": "2026-11-11T18:10:05Z"
+  }
+ ]
+}

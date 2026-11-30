@@ -1,0 +1,379 @@
+%category git
+%prefix GIT
+
+@topic Git Fundamentals
+
+=== E single
+Q: What does `git status` show?
+* Modified, staged and untracked files, and the current branch
+- The full commit history of the current branch, with the newest first
+- The list of configured remotes and their fetch/push URLs
+- Your global Git configuration, such as user name and email
+E: `git status` is the command you should run most often. It tells you what the next `git add` or `git commit` will do.
+
+=== E single
+Q: Which command stages changes in `analysis.R` for the next commit?
+* `git add analysis.R`
+- `git commit analysis.R`
+- `git push analysis.R`
+- `git stage --commit analysis.R`
+E: `git add` moves changes into the staging area (index), and `git commit` records what is staged.
+
+=== E single
+T: Branching & Merging
+Q: What does `git clone <url>` do?
+* Copies a remote repository with its full history and sets up `origin`
+- Creates a new empty repository on the server at that URL
+- Copies only the latest version of the files, without any history
+- Creates a new branch named after the URL in the current repository
+E: A clone is a complete local repository with all history. `origin` is the default name of the remote it came from.
+
+=== E single
+Q: What does a `.gitignore` file do?
+* Tells Git which untracked files to ignore (e.g. `.Rhistory`, outputs)
+- Deletes matching files from the repository's entire history
+- Encrypts matching files so that they are unreadable on the remote server
+- Stops Git from tracking files that have already been committed
+E: `.gitignore` only affects untracked files. Files that are already tracked must be removed with `git rm --cached`.
+
+=== E single
+T: Undoing & Recovery
+Q: Which command creates a new branch `feature/adsl` **and** switches to it?
+* `git switch -c feature/adsl`
+- `git branch -d feature/adsl`
+- `git merge --into feature/adsl`
+- `git push -b feature/adsl`
+E: `git switch -c` (Git ≥ 2.23) and `git checkout -b` both create and check out a branch. `git branch -d` deletes one.
+
+=== E single
+Q: Which commit message follows common best practice?
+* "Derive TRTEMFL from AE start vs first dose" + a body explaining why
+- "fixed stuff", keeping messages short so the log stays readable
+- "Changes to adae.R, adsl.R, utils.R, tests.R and also the README file"
+- "WIP", squashing the details later because nobody reads history
+E: Write a short, imperative summary line (about 50 characters), a blank line and then a body explaining the why. History is documentation.
+
+=== E single
+T: Collaboration & Remotes
+Q: In Git terminology, what is `origin`?
+* The conventional name of the remote you cloned from
+- The very first commit in the repository's history
+- The default branch that new branches start from
+- The local working directory before any changes
+E: Remotes are named references to other repositories. `origin` is just a conventional name.
+
+=== E single
+T: Collaboration & Remotes
+Q: What is the main purpose of a pull request (merge request)?
+* To propose a branch's changes for review and checks before merging
+- To download the latest changes from the server into your branch
+- To request write access to a repository from its maintainers
+- To roll back a bad commit that has already reached main
+E: PRs are where code review, CI and decisions happen, which makes them central to asynchronous collaboration.
+
+=== E single
+T: Collaboration & Remotes
+Q: What is the difference between `git fetch` and `git pull`?
+* `fetch` downloads remote commits only; `pull` also integrates them
+- `fetch` uploads your commits; `pull` downloads everyone else's commits
+- They are identical; `fetch` is the older name for `pull`
+- `pull` only works on main; `fetch` works on any branch
+E: `git fetch` lets you inspect incoming changes (`git log HEAD..origin/main`) before integrating them.
+
+=== E single
+T: Branching & Merging
+Q: When does a merge conflict occur?
+* When both branches changed the same lines of the same file
+- Whenever two people commit to the same repository on the same day
+- When a branch is more than a certain number of commits behind main
+- When two commits on different branches have identical messages
+E: Git merges non-overlapping changes automatically. Only competing edits to the same region need a human decision.
+
+=== M single
+Q: Without arguments, what does `git diff` show?
+* Changes in the working tree that are **not yet staged**
+- Changes that are staged and will go into the next commit
+- Differences between your branch and `origin/main`
+- The changes introduced by the most recent commit
+E: Use `git diff --staged` (or `--cached`) to see what will be committed.
+
+=== M single
+T: History & Investigation
+Q: What does `git blame file.R` show?
+* For each line, the commit, author and date that last changed it
+- Which collaborator's commit most recently broke the build on main
+- The list of unresolved merge conflicts in the file
+- How the file's size and line count changed over time
+E: `blame` is an archaeology tool. Add `-w` to ignore whitespace changes, and follow up with `git show <sha>`.
+
+=== M order
+T: Branching & Merging
+Q: Put these steps in order to resolve a merge conflict when merging `main` into your branch.
+1. Run `git merge main` and see the conflict reported
+2. Open the conflicted files and resolve the `<<<<<<<` / `=======` / `>>>>>>>` sections
+3. `git add` the resolved files
+4. `git commit` (or `git merge --continue`) to conclude the merge
+E: Conflicts are resolved in the working tree, marked as resolved by staging, and finished with a commit. `git merge --abort` backs out at any point.
+
+=== M order
+T: Branching & Merging
+Q: Order a typical feature-branch workflow.
+1. `git switch main` and `git pull` to start from the latest main
+2. `git switch -c feature/adae-flags`
+3. Edit, then `git add` and `git commit` in small logical steps
+4. `git push -u origin feature/adae-flags`
+5. Open a pull request and request review
+E: Branch from an up-to-date main, commit in small logical steps, push and open a PR for review and CI.
+
+=== M single
+T: Branching & Merging
+Q: What is the difference between `git stash pop` and `git stash apply`?
+* `pop` applies the stash and drops it; `apply` keeps it in the list
+- `pop` discards the stash without applying it to the working tree
+- `apply` only works on main; `pop` works on any branch
+- They are identical; `pop` is simply the older name
+E: `apply` is safer when you might need the stash again, for example on another branch.
+
+=== M single
+T: Undoing & Recovery
+Q: You want to undo your last **local** (unpushed) commit but keep its changes **staged**. Which command?
+* `git reset --soft HEAD~1`
+- `git reset --hard HEAD~1`
+- `git revert --staged HEAD`
+- `git checkout HEAD~1`
+E: `--soft` moves the branch pointer only. `--mixed` (the default) also unstages, and `--hard` discards the changes.
+
+=== M single
+T: Undoing & Recovery
+Q: A bad commit has already been pushed to the shared `main` branch. What is the safest way to undo it?
+* `git revert <sha>`, which adds a commit that reverses the changes
+- `git reset --hard <sha>~1`, then `git push --force` to the shared main
+- Delete the repository and push it again without that commit
+- `git commit --amend` to replace the commit on the remote
+E: Rewriting shared history breaks other people's clones. Revert adds history instead of rewriting it.
+
+=== M single
+T: Undoing & Recovery
+Q: What does `git commit --amend` do?
+* Replaces the last commit with a new one (new message or content, new SHA)
+- Attaches a note to the last commit without changing the commit or its SHA
+- Reverts the last commit and keeps its changes in the working tree
+- Merges the last two commits on the remote into a single commit
+E: Amending rewrites history, so do it only on commits that have not been pushed (or on your own feature branch).
+
+=== M single
+T: Undoing & Recovery
+Q: What does `HEAD~2` refer to?
+* The commit two generations back, following first parents
+- The second parent of the merge commit that HEAD points to
+- The branch that was checked out two switches ago
+- The commit two steps ahead of HEAD on the remote
+E: `~n` walks back through first parents, and `^2` selects the second parent of a merge.
+
+=== M single
+T: Undoing & Recovery
+Q: What does "detached HEAD" mean?
+* HEAD points to a commit directly instead of to a branch
+- The repository is corrupted and has to be cloned again
+- The remote repository has been deleted or renamed by its owner
+- Your current branch was deleted on the server
+E: It happens when you check out a SHA or a tag. Run `git switch -c new-branch` to keep any work done there.
+
+=== M single
+T: Undoing & Recovery
+Q: What does `git restore --staged data.R` do?
+* Unstages the file and keeps your changes in the working tree
+- Discards all uncommitted changes to the file
+- Restores the file from the remote's version of the current branch
+- Deletes the file from the repository and the working tree
+E: `git restore --staged` is the modern way to unstage. Without `--staged` it discards working-tree changes, so be careful.
+
+=== M single
+T: Undoing & Recovery
+Q: What is the difference between `git branch -d` and `git branch -D`?
+* `-d` refuses to delete a branch with unmerged work; `-D` forces it
+- `-D` also deletes the branch on the remote; `-d` is local only
+- `-d` deletes only the remote branch; `-D` deletes the local one
+- They are identical; the capital letter is kept for compatibility
+E: The lowercase flag is a safety net. Lost commits can still be recovered through `git reflog`.
+
+=== M single
+T: Branching & Merging
+Q: When does Git perform a fast-forward merge?
+* When the target branch has no new commits of its own
+- Whenever the merge completes without any conflicts
+- When `--squash` is used to combine the feature's commits
+- When more than two branches are merged at the same time
+E: No merge commit is needed if the history is linear. Use `--no-ff` to force a merge commit anyway.
+
+=== M single
+T: History & Investigation
+Q: What does `git bisect` help you do?
+* Binary-search history to find the commit that introduced a bug
+- Split one large commit into two smaller commits that are easier to review
+- Compare two branches side by side in a split view
+- Divide a large repository into smaller submodules
+E: You mark commits as good or bad, and Git halves the search space each step. `git bisect run <script>` automates it.
+
+=== M single
+T: Branching & Merging
+Q: What does `git cherry-pick <sha>` do?
+* Applies one commit's changes to the current branch as a new commit
+- Deletes that commit from the history of every branch that contains it
+- Merges the whole branch that contains that commit
+- Marks that commit as reviewed and approved
+E: Cherry-picking is useful for hotfixes. The new commit has a different SHA from the original.
+
+=== M single
+T: Branching & Merging
+Q: What does `git pull --rebase` do?
+* Replays your local commits on top of the fetched upstream commits
+- Discards your local commits and resets the branch to the remote
+- Pushes your commits first, then pulls everyone else's
+- Rebases the remote branch onto your local branch and force-pushes
+E: This keeps history linear. Set `git config pull.rebase true` to make it the default.
+
+=== M multi
+Q: Which of these usually belong in `.gitignore` for an R project? Select all that apply.
+* `.Rhistory`
+* `.Rproj.user/`
+* `renv/library/`
+- `renv.lock`
+- `DESCRIPTION`
+- `R/` (the scripts folder)
+E: Ignore per-user and generated files. `renv.lock` and DESCRIPTION must be committed, because they are what make the project reproducible.
+
+=== M single
+T: Collaboration & Remotes
+Q: How do you share an annotated tag `v1.2.0` with the remote?
+* `git push origin v1.2.0`
+- Nothing: tags are pushed with every `git push`
+- `git tag --push v1.2.0`
+- Tags cannot be shared; they are local only
+E: Tags are not pushed by default. Annotated tags (`git tag -a`) store author, date and message.
+
+=== M single
+T: Undoing & Recovery
+Q: What does `git clean -fd` do?
+* Permanently deletes untracked files and directories
+- Removes local branches that have already been merged into main
+- Compresses the repository's objects to save disk space
+- Unstages every file and keeps the changes in the working tree
+E: Untracked files are not in Git's history, so once cleaned they are gone. Always do a dry run first.
+
+=== M single
+T: Collaboration & Remotes
+Q: Which branch protection rules are most useful for a shared `main` branch?
+* Require a reviewed pull request and passing CI checks before merging
+- Allow force-pushes, so that history can be cleaned up after merging
+- Allow only the repository owner to commit directly to main
+- Disable pull requests, so that all changes go straight to main
+E: Protecting main makes review and automated checks mandatory instead of optional.
+
+=== M single
+T: Collaboration & Remotes
+Q: Your repository is slow and huge because large data files are committed. What is the better practice going forward?
+* Keep data out of Git, or use Git LFS for large binary files
+- Commit the data as zip files, which Git then stores efficiently
+- Split each data file across many small commits to keep pushes fast
+- Run `git gc --aggressive` after every commit to shrink the history
+E: Git stores every version of every file forever, so binary data bloats clones. LFS stores pointers instead.
+
+=== A single
+T: Collaboration & Remotes
+Q: Why prefer `git push --force-with-lease` over `git push --force`?
+* It refuses to overwrite remote commits that you haven't fetched yet
+- It is faster, because it only uploads the Git objects that actually changed
+- It also deletes remote branches that no longer exist locally
+- It is the only way to force-push to a protected branch
+E: Plain `--force` overwrites anything. The lease checks that the remote is still where you last saw it.
+
+=== A single
+T: Branching & Merging
+Q: Which statement about rebase versus merge is TRUE?
+* Rebase rewrites commits onto a new base, so never rebase shared commits
+- Rebase keeps the original commit SHAs, so it is always safe on shared branches
+- Merge rewrites history, whereas rebase only ever adds new commits
+- Rebasing is only possible when the current branch is main
+E: This is the golden rule of rebasing: rewrite only your own, unshared history.
+
+=== A single
+T: Undoing & Recovery
+Q: How do you combine your last three local commits into one?
+* `git rebase -i HEAD~3`, then mark commits as `squash`
+- `git merge --squash HEAD~3`, then force-push the branch
+- `git commit --amend --all 3`
+- `git reset --hard HEAD~3`, then commit the changes again
+E: Interactive rebase lets you reorder, squash, reword or drop commits. `git reset --soft HEAD~3` followed by a new commit also works.
+
+=== A single
+T: Undoing & Recovery
+Q: You ran `git reset --hard` and "lost" several commits. How can you recover them?
+* Find the old SHA with `git reflog`, then reset or branch to it
+- Nothing can be done: a hard reset deletes the commits immediately
+- Run `git revert --hard` to undo the reset and restore the commits
+- Run `git pull`, which restores any commits missing from the branch
+E: The reflog records where HEAD has been (kept for about 90 days by default). Committed work is rarely truly lost.
+
+=== A single
+T: Undoing & Recovery
+Q: How do you revert a **merge** commit on main?
+* `git revert -m 1 <merge-sha>`
+- `git revert <merge-sha>`
+- `git reset --merge <merge-sha>`
+- Merge commits cannot be reverted
+E: A merge has two parents, so Git needs to know which side to treat as the mainline.
+
+=== A multi
+T: Collaboration & Remotes
+Q: A database password was committed and pushed to a shared repository. Which actions are appropriate? Select all that apply.
+* Rotate or revoke the credential immediately
+* Remove it from history (`git filter-repo` or BFG), force-push in coordination with the team and ask everyone to re-clone
+* Move secrets to environment variables or a secret store and add the file to `.gitignore`
+- Delete the file in a new commit. That removes it from the repository
+- Make the repository private and take no further action
+E: Anything pushed should be treated as compromised. Deleting the file in a new commit leaves it in history, so rotating the secret is mandatory.
+
+=== A single
+T: History & Investigation
+Q: What does `git log -S "derive_flag"` find?
+* Commits that added or removed occurrences of "derive_flag"
+- Commits whose commit message contains the words "derive_flag"
+- Commits made by an author whose name is "derive_flag"
+- Files in the working tree that are named derive_flag
+E: The "pickaxe" search finds when code appeared or disappeared. Use `--grep` to search commit messages.
+
+=== A single
+T: Undoing & Recovery
+Q: What does `git reset --mixed HEAD~1` (the default mode) do?
+* Moves the branch back one commit and unstages its changes, keeping them
+- Moves the branch back one commit and discards its changes completely
+- Moves the branch back one commit and keeps its changes staged
+- Creates a new commit that reverses the changes of the last commit
+E: soft keeps changes staged, mixed keeps them unstaged and hard discards them.
+
+=== A single
+Q: Why add `* text=auto` to `.gitattributes` in a team that uses both Windows and macOS/Linux?
+* It normalises line endings, avoiding CRLF/LF noise in diffs
+- It forces UTF-8 encoding for every text file in the repository
+- It marks every file as binary, so Git never attempts to merge them
+- It turns on Git LFS automatically for large text files
+E: Line-ending normalisation prevents noisy diffs and false conflicts across operating systems.
+
+=== A single
+T: Collaboration & Remotes
+Q: What does `git worktree add ../hotfix main` give you?
+* A second working directory on `main` that shares the same repository
+- A full second clone of the repository with its own independent history
+- A new remote called `hotfix` that points at the main branch
+- A backup copy of the current working tree in `../hotfix`
+E: Worktrees avoid stashing or cloning again when you need to switch contexts quickly.
+
+=== A single
+T: Branching & Merging
+Q: What does `git merge --no-ff feature` do?
+* Always creates a merge commit, even when a fast-forward is possible
+- Fails with an error whenever a fast-forward merge would have been possible
+- Squashes all of the feature's commits into a single commit
+- Merges the branch without checking for conflicting changes
+E: Some teams prefer explicit merge commits to keep feature boundaries visible in history.

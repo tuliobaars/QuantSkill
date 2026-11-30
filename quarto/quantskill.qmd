@@ -1,0 +1,45 @@
+---
+pagetitle: "QuantSkill · Skills, measured."
+lang: en
+format:
+  html:
+    minimal: true
+    embed-resources: true
+    anchor-sections: false
+    include-in-header: _quantskill-head.html
+    include-after-body: _quantskill-body.html
+---
+
+<!--
+  QuantSkill: Quarto version
+  ------------------------------------------------------------------
+  1. Build the assets once (and after every change to the question bank):
+         Rscript build/build.R          # or: python3 build/build.py
+     This regenerates _quantskill-head.html and _quantskill-body.html.
+  2. Render:
+         quarto render quarto/quantskill.qmd
+     The result is a single self-contained quantskill.html that you can
+     publish to Posit Connect, Quarto Pub, GitHub Pages or a shared drive.
+
+  The app mounts on the div below. Everything inside ::: {.qs-doc} is your
+  own Quarto markdown: it is shown at the top of the app's "Method" page,
+  so you can document team-specific context (who to contact, how results
+  are used, review cadence, ...) without touching any code.
+-->
+
+::: {#quantskill data-mode="quarto"}
+:::
+
+::: {.qs-doc}
+
+## How we use QuantSkill in this team
+
+QuantSkill replaces self-reported skill matrices. Everyone takes the assessment twice a year. Results are used for **coaching, pairing and training plans**, never for performance ratings.
+
+- **Before you start:** set aside about 25 minutes. You can pause at any time; progress is saved in your browser.
+- **Honesty pays:** your self-rating and your confidence stakes are part of the result. Saying *I don't know* costs nothing.
+- **After you finish:** download the PDF report and export your results file, then share the file with your lead for the team dashboard.
+
+Questions about the question bank or a specific item? Open an issue in the team repository, or add a comment in `bank/question_bank.xlsx`.
+
+:::
