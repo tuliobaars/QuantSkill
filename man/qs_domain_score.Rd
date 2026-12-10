@@ -2,10 +2,10 @@
 % Please edit documentation in R/engine.R
 \name{qs_domain_score}
 \alias{qs_domain_score}
-\title{Expected % of the category bank answered correctly without guessing.}
+\title{Expected \% of the category bank answered correctly without guessing.}
 \usage{
 qs_domain_score(theta, a, b)
 }
 \description{
-Expected % of the category bank answered correctly without guessing.
+Expected \% of the category bank answered correctly without guessing.
 }
