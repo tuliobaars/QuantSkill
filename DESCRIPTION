@@ -1,11 +1,35 @@
-Package: QuantSkill
-Title: What the Package Does (One Line, Title Case)
-Version: 0.0.0.9000
-Authors@R: 
-    person("First", "Last", , "first.last@example.com", role = c("aut", "cre"))
-Description: What the package does (one paragraph).
-License: `use_mit_license()`, `use_gpl3_license()` or friends to pick a
-    license
-Config/roxygen2/version: 8.1.1
+Package: quantskill
+Title: Measure Team Skills with Adaptive, Gamified Assessments
+Version: 2.3.0
+Authors@R: c(
+    person("QuantSkill", "maintainers", role = c("aut", "cre"), email = "quantskill@example.org"))
+Description: An adaptive, gamified skills assessment for clinical programming
+    and data science teams: R, SAS, Git, Shiny, software engineering, internal
+    tools, CDISC standards, clinical trials, trial phases I to IV, PK/PD, ICH
+    guidelines and asynchronous collaboration. Questions are
+    auto-scored and ability is estimated with a three-parameter item response
+    model; self-ratings and confidence stakes are compared with measured levels.
+    The same front-end ships as a Shiny app (server-side grading, session
+    persistence and result archiving), a Quarto document and a standalone HTML
+    file. Includes an interview mode, a team dashboard, PDF reports by skill
+    category and tools to build the question bank and retrieve or archive results.
+License: file LICENSE
 Encoding: UTF-8
-Roxygen: list(markdown = TRUE)
+Language: en-GB
+Depends: R (>= 4.1)
+Imports:
+    jsonlite,
+    shiny (>= 1.7.0),
+    stats,
+    tools,
+    utils
+Suggests:
+    arrow,
+    nanoparquet,
+    pkgload,
+    readxl,
+    testthat (>= 3.0.0),
+    zip
+Config/testthat/edition: 3
+URL: https://example.org/quantskill
+Config/roxygen2/version: 8.0.0
