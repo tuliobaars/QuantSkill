@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" font-family="Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <radialGradient id="bg" cx="0.7" cy="0.04" r="1.15">
+      <stop offset="0" stop-color="#151d33"/>
+      <stop offset="0.6" stop-color="#090b10"/>
+    </radialGradient>
+    <linearGradient id="qsMark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a84ff"/>
+      <stop offset="1" stop-color="#7c3aed"/>
+    </linearGradient>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#38a1ff"/>
+    </marker>
+    <marker id="arrowViolet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#a78bfa"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#32d74b"/>
+    </marker>
+    <style>
+      .title { font-size: 26px; font-weight: 800; fill: #f5f5f7; letter-spacing: -0.02em; }
+      .sub { font-size: 13.5px; fill: #a1a1a6; }
+      .panel-title { font-size: 14px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
+      .card { fill: #131620; stroke: rgba(255,255,255,0.11); stroke-width: 1; }
+      .h { font-size: 14.5px; font-weight: 750; fill: #f5f5f7; }
+      .t { font-size: 12px; fill: #b8bfd0; }
+      .f { font-size: 10.5px; fill: #7e869a; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .num { font-size: 12.5px; font-weight: 800; fill: #090b10; }
+      .numLight { font-size: 12.5px; font-weight: 800; fill: #ffffff; }
+      .labv { font-size: 11.5px; font-weight: 700; fill: #a78bfa; }
+      .flowBlue { stroke: #38a1ff; stroke-width: 2.2; fill: none; }
+      .flowViolet { stroke: #a78bfa; stroke-width: 2.2; fill: none; }
+      .flowGreen { stroke: #32d74b; stroke-width: 2.2; fill: none; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="660" fill="url(#bg)"/>
+
+  <!-- Header -->
+  <rect x="30" y="24" width="36" height="36" rx="10" fill="url(#qsMark)"/>
+  <circle cx="48" cy="42" r="9" fill="none" stroke="#ffffff" stroke-width="2.8"/>
+  <path d="M52 46 l5 5" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/>
+  <text x="80" y="45" class="title">How quantskill works</text>
+  <text x="80" y="66" class="sub">Adaptive 3PL IRT skill measurement across 12 clinical &amp; engineering areas  ·  Crash-proof server grading  ·  Shiny, Quarto &amp; Offline HTML</text>
+
+  <!-- Column 1: Question Bank (Violet) -->
+  <rect x="30" y="96" width="242" height="432" rx="18" fill="rgba(124,58,237,0.09)" stroke="#7c3aed" stroke-opacity="0.7"/>
+  <text x="50" y="125" class="panel-title" fill="#c4b5fd">1 · Question Bank</text>
+
+  <rect x="48" y="142" width="206" height="82" rx="11" class="card"/>
+  <text x="62" y="166" class="h">Authoring Workbook</text>
+  <text x="62" y="185" class="t">771 auto-scored items across</text>
+  <text x="62" y="201" class="t">12 clinical &amp; engineering areas</text>
+  <text x="62" y="216" class="f">inst/extdata/question_bank.xlsx</text>
+
+  <rect x="48" y="238" width="206" height="82" rx="11" class="card"/>
+  <text x="62" y="262" class="h">37 Multi-Step Scenarios</text>
+  <text x="62" y="281" class="t">107 unfolding locked decisions</text>
+  <text x="62" y="297" class="t">+ partial credit &amp; debriefs</text>
+  <text x="62" y="312" class="f">ps:errors · ps:recovery · …</text>
+
+  <rect x="48" y="334" width="206" height="74" rx="11" class="card"/>
+  <text x="62" y="358" class="h">1,052 Interview Prompts</text>
+  <text x="62" y="377" class="t">Expected answers &amp; 0–5 rubric</text>
+  <text x="62" y="395" class="f">seeded draws · printable script</text>
+
+  <rect x="48" y="422" width="206" height="86" rx="11" fill="rgba(124,58,237,0.13)" stroke="#7c3aed" stroke-opacity="0.55"/>
+  <text x="62" y="446" class="h">Validate &amp; Build Bank</text>
+  <text x="62" y="465" class="t">9-point difficulty ratings (E-..A+),</text>
+  <text x="62" y="481" class="t">test-wiseness audit → Parquet/JSON</text>
+  <text x="62" y="499" class="f">qs_build_bank() · audit_bank.py</text>
+
+  <!-- Column 2: Adaptive Engine & Server Store (Electric Blue) -->
+  <rect x="322" y="96" width="444" height="432" rx="18" fill="rgba(10,132,255,0.08)" stroke="#0a84ff" stroke-opacity="0.7"/>
+  <text x="344" y="125" class="panel-title" fill="#64b5ff">2 · Adaptive Engine &amp; Persistence</text>
+
+  <g>
+    <rect x="342" y="142" width="404" height="80" rx="12" class="card"/>
+    <circle cx="368" cy="182" r="13" fill="#a78bfa"/><text x="368" y="186" class="num" text-anchor="middle">1</text>
+    <text x="394" y="166" class="h">Predict  (Locked Self-Rating 0–10)</text>
+    <text x="394" y="186" class="t">Benchmarked against concrete level rubrics before testing</text>
+    <text x="394" y="206" class="f">Reality-check gap: self vs. measured</text>
+  </g>
+
+  <g>
+    <rect x="342" y="234" width="404" height="80" rx="12" class="card"/>
+    <circle cx="368" cy="274" r="13" fill="#0a84ff"/><text x="368" y="278" class="numLight" text-anchor="middle">2</text>
+    <text x="394" y="258" class="h">Prove  (3PL IRT + EAP + Confidence Stakes)</text>
+    <text x="394" y="278" class="t">Adaptive tier selection, rotating topics, CBM stakes (×1/×2/×3)</text>
+    <text x="394" y="298" class="f">R/engine.R · R/JS engine parity tested</text>
+  </g>
+
+  <g>
+    <rect x="342" y="326" width="404" height="80" rx="12" fill="rgba(50,215,75,0.09)" stroke="#32d74b" stroke-opacity="0.6"/>
+    <circle cx="368" cy="366" r="13" fill="#32d74b"/><text x="368" y="370" class="num" text-anchor="middle">3</text>
+    <text x="394" y="350" class="h">Crash-Proof Atomic Persistence</text>
+    <text x="394" y="370" class="t">Server grades &amp; writes every answer; resume code (K7QM-2DXP)</text>
+    <text x="394" y="390" class="f">R/store.R · results/sessions/&lt;id&gt;.json · anti-tamper verify</text>
+  </g>
+
+  <g>
+    <rect x="342" y="418" width="404" height="90" rx="12" class="card"/>
+    <circle cx="368" cy="463" r="13" fill="#ffb340"/><text x="368" y="467" class="num" text-anchor="middle">4</text>
+    <text x="394" y="444" class="h">Cohort Analytics &amp; Interview Mode</text>
+    <text x="394" y="464" class="t">Live 0–5 interview grading, team heatmaps, item calibration</text>
+    <text x="394" y="481" class="t">&amp; one-click .tar.gz archive from plain JSON/CSV storage</text>
+    <text x="394" y="499" class="f">R/admin.R · qs_results() · qs_responses() · qs_archive()</text>
+  </g>
+
+  <path d="M544 222 v12" class="flowViolet" marker-end="url(#arrowViolet)"/>
+  <path d="M544 314 v12" class="flowBlue" marker-end="url(#arrowBlue)"/>
+  <path d="M544 406 v12" class="flowGreen" marker-end="url(#arrowGreen)"/>
+
+  <!-- Column 3: Delivery Modes & Outputs (Green) -->
+  <rect x="816" y="96" width="354" height="432" rx="18" fill="rgba(50,215,75,0.07)" stroke="#32d74b" stroke-opacity="0.55"/>
+  <text x="838" y="125" class="panel-title" fill="#6ee7b7">3 · Delivery &amp; Reports</text>
+
+  <rect x="836" y="142" width="314" height="114" rx="12" class="card"/>
+  <text x="854" y="168" class="h">Shiny Server Mode  (run_app())</text>
+  <text x="854" y="188" class="t">Answer keys stay server-side; atomic session</text>
+  <text x="854" y="206" class="t">recovery across devices; admin Team Dashboard</text>
+  <text x="854" y="224" class="t">for Posit Connect, Shiny Server &amp; shinyapps.io</text>
+  <text x="854" y="244" class="f">QUANTSKILL_RESULTS · QUANTSKILL_ADMIN_CODE</text>
+
+  <rect x="836" y="270" width="314" height="110" rx="12" class="card"/>
+  <text x="854" y="296" class="h">Quarto &amp; Standalone Offline HTML</text>
+  <text x="854" y="316" class="t">Same UI compiled to a single offline .html file</text>
+  <text x="854" y="334" class="t">or editable Quarto doc with browser resume</text>
+  <text x="854" y="360" class="f">qs_export_html() · qs_export_quarto()</text>
+
+  <rect x="836" y="394" width="314" height="114" rx="12" fill="rgba(10,132,255,0.11)" stroke="#0a84ff" stroke-opacity="0.6"/>
+  <text x="854" y="420" class="h">0–10 Scores &amp; Category PDF Report</text>
+  <text x="854" y="440" class="t">Reality-check radar, 95% confidence ranges,</text>
+  <text x="854" y="458" class="t">problem-solving facets, calibration score &amp;</text>
+  <text x="854" y="476" class="t">sectioned PDF with step-by-step debriefs</text>
+  <text x="854" y="497" class="f">results/pdf/*.pdf · responses.csv · audit.log</text>
+
+  <!-- Inter-column arrows -->
+  <path d="M272 260 C 294 260, 300 260, 322 260" class="flowViolet" marker-end="url(#arrowViolet)"/>
+  <text x="297" y="248" class="labv" text-anchor="middle">bank</text>
+
+  <path d="M766 205 C 790 205, 794 199, 816 199" class="flowBlue" marker-end="url(#arrowBlue)"/>
+  <path d="M766 330 C 790 330, 794 325, 816 325" class="flowGreen" marker-end="url(#arrowGreen)"/>
+  <path d="M766 460 C 790 460, 794 451, 816 451" class="flowBlue" marker-end="url(#arrowBlue)"/>
+
+  <!-- Bottom Bar -->
+  <rect x="30" y="552" width="1140" height="84" rx="16" fill="rgba(255,255,255,0.03)" stroke="rgba(10,132,255,0.45)"/>
+  <text x="52" y="581" class="panel-title" fill="#64b5ff">One Front-End · Three Delivery Modes · Verified Parity</text>
+  <text x="52" y="604" class="t">Single srcjs/ codebase builds inst/app/www (Shiny), inst/quarto (Quarto), and inst/html (Standalone HTML) — verified via testthat, webR, and Chromium E2E tests</text>
+  <text x="52" y="623" class="f">Design System: Lumen (glass-driven, high contrast)  ·  Plain JSON/CSV storage (no database)  ·  50-person simulated cohort in examples/</text>
+</svg>
