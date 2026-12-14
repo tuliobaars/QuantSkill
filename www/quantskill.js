@@ -1,4 +1,4 @@
-/*! QuantSkill | skills, measured | built 2026-11-09 */
+/*! QuantSkill | skills, measured | built 2026-12-14 */
 (function () {
 /* ---- 00-core.js ---- */
 /* ==========================================================================
@@ -194,7 +194,6 @@ QS.util = (function () {
     debounce: debounce, reducedMotion: reducedMotion, hexToRgb: hexToRgb, mix: mix
   };
 })();
-
 /* ---- 10-bank.js ---- */
 /* ==========================================================================
    10-bank.js: question bank model
@@ -304,7 +303,6 @@ QS.Bank = (function () {
 
   return Bank;
 })();
-
 /* ---- 20-engine.js ---- */
 /* ==========================================================================
    20-engine.js: grading, psychometrics (3PL IRT + EAP), adaptive selection,
@@ -655,7 +653,6 @@ QS.engine = (function () {
     summarizeInterview: summarizeInterview, awardBadges: awardBadges, mean: mean, round: round
   };
 })();
-
 /* ---- 30-transport.js ---- */
 /* ==========================================================================
    30-transport.js: where the bank comes from and who grades answers.
@@ -783,7 +780,6 @@ QS.transport = (function () {
   }
   return { create: create, LocalTransport: LocalTransport, ShinyTransport: ShinyTransport, detectMode: detectMode };
 })();
-
 /* ---- 40-fx.js ---- */
 /* ==========================================================================
    40-fx.js: icons, SVG charts, confetti, sound, motion helpers, toasts
@@ -1129,7 +1125,6 @@ QS.ui = (function () {
   }
   return { toast: toast, modal: modal };
 })();
-
 /* ---- 50-pdf.js ---- */
 /* ==========================================================================
    50-pdf.js: dependency-free PDF 1.4 writer (standard Type1 fonts, vector
@@ -1362,7 +1357,6 @@ QS.PDF = (function () {
   PDF.encode = encode;
   return PDF;
 })();
-
 /* ---- 51-reports.js ---- */
 /* ==========================================================================
    51-reports.js: PDF report layouts
@@ -1974,7 +1968,6 @@ QS.reports = (function () {
 
   return { assessment: assessment, interview: interview, script: script, team: team };
 })();
-
 /* ---- 60-app.js ---- */
 /* ==========================================================================
    60-app.js: application shell: router, navigation, theme, shared helpers
@@ -2146,7 +2139,6 @@ QS.app = (function () {
 
   return { boot: boot, go: go, render: render, state: S, btn: btn, catIcon: catIcon, catStyle: catStyle, levelName: levelName, gapChip: gapChip };
 })();
-
 /* ---- 61-landing.js ---- */
 /* ==========================================================================
    61-landing.js: the Apple-style product page
@@ -2309,7 +2301,6 @@ QS.views.landing = function (ctx) {
     destroy: function () { cleanups.forEach(function (f) { f(); }); }
   };
 };
-
 /* ---- 62-assess.js ---- */
 /* ==========================================================================
    62-assess.js: assessment flow: setup -> self-rating -> quiz -> results
@@ -2940,7 +2931,6 @@ QS.views.landing = function (ctx) {
   }
   QS.assess.blobToB64 = blobToB64;
 })();
-
 /* ---- 63-interview.js ---- */
 /* ==========================================================================
    63-interview.js: interviewer mode (open questions, human-graded)
@@ -3281,7 +3271,6 @@ QS.views.landing = function (ctx) {
     return { el: el };
   };
 })();
-
 /* ---- 64-team.js ---- */
 /* ==========================================================================
    64-team.js: team dashboard: aggregate result files (or server results)
@@ -3474,7 +3463,6 @@ QS.views.landing = function (ctx) {
     return { el: el };
   };
 })();
-
 /* ---- 65-method.js ---- */
 /* ==========================================================================
    65-method.js: methodology page (Quarto mode shows the document's own
@@ -3512,7 +3500,6 @@ QS.views.method = function (ctx) {
         h('p.qs-muted', 'Collect real responses (Shiny saves them in results/responses.csv) to re-estimate each item\'s difficulty and discrimination over time.'))));
   return { el: el };
 };
-
 /* ---- 99-boot.js ---- */
 /* ==========================================================================
    99-boot.js: start the app on #quantskill (created if absent)
@@ -3528,5 +3515,4 @@ QS.views.method = function (ctx) {
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
-
 })();
